@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="tables.dat" LogicalName="Tables.CompressedData" />
+  </ItemGroup>
+</Project>

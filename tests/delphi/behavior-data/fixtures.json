@@ -1,0 +1,5956 @@
+{
+  "schema_version": 1,
+  "description": "Independently authored normalized fixtures for data-rule validation. These are not observations from malware or from the production emulator. Cases with audit_records are separately identified captures of owned synthetic PE fixtures.",
+  "defaults": {
+    "schema_version": 1,
+    "kind": "trace",
+    "run_id": "fixture",
+    "scenario_id": "workstation",
+    "architecture": "x64",
+    "source_kind": "normalized_fixture",
+    "environment": {
+      "profile_id": "workstation",
+      "roots": {
+        "startup_user": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "startup_common": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+      }
+    },
+    "events_dropped": 0
+  },
+  "cases": [
+    {
+      "name": "run_value_success",
+      "trace": {
+        "run_id": "run_value_success",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 1,
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call",
+        "persist.registry_run_value"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "run_value_failed",
+      "trace": {
+        "run_id": "run_value_failed",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "failure",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 1,
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "run_value_blocked",
+      "trace": {
+        "run_id": "run_value_blocked",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "blocked",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 1,
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "run_backup_key",
+      "trace": {
+        "run_id": "run_backup_key",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\RunBackup",
+              "value_name": "OwnedFixture",
+              "value_type": 1,
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "run_empty_data",
+      "trace": {
+        "run_id": "run_empty_data",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 1,
+              "data_nonempty": false
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "run_binary_data",
+      "trace": {
+        "run_id": "run_binary_data",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 3,
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "run_missing_data_evidence",
+      "trace": {
+        "run_id": "run_missing_data_evidence",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+              "value_name": "OwnedFixture",
+              "value_type": 1
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "value_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "startup_write",
+      "trace": {
+        "run_id": "startup_write",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\owned.lnk",
+              "bytes_written": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call",
+        "persist.startup_file_write"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "startup_copy",
+      "trace": {
+        "run_id": "startup_copy",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CopyFileW",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Temp\\owned.exe",
+              "destination_path": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\owned.exe"
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "destination_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call",
+        "persist.startup_file_copy"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "appdata_only",
+      "trace": {
+        "run_id": "appdata_only",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Local\\Owned\\config.dat",
+              "bytes_written": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "startup_lookalike",
+      "trace": {
+        "run_id": "startup_lookalike",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StartupTools\\owned.exe",
+              "bytes_written": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "startup_parent_escape",
+      "trace": {
+        "run_id": "startup_parent_escape",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\..\\owned.exe",
+              "bytes_written": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "startup_alternate_stream",
+      "trace": {
+        "run_id": "startup_alternate_stream",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\owned.exe:stream",
+              "bytes_written": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "startup_requested_bytes_only",
+      "trace": {
+        "run_id": "startup_requested_bytes_only",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\owned.lnk",
+              "requested_bytes": 80
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "requested_bytes": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001"
+      ]
+    },
+    {
+      "name": "created_autostart_service_started",
+      "trace": {
+        "run_id": "created_autostart_service_started",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "CreateServiceW",
+            "outcome": "success",
+            "facts": {
+              "service_name": "OwnedFixtureSvc",
+              "service_binary_path": "C:\\Program Files\\Owned\\svc.exe",
+              "start_type": 2,
+              "object_id": "service:owned",
+              "object_generation": 1
+            },
+            "fact_sources": {
+              "service_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "service_binary_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "StartServiceW",
+            "outcome": "success",
+            "facts": {
+              "service_name": "OwnedFixtureSvc",
+              "service_binary_path": "C:\\Program Files\\Owned\\svc.exe",
+              "start_type": 2,
+              "object_id": "service:owned",
+              "object_generation": 1
+            },
+            "fact_sources": {
+              "service_name": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "service_binary_path": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_type": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.service_call",
+        "persist.service_autostart",
+        "execute.created_service"
+      ],
+      "absent_techniques": [],
+      "expected_evidence": {
+        "execute.created_service": [
+          "e1",
+          "e2"
+        ]
+      }
+    },
+    {
+      "name": "open_service_only",
+      "trace": {
+        "run_id": "open_service_only",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "OpenSCManagerW",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.service_call"
+      ],
+      "absent_techniques": [
+        "T1543.003",
+        "T1569.002"
+      ]
+    },
+    {
+      "name": "service_handle_reused",
+      "trace": {
+        "run_id": "service_handle_reused",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "CreateServiceW",
+            "outcome": "success",
+            "facts": {
+              "service_name": "OwnedFixtureSvc",
+              "service_binary_path": "C:\\Program Files\\Owned\\svc.exe",
+              "start_type": 3,
+              "object_id": "service:owned",
+              "object_generation": 1
+            },
+            "fact_sources": {
+              "service_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "service_binary_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "StartServiceW",
+            "outcome": "success",
+            "facts": {
+              "service_name": "OwnedFixtureSvc",
+              "service_binary_path": "C:\\Program Files\\Owned\\svc.exe",
+              "start_type": 2,
+              "object_id": "service:owned",
+              "object_generation": 2
+            },
+            "fact_sources": {
+              "service_name": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "service_binary_path": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_type": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.service_call"
+      ],
+      "absent_techniques": [
+        "T1569.002"
+      ]
+    },
+    {
+      "name": "http_request_possible_c2",
+      "trace": {
+        "run_id": "http_request_possible_c2",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "winhttp.dll",
+            "api": "WinHttpSendRequest",
+            "outcome": "success",
+            "facts": {
+              "protocol": "https",
+              "url": "https://space.invalid/status",
+              "request_method": "POST",
+              "endpoint_host": "space.invalid",
+              "endpoint_port": 443,
+              "bytes_sent": 8
+            },
+            "fact_sources": {
+              "protocol": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "url": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "request_method": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_host": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_sent": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.network_call",
+        "network.http_possible_c2"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "http_request_blocked",
+      "trace": {
+        "run_id": "http_request_blocked",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "winhttp.dll",
+            "api": "WinHttpSendRequest",
+            "outcome": "blocked",
+            "facts": {
+              "protocol": "https",
+              "url": "https://space.invalid/status",
+              "request_method": "POST",
+              "endpoint_host": "space.invalid",
+              "endpoint_port": 443,
+              "bytes_sent": 8
+            },
+            "fact_sources": {
+              "protocol": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "url": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "request_method": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_host": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_sent": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.network_call"
+      ],
+      "absent_techniques": [
+        "T1071.001"
+      ]
+    },
+    {
+      "name": "http_wrong_dll",
+      "trace": {
+        "run_id": "http_wrong_dll",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ws2_32.dll",
+            "api": "WinHttpSendRequest",
+            "outcome": "success",
+            "facts": {
+              "protocol": "https",
+              "url": "https://space.invalid/status",
+              "request_method": "POST",
+              "endpoint_host": "space.invalid",
+              "endpoint_port": 443,
+              "bytes_sent": 8
+            },
+            "fact_sources": {
+              "protocol": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "url": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "request_method": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_host": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_sent": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [],
+      "absent_techniques": [
+        "T1071.001"
+      ],
+      "expected_coverage": {
+        "unresolved_events": 1,
+        "matched_events": 0
+      }
+    },
+    {
+      "name": "socket_connect_then_write",
+      "trace": {
+        "run_id": "socket_connect_then_write",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ws2_32.dll",
+            "api": "connect",
+            "outcome": "success",
+            "facts": {
+              "object_id": "socket:1",
+              "object_generation": 0,
+              "endpoint_ip": "192.0.2.10",
+              "endpoint_port": 443,
+              "protocol": "tcp"
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_ip": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "protocol": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ws2_32.dll",
+            "api": "send",
+            "outcome": "success",
+            "facts": {
+              "object_id": "socket:1",
+              "object_generation": 0,
+              "endpoint_ip": "192.0.2.10",
+              "endpoint_port": 443,
+              "protocol": "tcp",
+              "bytes_sent": 8
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_ip": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "protocol": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_sent": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.network_call",
+        "network.socket_write"
+      ],
+      "absent_techniques": [
+        "T1095"
+      ],
+      "expected_evidence": {
+        "network.socket_write": [
+          "e1",
+          "e2"
+        ]
+      }
+    },
+    {
+      "name": "socket_generation_mismatch",
+      "trace": {
+        "run_id": "socket_generation_mismatch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ws2_32.dll",
+            "api": "connect",
+            "outcome": "success",
+            "facts": {
+              "object_id": "socket:1",
+              "object_generation": 0,
+              "endpoint_ip": "192.0.2.10",
+              "endpoint_port": 443,
+              "protocol": "tcp"
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_ip": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "protocol": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ws2_32.dll",
+            "api": "send",
+            "outcome": "success",
+            "facts": {
+              "object_id": "socket:1",
+              "object_generation": 1,
+              "endpoint_ip": "192.0.2.10",
+              "endpoint_port": 443,
+              "protocol": "tcp",
+              "bytes_sent": 8
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_ip": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "endpoint_port": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "protocol": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_sent": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.network_call"
+      ],
+      "absent_techniques": [
+        "T1095"
+      ]
+    },
+    {
+      "name": "url_download_virtual_file",
+      "trace": {
+        "run_id": "url_download_virtual_file",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "urlmon.dll",
+            "api": "URLDownloadToFileW",
+            "outcome": "success",
+            "facts": {
+              "url": "https://example.invalid/fixture.bin",
+              "destination_path": "C:\\Temp\\fixture.bin",
+              "bytes_written": 32
+            },
+            "fact_sources": {
+              "url": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "destination_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.network_call",
+        "network.url_to_file"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "open_process_alone",
+      "trace": {
+        "run_id": "open_process_alone",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "OpenProcess",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_write_thread",
+      "trace": {
+        "run_id": "remote_write_thread",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "inject.remote_write_thread"
+      ],
+      "absent_techniques": [],
+      "expected_evidence": {
+        "inject.remote_write_thread": [
+          "e1",
+          "e2"
+        ]
+      }
+    },
+    {
+      "name": "remote_thread_blocked",
+      "trace": {
+        "run_id": "remote_thread_blocked",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "blocked",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_caller_mismatch",
+      "trace": {
+        "run_id": "remote_caller_mismatch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 2000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_window_exceeded",
+      "trace": {
+        "run_id": "remote_window_exceeded",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 300,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_pid_reuse",
+      "trace": {
+        "run_id": "remote_pid_reuse",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g2",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_unrelated_write_provenance",
+      "trace": {
+        "run_id": "remote_unrelated_write_provenance",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_start_outside_written_region",
+      "trace": {
+        "run_id": "remote_start_outside_written_region",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": false,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_run_write_only",
+      "trace": {
+        "run_id": "remote_run_write_only",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "remote_other_run_thread_only",
+      "trace": {
+        "run_id": "remote_other_run_thread_only",
+        "events": [
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ]
+    },
+    {
+      "name": "suspended_process_replacement",
+      "trace": {
+        "run_id": "suspended_process_replacement",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateProcessW",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "creation_flags": 4
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "creation_flags": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ntdll.dll",
+            "api": "NtUnmapViewOfSection",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e3",
+            "sequence": 3,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e4",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "SetThreadContext",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e3",
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e5",
+            "sequence": 5,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "ResumeThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e5"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e5"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e4",
+                  "e5"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "inject.suspended_hollowing"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "remote_thread_context_redirect",
+      "trace": {
+        "run_id": "remote_thread_context_redirect",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "SuspendThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e3",
+            "sequence": 3,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "SetThreadContext",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2",
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e4",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "ResumeThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e3",
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "inject.thread_context_redirect"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "remote_context_unrelated_suspended_thread",
+      "trace": {
+        "run_id": "remote_context_unrelated_suspended_thread",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "SuspendThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e3",
+            "sequence": 3,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "SetThreadContext",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e4",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "ResumeThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "context_points_to_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "context_points_to_written_region": {
+                "event_ids": [
+                  "e3",
+                  "e4"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055.003"
+      ]
+    },
+    {
+      "name": "remote_apc_queued",
+      "trace": {
+        "run_id": "remote_apc_queued",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "QueueUserAPC",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "thread_target_process_id": 4242,
+              "start_in_written_region": true
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "thread_target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "inject.apc_queue"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "debugger_branch_workstation",
+      "trace": {
+        "run_id": "debugger_branch_workstation",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "IsDebuggerPresent",
+            "outcome": "success",
+            "facts": {
+              "debugger_present": false,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "debugger_present": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "scenario_id": "workstation",
+        "environment": {
+          "profile_id": "workstation",
+          "roots": {
+            "startup_user": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+            "startup_common": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+          }
+        }
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "evasion.debugger_branch"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "debugger_branch_visible",
+      "trace": {
+        "run_id": "debugger_branch_visible",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "IsDebuggerPresent",
+            "outcome": "success",
+            "facts": {
+              "debugger_present": true,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "debugger_present": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "scenario_id": "analysis_visible",
+        "environment": {
+          "profile_id": "analysis_visible",
+          "roots": {
+            "startup_user": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+            "startup_common": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+          }
+        }
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "evasion.debugger_branch"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "debugger_query_without_branch",
+      "trace": {
+        "run_id": "debugger_query_without_branch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "IsDebuggerPresent",
+            "outcome": "success",
+            "facts": {
+              "debugger_present": false
+            },
+            "fact_sources": {
+              "debugger_present": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query"
+      ],
+      "absent_techniques": [
+        "T1622"
+      ]
+    },
+    {
+      "name": "nt_debugger_query_with_branch",
+      "trace": {
+        "run_id": "nt_debugger_query_with_branch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ntdll.dll",
+            "api": "NtQueryInformationProcess",
+            "outcome": "success",
+            "facts": {
+              "information_class": 31,
+              "debugger_present": false,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "information_class": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "debugger_present": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "evasion.nt_debugger_branch"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "nt_unrelated_query",
+      "trace": {
+        "run_id": "nt_unrelated_query",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "ntdll.dll",
+            "api": "NtQueryInformationProcess",
+            "outcome": "success",
+            "facts": {
+              "information_class": 0,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "information_class": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query"
+      ],
+      "absent_techniques": [
+        "T1622"
+      ]
+    },
+    {
+      "name": "vm_registry_branch",
+      "trace": {
+        "run_id": "vm_registry_branch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegOpenKeyExW",
+            "outcome": "success",
+            "facts": {
+              "registry_path": "HKLM\\SOFTWARE\\VMware, Inc.\\VMware Tools",
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "registry_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.registry_call",
+        "evasion.vm_registry_branch"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "coherent_timing_branch",
+      "trace": {
+        "run_id": "coherent_timing_branch",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetTickCount64",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "Sleep",
+            "outcome": "success",
+            "facts": {
+              "delay_ms": 1000
+            },
+            "fact_sources": {
+              "delay_ms": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e3",
+            "sequence": 3,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetTickCount64",
+            "outcome": "success",
+            "facts": {
+              "elapsed_ms": 1000,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "elapsed_ms": {
+                "event_ids": [
+                  "e1",
+                  "e2",
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "observe.synchronization_call",
+        "evasion.timing_branch"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "timing_other_thread",
+      "trace": {
+        "run_id": "timing_other_thread",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetTickCount64",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "Sleep",
+            "outcome": "success",
+            "facts": {
+              "delay_ms": 1000
+            },
+            "fact_sources": {
+              "delay_ms": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e3",
+            "sequence": 3,
+            "pid": 1000,
+            "tid": 9999,
+            "module": "kernel32.dll",
+            "api": "GetTickCount64",
+            "outcome": "success",
+            "facts": {
+              "elapsed_ms": 1000,
+              "branch_depends_on_result": true
+            },
+            "fact_sources": {
+              "elapsed_ms": {
+                "event_ids": [
+                  "e1",
+                  "e2",
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "branch_depends_on_result": {
+                "event_ids": [
+                  "e3"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "observe.synchronization_call"
+      ],
+      "absent_techniques": [
+        "T1497.003"
+      ]
+    },
+    {
+      "name": "tick_query_alone",
+      "trace": {
+        "run_id": "tick_query_alone",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetTickCount64",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query"
+      ],
+      "absent_techniques": [
+        "T1497.003"
+      ]
+    },
+    {
+      "name": "system_information",
+      "trace": {
+        "run_id": "system_information",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetSystemInfo",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "discovery.system_information"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "user_name_query",
+      "trace": {
+        "run_id": "user_name_query",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "GetUserNameW",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.environment_query",
+        "discovery.user_name"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "process_enumeration",
+      "trace": {
+        "run_id": "process_enumeration",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "Process32FirstW",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "discovery.process_list"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "directory_enumeration",
+      "trace": {
+        "run_id": "directory_enumeration",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "FindFirstFileW",
+            "outcome": "success",
+            "facts": {
+              "object_id": "find:1",
+              "object_generation": 1,
+              "file_path": "C:\\Users\\Analyst\\Documents\\*"
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "FindNextFileW",
+            "outcome": "success",
+            "facts": {
+              "object_id": "find:1",
+              "object_generation": 1,
+              "file_path": "C:\\Users\\Analyst\\Documents\\*"
+            },
+            "fact_sources": {
+              "object_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "object_generation": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "file_path": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.file_call",
+        "discovery.directory_iteration"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "keyboard_hook",
+      "trace": {
+        "run_id": "keyboard_hook",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "user32.dll",
+            "api": "SetWindowsHookExW",
+            "outcome": "success",
+            "facts": {
+              "hook_type": 13
+            },
+            "fact_sources": {
+              "hook_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.collection_call",
+        "collection.keyboard_hook"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "mouse_hook_not_keylogging",
+      "trace": {
+        "run_id": "mouse_hook_not_keylogging",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "user32.dll",
+            "api": "SetWindowsHookExW",
+            "outcome": "success",
+            "facts": {
+              "hook_type": 14
+            },
+            "fact_sources": {
+              "hook_type": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.collection_call"
+      ],
+      "absent_techniques": [
+        "T1056.001"
+      ]
+    },
+    {
+      "name": "clipboard_text",
+      "trace": {
+        "run_id": "clipboard_text",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "user32.dll",
+            "api": "GetClipboardData",
+            "outcome": "success",
+            "facts": {
+              "clipboard_format": 13
+            },
+            "fact_sources": {
+              "clipboard_format": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.collection_call",
+        "collection.clipboard_text"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "screen_copy_proven_origin",
+      "trace": {
+        "run_id": "screen_copy_proven_origin",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "gdi32.dll",
+            "api": "BitBlt",
+            "outcome": "success",
+            "facts": {
+              "screen_capture": true
+            },
+            "fact_sources": {
+              "screen_capture": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.collection_call",
+        "collection.screen_copy"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "bitblt_unknown_source",
+      "trace": {
+        "run_id": "bitblt_unknown_source",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "gdi32.dll",
+            "api": "BitBlt",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.collection_call"
+      ],
+      "absent_techniques": [
+        "T1113"
+      ]
+    },
+    {
+      "name": "crypto_api_is_not_ransomware",
+      "trace": {
+        "run_id": "crypto_api_is_not_ransomware",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "CryptEncrypt",
+            "outcome": "blocked",
+            "facts": {
+              "data_nonempty": true
+            },
+            "fact_sources": {
+              "data_nonempty": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.crypto_call"
+      ],
+      "absent_techniques": [
+        "T1486"
+      ]
+    },
+    {
+      "name": "dpapi_is_not_password_theft",
+      "trace": {
+        "run_id": "dpapi_is_not_password_theft",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "crypt32.dll",
+            "api": "CryptUnprotectData",
+            "outcome": "blocked",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.crypto_call"
+      ],
+      "absent_techniques": [
+        "T1555",
+        "T1555.003"
+      ]
+    },
+    {
+      "name": "direct_shadow_copy_delete",
+      "trace": {
+        "run_id": "direct_shadow_copy_delete",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateProcessW",
+            "outcome": "success",
+            "facts": {
+              "process_image": "C:\\Windows\\System32\\vssadmin.exe",
+              "command_line": "\"C:\\Windows\\System32\\vssadmin.exe\" delete shadows /all /quiet"
+            },
+            "fact_sources": {
+              "process_image": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "command_line": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "impact.shadowcopy_delete_command"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "echo_shadow_copy_text",
+      "trace": {
+        "run_id": "echo_shadow_copy_text",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateProcessW",
+            "outcome": "success",
+            "facts": {
+              "process_image": "C:\\Windows\\System32\\cmd.exe",
+              "command_line": "cmd.exe /c echo vssadmin delete shadows /all /quiet"
+            },
+            "fact_sources": {
+              "process_image": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "command_line": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1490"
+      ]
+    },
+    {
+      "name": "privileges_not_all_assigned",
+      "trace": {
+        "run_id": "privileges_not_all_assigned",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "AdjustTokenPrivileges",
+            "outcome": "success",
+            "facts": {
+              "privilege_name": "SeDebugPrivilege",
+              "privilege_enabled": true,
+              "all_privileges_assigned": false
+            },
+            "fact_sources": {
+              "privilege_name": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "privilege_enabled": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "all_privileges_assigned": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.token_call"
+      ],
+      "absent_techniques": [
+        "T1134"
+      ]
+    },
+    {
+      "name": "dynamic_api_by_hash_evidence",
+      "trace": {
+        "run_id": "dynamic_api_by_hash_evidence",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetProcAddress",
+            "outcome": "success",
+            "facts": {
+              "resolved_module": "kernel32.dll",
+              "resolved_api": "CreateFileW",
+              "resolution_kind": "hash"
+            },
+            "fact_sources": {
+              "resolved_module": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "resolved_api": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "resolution_kind": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.loader_call",
+        "loading.obfuscated_resolution"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "ordinary_dynamic_api_resolution",
+      "trace": {
+        "run_id": "ordinary_dynamic_api_resolution",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "GetProcAddress",
+            "outcome": "success",
+            "facts": {
+              "resolved_module": "kernel32.dll",
+              "resolved_api": "CreateFileW",
+              "resolution_kind": "name"
+            },
+            "fact_sources": {
+              "resolved_module": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "resolved_api": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "resolution_kind": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.loader_call"
+      ],
+      "absent_techniques": [
+        "T1027.007"
+      ]
+    },
+    {
+      "name": "mutex_alone",
+      "trace": {
+        "run_id": "mutex_alone",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateMutexW",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [
+        "observe.synchronization_call"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "unknown_api_retained",
+      "trace": {
+        "run_id": "unknown_api_retained",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "fixture.dll",
+            "api": "UnmodeledFunction",
+            "outcome": "unknown",
+            "facts": {},
+            "fact_sources": {}
+          }
+        ]
+      },
+      "expected_rules": [],
+      "absent_techniques": [],
+      "expected_coverage": {
+        "total_events": 1,
+        "unresolved_events": 1,
+        "matched_events": 0
+      }
+    },
+    {
+      "name": "truncated_trace_keeps_coverage",
+      "trace": {
+        "run_id": "truncated_trace_keeps_coverage",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "OpenProcess",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "events_dropped": 7
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": [
+        "T1055"
+      ],
+      "expected_coverage": {
+        "events_dropped": 7
+      }
+    },
+    {
+      "name": "remote_unknown_gap",
+      "trace": {
+        "run_id": "remote_unknown_gap",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "events_dropped": 2,
+        "source_metadata": {}
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "remote_gap_inside_correlation",
+      "trace": {
+        "run_id": "remote_gap_inside_correlation",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "events_dropped": 2,
+        "source_metadata": {
+          "gap_locations_known": true,
+          "gaps": [
+            {
+              "after_sequence": 1,
+              "before_sequence": 4,
+              "dropped_events": 2,
+              "reason": "native_audit_cap"
+            }
+          ]
+        }
+      },
+      "expected_rules": [
+        "observe.process_call"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "remote_gap_after_correlation",
+      "trace": {
+        "run_id": "remote_gap_after_correlation",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 4,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ],
+        "events_dropped": 2,
+        "source_metadata": {
+          "gap_locations_known": true,
+          "gaps": [
+            {
+              "after_sequence": 5,
+              "before_sequence": 8,
+              "dropped_events": 2,
+              "reason": "native_audit_cap"
+            }
+          ]
+        }
+      },
+      "expected_rules": [
+        "observe.process_call",
+        "inject.remote_write_thread"
+      ],
+      "absent_techniques": []
+    },
+    {
+      "name": "owned_emulator_audit_32_file",
+      "trace": {
+        "run_id": "owned_emulator_audit_32_file",
+        "events": [],
+        "source_kind": "emulator_audit",
+        "architecture": "x86",
+        "scenario_id": "native_capture",
+        "environment": {
+          "profile_id": "native_unspecified",
+          "roots": {}
+        },
+        "events_dropped": 0,
+        "host_effects_performed": false,
+        "source_metadata": {
+          "format": "advanced_diagnostics_v1",
+          "sequence_origin": "native_audit_sequence",
+          "audit_events_seen": 21,
+          "audit_events_retained": 21,
+          "gap_locations_known": true,
+          "gaps": [],
+          "text_sanitized": true,
+          "text_truncated": false,
+          "argument_capture": "up_to_four_abi_slots",
+          "result_capture": "windows_operations_only",
+          "identity_capture": "absent",
+          "read_only_adapter": true,
+          "interpreter_returned": true,
+          "guest_completion_known": true,
+          "stop": "esExit"
+        }
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001",
+        "T1486"
+      ],
+      "audit_records": [
+        {
+          "sequence": 1,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 8,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!CreateFileW at 0x7F0000D0"
+        },
+        {
+          "sequence": 2,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 8,
+          "stop": "esNone",
+          "message_text": "call from 0x0040101D args 0x00404400 0xC0000000 0x00000003 0x00000000"
+        },
+        {
+          "sequence": 3,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 8,
+          "stop": "esNone",
+          "message_text": "virtual CreateFileW C:\\native-probe.bin => 0x31000000"
+        },
+        {
+          "sequence": 4,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 16,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!WriteFile at 0x7F000C60"
+        },
+        {
+          "sequence": 5,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 16,
+          "stop": "esNone",
+          "message_text": "call from 0x0040103C args 0x31000000 0x00404500 0x00000005 0x00404110"
+        },
+        {
+          "sequence": 6,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 16,
+          "stop": "esNone",
+          "message_text": "virtual WriteFile C:\\native-probe.bin bytes=5 offset=0 => 0x1"
+        },
+        {
+          "sequence": 7,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 24,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!SetFilePointerEx at 0x7F000A90"
+        },
+        {
+          "sequence": 8,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 24,
+          "stop": "esNone",
+          "message_text": "call from 0x00401058 args 0x31000000 0x00000000 0x00000000 0x00404120"
+        },
+        {
+          "sequence": 9,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 24,
+          "stop": "esNone",
+          "message_text": "virtual SetFilePointerEx C:\\native-probe.bin => 0x1"
+        },
+        {
+          "sequence": 10,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 32,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!ReadFile at 0x7F0009A0"
+        },
+        {
+          "sequence": 11,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 32,
+          "stop": "esNone",
+          "message_text": "call from 0x00401077 args 0x31000000 0x00404200 0x00000005 0x00404114"
+        },
+        {
+          "sequence": 12,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 32,
+          "stop": "esNone",
+          "message_text": "virtual ReadFile C:\\native-probe.bin bytes=5 offset=0 => 0x1"
+        },
+        {
+          "sequence": 13,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 37,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetFileSizeEx at 0x7F0003F0"
+        },
+        {
+          "sequence": 14,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 37,
+          "stop": "esNone",
+          "message_text": "call from 0x0040108D args 0x31000000 0x00404118 0x10000800 0x00400000"
+        },
+        {
+          "sequence": 15,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 37,
+          "stop": "esNone",
+          "message_text": "virtual GetFileSizeEx C:\\native-probe.bin => 0x1"
+        },
+        {
+          "sequence": 16,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 41,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!CloseHandle at 0x7F000030"
+        },
+        {
+          "sequence": 17,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 41,
+          "stop": "esNone",
+          "message_text": "call from 0x0040109E args 0x31000000 0x10000800 0x00400000 0x00000001"
+        },
+        {
+          "sequence": 18,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 41,
+          "stop": "esNone",
+          "message_text": "virtual CloseHandle => 0x1"
+        },
+        {
+          "sequence": 19,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 45,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetFileAttributesW at 0x7F0003D0"
+        },
+        {
+          "sequence": 20,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 45,
+          "stop": "esNone",
+          "message_text": "call from 0x004010AE args 0x00404400 0x10000800 0x00400000 0x00000001"
+        },
+        {
+          "sequence": 21,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 45,
+          "stop": "esNone",
+          "message_text": "virtual GetFileAttributesW C:\\native-probe.bin => 0x20"
+        }
+      ],
+      "original_api_log": [
+        "api kernel32.dll!CreateFileW at 0x7F0000D0",
+        "call from 0x0040101D args 0x00404400 0xC0000000 0x00000003 0x00000000",
+        "virtual CreateFileW C:\\native-probe.bin => 0x31000000",
+        "api kernel32.dll!WriteFile at 0x7F000C60",
+        "call from 0x0040103C args 0x31000000 0x00404500 0x00000005 0x00404110",
+        "virtual WriteFile C:\\native-probe.bin bytes=5 offset=0 => 0x1",
+        "api kernel32.dll!SetFilePointerEx at 0x7F000A90",
+        "call from 0x00401058 args 0x31000000 0x00000000 0x00000000 0x00404120",
+        "virtual SetFilePointerEx C:\\native-probe.bin => 0x1",
+        "api kernel32.dll!ReadFile at 0x7F0009A0",
+        "call from 0x00401077 args 0x31000000 0x00404200 0x00000005 0x00404114",
+        "virtual ReadFile C:\\native-probe.bin bytes=5 offset=0 => 0x1",
+        "api kernel32.dll!GetFileSizeEx at 0x7F0003F0",
+        "call from 0x0040108D args 0x31000000 0x00404118 0x10000800 0x00400000",
+        "virtual GetFileSizeEx C:\\native-probe.bin => 0x1",
+        "api kernel32.dll!CloseHandle at 0x7F000030",
+        "call from 0x0040109E args 0x31000000 0x10000800 0x00400000 0x00000001",
+        "virtual CloseHandle => 0x1",
+        "api kernel32.dll!GetFileAttributesW at 0x7F0003D0",
+        "call from 0x004010AE args 0x00404400 0x10000800 0x00400000 0x00000001",
+        "virtual GetFileAttributesW C:\\native-probe.bin => 0x20"
+      ],
+      "capture_provenance": {
+        "kind": "self_generated_benign_fixture_emulation",
+        "fixture_path": "work/native_pe_workflows/32_file.pe",
+        "fixture_sha256": "4c90d33712c0ce5385917961b7c9ecf2902142f4c6a3e1a778d93ca6fe13e3cd",
+        "fixture_source_path": "work/native_pe_workflows/32_file.s",
+        "fixture_source_sha256": "94701ccd62890dae194af7c3694baca4c718cc0c8956f270a275df8b16ebfbfb",
+        "source_hashes": {
+          "work/native_pe_workflows.py": "4763b29bc96b6eb935dc898d5566c4e7a64db7ba7712dfbbd29ae6f7a85b63f8",
+          "work/build_native.py": "9b242d7244d525ff4c93ab2f3f352319decaacb0438e63012a24096a8fa0fc62",
+          "work/behavior_raw_capture/NativeBehaviorAuditCapture.pas": "a7096d54fd87d3ae94e4f1b94653688da5752a4eed174a017016391e2bd9dd6b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X86.pas": "edd0b2011dd6d258ea6fab982f79548bf08f7a54dcc3a3f6592599c9b76ee69b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X64.pas": "eaede34d91d117c36b962f80d49ebcbc801857d7ac8b893c43453b88b11571d9",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Windows.pas": "190c0fafc1b8299f005b24a01bb5b86f5c5fbb99d1709abb8a6615c8e09486e0",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Numeric.pas": "71dd66c3e32e634de694ce324616e4452386f554e4d6759b797a50614aa727a0"
+        },
+        "native_capture_path": "work/behavior_raw_capture/32_file.raw.json",
+        "native_capture_sha256": "aa335d0008a23df9942e6a6ab93433d4d63c043cabc2744d6180763fd81e3292",
+        "harness_binary_path": "work/check_NativeBehaviorAuditCapture/NativeBehaviorAuditCapture",
+        "harness_binary_sha256": "f20cdb2e82cd1633aab9435f3001bf0af3404bd8210c5d8ab0cc79c45b02b8fc",
+        "compiler": {
+          "name": "Free Pascal",
+          "version": "3.2.2",
+          "target": "x86_64-linux",
+          "path": "work/toolchain/fpc/lib/fpc/3.2.2/ppcx64",
+          "sha256": "a52213d83ae39978112836a4b71572eb8cce725d213e6257c70e17f4f3862006"
+        },
+        "fixture_and_source_hashes_verified_before_and_after": true,
+        "host_pe_execution": false,
+        "external_sample_used": false,
+        "normalization_performed": false,
+        "purpose": "API audit capture from existing own file workflow; original API messages and diagnostics retained"
+      },
+      "capture_completion": {
+        "entry_api": "EmuUnpack",
+        "stop": "esExit",
+        "stop_text": "the program ended (ExitProcess)",
+        "note": "the entry point returned without a jump into the unpacked program",
+        "steps": 49,
+        "return_value": "0x000000000000CAFE",
+        "host_effects_performed": false
+      },
+      "expected_coverage": {
+        "total_events": 7,
+        "events_dropped": 0,
+        "unresolved_events": 0,
+        "matched_events": 3
+      },
+      "absent_facts": [
+        "bytes_written",
+        "bytes_read",
+        "data_nonempty",
+        "destination_path",
+        "target_process_id"
+      ],
+      "expected_facts": {
+        "audit-4": {
+          "file_path": "C:\\native-probe.bin",
+          "requested_bytes": 5,
+          "file_offset": 0
+        },
+        "audit-10": {
+          "file_path": "C:\\native-probe.bin",
+          "requested_bytes": 5,
+          "file_offset": 0
+        }
+      },
+      "expected_evidence": {
+        "observe.file_call": [
+          "audit-1",
+          "audit-4",
+          "audit-10"
+        ]
+      }
+    },
+    {
+      "name": "owned_emulator_audit_32_registry",
+      "trace": {
+        "run_id": "owned_emulator_audit_32_registry",
+        "events": [],
+        "source_kind": "emulator_audit",
+        "architecture": "x86",
+        "scenario_id": "native_capture",
+        "environment": {
+          "profile_id": "native_unspecified",
+          "roots": {}
+        },
+        "events_dropped": 0,
+        "host_effects_performed": false,
+        "source_metadata": {
+          "format": "advanced_diagnostics_v1",
+          "sequence_origin": "native_audit_sequence",
+          "audit_events_seen": 19,
+          "audit_events_retained": 19,
+          "gap_locations_known": true,
+          "gaps": [],
+          "text_sanitized": true,
+          "text_truncated": false,
+          "argument_capture": "up_to_four_abi_slots",
+          "result_capture": "windows_operations_only",
+          "identity_capture": "absent",
+          "read_only_adapter": true,
+          "interpreter_returned": true,
+          "guest_completion_known": true,
+          "stop": "esExit"
+        }
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001",
+        "T1486"
+      ],
+      "audit_records": [
+        {
+          "sequence": 1,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 2,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!SetLastError at 0x7F000AA0"
+        },
+        {
+          "sequence": 2,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 2,
+          "stop": "esNone",
+          "message_text": "call from 0x0040100B args 0x00001234 0x10000800 0x00400000 0x00000001"
+        },
+        {
+          "sequence": 3,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegCreateKeyExW at 0x7F000CE0"
+        },
+        {
+          "sequence": 4,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "call from 0x00401032 args 0x80000001 0x00404400 0x00000000 0x00000000"
+        },
+        {
+          "sequence": 5,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "virtual RegCreateKeyExW HKCU\\Software\\NativeLensProbe => 0x0"
+        },
+        {
+          "sequence": 6,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 22,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegSetValueExW at 0x7F000CF0"
+        },
+        {
+          "sequence": 7,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 22,
+          "stop": "esNone",
+          "message_text": "call from 0x00401053 args 0x31000000 0x00404500 0x00000000 0x00000001"
+        },
+        {
+          "sequence": 8,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 22,
+          "stop": "esNone",
+          "message_text": "virtual RegSetValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 9,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 31,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegQueryValueExW at 0x7F000D00"
+        },
+        {
+          "sequence": 10,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 31,
+          "stop": "esNone",
+          "message_text": "call from 0x00401077 args 0x31000000 0x00404500 0x00000000 0x00404114"
+        },
+        {
+          "sequence": 11,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 31,
+          "stop": "esNone",
+          "message_text": "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 12,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 40,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegQueryValueExW at 0x7F000D00"
+        },
+        {
+          "sequence": 13,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 40,
+          "stop": "esNone",
+          "message_text": "call from 0x0040109E args 0x31000000 0x00404500 0x00000000 0x00404114"
+        },
+        {
+          "sequence": 14,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 40,
+          "stop": "esNone",
+          "message_text": "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 15,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 44,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegCloseKey at 0x7F000D10"
+        },
+        {
+          "sequence": 16,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 44,
+          "stop": "esNone",
+          "message_text": "call from 0x004010AF args 0x31000000 0x10000800 0x00400000 0x00000001"
+        },
+        {
+          "sequence": 17,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 44,
+          "stop": "esNone",
+          "message_text": "virtual RegCloseKey => 0x0"
+        },
+        {
+          "sequence": 18,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 47,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetLastError at 0x7F000430"
+        },
+        {
+          "sequence": 19,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 47,
+          "stop": "esNone",
+          "message_text": "call from 0x004010BA args 0x10000800 0x00400000 0x00000001 0x00000000"
+        }
+      ],
+      "original_api_log": [
+        "api kernel32.dll!SetLastError at 0x7F000AA0",
+        "call from 0x0040100B args 0x00001234 0x10000800 0x00400000 0x00000001",
+        "api advapi32.dll!RegCreateKeyExW at 0x7F000CE0",
+        "call from 0x00401032 args 0x80000001 0x00404400 0x00000000 0x00000000",
+        "virtual RegCreateKeyExW HKCU\\Software\\NativeLensProbe => 0x0",
+        "api advapi32.dll!RegSetValueExW at 0x7F000CF0",
+        "call from 0x00401053 args 0x31000000 0x00404500 0x00000000 0x00000001",
+        "virtual RegSetValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegQueryValueExW at 0x7F000D00",
+        "call from 0x00401077 args 0x31000000 0x00404500 0x00000000 0x00404114",
+        "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegQueryValueExW at 0x7F000D00",
+        "call from 0x0040109E args 0x31000000 0x00404500 0x00000000 0x00404114",
+        "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegCloseKey at 0x7F000D10",
+        "call from 0x004010AF args 0x31000000 0x10000800 0x00400000 0x00000001",
+        "virtual RegCloseKey => 0x0",
+        "api kernel32.dll!GetLastError at 0x7F000430",
+        "call from 0x004010BA args 0x10000800 0x00400000 0x00000001 0x00000000"
+      ],
+      "capture_provenance": {
+        "kind": "self_generated_benign_fixture_emulation",
+        "fixture_path": "work/native_pe_workflows/32_registry.pe",
+        "fixture_sha256": "47154d3958de76947fd71a5acf8b39b8e20ae94e9dec664e75567ba4adadeab1",
+        "fixture_source_path": "work/native_pe_workflows/32_registry.s",
+        "fixture_source_sha256": "097320d7ef2380c09c2f009cc22f90802a085cde50fe39ee455eed6fc01fdf98",
+        "source_hashes": {
+          "work/native_pe_workflows.py": "4763b29bc96b6eb935dc898d5566c4e7a64db7ba7712dfbbd29ae6f7a85b63f8",
+          "work/build_native.py": "9b242d7244d525ff4c93ab2f3f352319decaacb0438e63012a24096a8fa0fc62",
+          "work/behavior_raw_capture/NativeBehaviorAuditCapture.pas": "a7096d54fd87d3ae94e4f1b94653688da5752a4eed174a017016391e2bd9dd6b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X86.pas": "edd0b2011dd6d258ea6fab982f79548bf08f7a54dcc3a3f6592599c9b76ee69b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X64.pas": "eaede34d91d117c36b962f80d49ebcbc801857d7ac8b893c43453b88b11571d9",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Windows.pas": "190c0fafc1b8299f005b24a01bb5b86f5c5fbb99d1709abb8a6615c8e09486e0",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Numeric.pas": "71dd66c3e32e634de694ce324616e4452386f554e4d6759b797a50614aa727a0"
+        },
+        "native_capture_path": "work/behavior_raw_capture/32_registry.raw.json",
+        "native_capture_sha256": "a306f1fef36eccf97d254a1f05439334493018779ddd38b605e0591a4bfe8227",
+        "harness_binary_path": "work/check_NativeBehaviorAuditCapture/NativeBehaviorAuditCapture",
+        "harness_binary_sha256": "f20cdb2e82cd1633aab9435f3001bf0af3404bd8210c5d8ab0cc79c45b02b8fc",
+        "compiler": {
+          "name": "Free Pascal",
+          "version": "3.2.2",
+          "target": "x86_64-linux",
+          "path": "work/toolchain/fpc/lib/fpc/3.2.2/ppcx64",
+          "sha256": "a52213d83ae39978112836a4b71572eb8cce725d213e6257c70e17f4f3862006"
+        },
+        "fixture_and_source_hashes_verified_before_and_after": true,
+        "host_pe_execution": false,
+        "external_sample_used": false,
+        "normalization_performed": false,
+        "purpose": "API audit capture from existing own registry workflow; original API messages and diagnostics retained"
+      },
+      "capture_completion": {
+        "entry_api": "EmuUnpack",
+        "stop": "esExit",
+        "stop_text": "the program ended (ExitProcess)",
+        "note": "the entry point returned without a jump into the unpacked program",
+        "steps": 51,
+        "return_value": "0x000000000000CAFE",
+        "host_effects_performed": false
+      },
+      "expected_coverage": {
+        "total_events": 7,
+        "events_dropped": 0,
+        "unresolved_events": 2,
+        "matched_events": 5
+      },
+      "absent_facts": [
+        "bytes_written",
+        "bytes_read",
+        "data_nonempty",
+        "destination_path",
+        "target_process_id"
+      ],
+      "expected_facts": {
+        "audit-6": {
+          "registry_path": "HKCU\\Software\\NativeLensProbe",
+          "value_name": "Greeting",
+          "value_type": 1
+        }
+      },
+      "expected_evidence": {
+        "observe.registry_call": [
+          "audit-3",
+          "audit-6",
+          "audit-9",
+          "audit-12",
+          "audit-15"
+        ]
+      }
+    },
+    {
+      "name": "owned_emulator_audit_64_file",
+      "trace": {
+        "run_id": "owned_emulator_audit_64_file",
+        "events": [],
+        "source_kind": "emulator_audit",
+        "architecture": "x64",
+        "scenario_id": "native_capture",
+        "environment": {
+          "profile_id": "native_unspecified",
+          "roots": {}
+        },
+        "events_dropped": 0,
+        "host_effects_performed": false,
+        "source_metadata": {
+          "format": "advanced_diagnostics_v1",
+          "sequence_origin": "native_audit_sequence",
+          "audit_events_seen": 21,
+          "audit_events_retained": 21,
+          "gap_locations_known": true,
+          "gaps": [],
+          "text_sanitized": true,
+          "text_truncated": false,
+          "argument_capture": "up_to_four_abi_slots",
+          "result_capture": "windows_operations_only",
+          "identity_capture": "absent",
+          "read_only_adapter": true,
+          "interpreter_returned": true,
+          "guest_completion_known": true,
+          "stop": "esExit"
+        }
+      },
+      "expected_rules": [
+        "observe.file_call"
+      ],
+      "absent_techniques": [
+        "T1547.001",
+        "T1486"
+      ],
+      "audit_records": [
+        {
+          "sequence": 1,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!CreateFileW at 0x7FF800000000"
+        },
+        {
+          "sequence": 2,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "call from 0x140001057 (rcx 0x140004400, rdx 0xC0000000, r8 0x3, r9 0x0)"
+        },
+        {
+          "sequence": 3,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 13,
+          "stop": "esNone",
+          "message_text": "virtual CreateFileW C:\\native-probe.bin => 0x31000000"
+        },
+        {
+          "sequence": 4,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 25,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!WriteFile at 0x7FF800000010"
+        },
+        {
+          "sequence": 5,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 25,
+          "stop": "esNone",
+          "message_text": "call from 0x1400010A5 (rcx 0x31000000, rdx 0x140004500, r8 0x5, r9 0x140004110)"
+        },
+        {
+          "sequence": 6,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 25,
+          "stop": "esNone",
+          "message_text": "virtual WriteFile C:\\native-probe.bin bytes=5 offset=0 => 0x1"
+        },
+        {
+          "sequence": 7,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!SetFilePointerEx at 0x7FF800000020"
+        },
+        {
+          "sequence": 8,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "call from 0x1400010E4 (rcx 0x31000000, rdx 0x0, r8 0x140004120, r9 0x0)"
+        },
+        {
+          "sequence": 9,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "virtual SetFilePointerEx C:\\native-probe.bin => 0x1"
+        },
+        {
+          "sequence": 10,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 47,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!ReadFile at 0x7FF800000030"
+        },
+        {
+          "sequence": 11,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 47,
+          "stop": "esNone",
+          "message_text": "call from 0x140001132 (rcx 0x31000000, rdx 0x140004200, r8 0x5, r9 0x140004114)"
+        },
+        {
+          "sequence": 12,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 47,
+          "stop": "esNone",
+          "message_text": "virtual ReadFile C:\\native-probe.bin bytes=5 offset=0 => 0x1"
+        },
+        {
+          "sequence": 13,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 55,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetFileSizeEx at 0x7FF800000040"
+        },
+        {
+          "sequence": 14,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 55,
+          "stop": "esNone",
+          "message_text": "call from 0x140001163 (rcx 0x31000000, rdx 0x140004118, r8 0x5, r9 0x140004114)"
+        },
+        {
+          "sequence": 15,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 55,
+          "stop": "esNone",
+          "message_text": "virtual GetFileSizeEx C:\\native-probe.bin => 0x1"
+        },
+        {
+          "sequence": 16,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 62,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!CloseHandle at 0x7FF800000050"
+        },
+        {
+          "sequence": 17,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 62,
+          "stop": "esNone",
+          "message_text": "call from 0x14000118A (rcx 0x31000000, rdx 0x140004118, r8 0x5, r9 0x140004114)"
+        },
+        {
+          "sequence": 18,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 62,
+          "stop": "esNone",
+          "message_text": "virtual CloseHandle => 0x1"
+        },
+        {
+          "sequence": 19,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 68,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetFileAttributesW at 0x7FF800000060"
+        },
+        {
+          "sequence": 20,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 68,
+          "stop": "esNone",
+          "message_text": "call from 0x1400011AE (rcx 0x140004400, rdx 0x140004118, r8 0x5, r9 0x140004114)"
+        },
+        {
+          "sequence": 21,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 68,
+          "stop": "esNone",
+          "message_text": "virtual GetFileAttributesW C:\\native-probe.bin => 0x20"
+        }
+      ],
+      "original_api_log": [
+        "api kernel32.dll!CreateFileW at 0x7FF800000000",
+        "call from 0x140001057 (rcx 0x140004400, rdx 0xC0000000, r8 0x3, r9 0x0)",
+        "virtual CreateFileW C:\\native-probe.bin => 0x31000000",
+        "api kernel32.dll!WriteFile at 0x7FF800000010",
+        "call from 0x1400010A5 (rcx 0x31000000, rdx 0x140004500, r8 0x5, r9 0x140004110)",
+        "virtual WriteFile C:\\native-probe.bin bytes=5 offset=0 => 0x1",
+        "api kernel32.dll!SetFilePointerEx at 0x7FF800000020",
+        "call from 0x1400010E4 (rcx 0x31000000, rdx 0x0, r8 0x140004120, r9 0x0)",
+        "virtual SetFilePointerEx C:\\native-probe.bin => 0x1",
+        "api kernel32.dll!ReadFile at 0x7FF800000030",
+        "call from 0x140001132 (rcx 0x31000000, rdx 0x140004200, r8 0x5, r9 0x140004114)",
+        "virtual ReadFile C:\\native-probe.bin bytes=5 offset=0 => 0x1",
+        "api kernel32.dll!GetFileSizeEx at 0x7FF800000040",
+        "call from 0x140001163 (rcx 0x31000000, rdx 0x140004118, r8 0x5, r9 0x140004114)",
+        "virtual GetFileSizeEx C:\\native-probe.bin => 0x1",
+        "api kernel32.dll!CloseHandle at 0x7FF800000050",
+        "call from 0x14000118A (rcx 0x31000000, rdx 0x140004118, r8 0x5, r9 0x140004114)",
+        "virtual CloseHandle => 0x1",
+        "api kernel32.dll!GetFileAttributesW at 0x7FF800000060",
+        "call from 0x1400011AE (rcx 0x140004400, rdx 0x140004118, r8 0x5, r9 0x140004114)",
+        "virtual GetFileAttributesW C:\\native-probe.bin => 0x20"
+      ],
+      "capture_provenance": {
+        "kind": "self_generated_benign_fixture_emulation",
+        "fixture_path": "work/native_pe_workflows/64_file.pe",
+        "fixture_sha256": "65e90a8f6d49a711dc835c53a2410b3db05f57ef06cc417e7a3be739adef1cc3",
+        "fixture_source_path": "work/native_pe_workflows/64_file.s",
+        "fixture_source_sha256": "3d7c343eceecfc555503a7dfa88dbdb68a4683aa86a7a41dfae35d193402cab0",
+        "source_hashes": {
+          "work/native_pe_workflows.py": "4763b29bc96b6eb935dc898d5566c4e7a64db7ba7712dfbbd29ae6f7a85b63f8",
+          "work/build_native.py": "9b242d7244d525ff4c93ab2f3f352319decaacb0438e63012a24096a8fa0fc62",
+          "work/behavior_raw_capture/NativeBehaviorAuditCapture.pas": "a7096d54fd87d3ae94e4f1b94653688da5752a4eed174a017016391e2bd9dd6b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X86.pas": "edd0b2011dd6d258ea6fab982f79548bf08f7a54dcc3a3f6592599c9b76ee69b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X64.pas": "eaede34d91d117c36b962f80d49ebcbc801857d7ac8b893c43453b88b11571d9",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Windows.pas": "190c0fafc1b8299f005b24a01bb5b86f5c5fbb99d1709abb8a6615c8e09486e0",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Numeric.pas": "71dd66c3e32e634de694ce324616e4452386f554e4d6759b797a50614aa727a0"
+        },
+        "native_capture_path": "work/behavior_raw_capture/64_file.raw.json",
+        "native_capture_sha256": "2e3d45a82c89468b2892bf1a556a8aa6ca3143c66568b6737b077290da901761",
+        "harness_binary_path": "work/check_NativeBehaviorAuditCapture/NativeBehaviorAuditCapture",
+        "harness_binary_sha256": "f20cdb2e82cd1633aab9435f3001bf0af3404bd8210c5d8ab0cc79c45b02b8fc",
+        "compiler": {
+          "name": "Free Pascal",
+          "version": "3.2.2",
+          "target": "x86_64-linux",
+          "path": "work/toolchain/fpc/lib/fpc/3.2.2/ppcx64",
+          "sha256": "a52213d83ae39978112836a4b71572eb8cce725d213e6257c70e17f4f3862006"
+        },
+        "fixture_and_source_hashes_verified_before_and_after": true,
+        "host_pe_execution": false,
+        "external_sample_used": false,
+        "normalization_performed": false,
+        "purpose": "API audit capture from existing own file workflow; original API messages and diagnostics retained"
+      },
+      "capture_completion": {
+        "entry_api": "Emu64Unpack",
+        "stop": "esExit",
+        "stop_text": "the program ended (ExitProcess)",
+        "note": "the entry point returned without a jump into the unpacked program",
+        "steps": 74,
+        "return_value": "0x000000000000CAFE",
+        "host_effects_performed": false
+      },
+      "expected_coverage": {
+        "total_events": 7,
+        "events_dropped": 0,
+        "unresolved_events": 0,
+        "matched_events": 3
+      },
+      "absent_facts": [
+        "bytes_written",
+        "bytes_read",
+        "data_nonempty",
+        "destination_path",
+        "target_process_id"
+      ],
+      "expected_facts": {
+        "audit-4": {
+          "file_path": "C:\\native-probe.bin",
+          "requested_bytes": 5,
+          "file_offset": 0
+        },
+        "audit-10": {
+          "file_path": "C:\\native-probe.bin",
+          "requested_bytes": 5,
+          "file_offset": 0
+        }
+      },
+      "expected_evidence": {
+        "observe.file_call": [
+          "audit-1",
+          "audit-4",
+          "audit-10"
+        ]
+      }
+    },
+    {
+      "name": "owned_emulator_audit_64_registry",
+      "trace": {
+        "run_id": "owned_emulator_audit_64_registry",
+        "events": [],
+        "source_kind": "emulator_audit",
+        "architecture": "x64",
+        "scenario_id": "native_capture",
+        "environment": {
+          "profile_id": "native_unspecified",
+          "roots": {}
+        },
+        "events_dropped": 0,
+        "host_effects_performed": false,
+        "source_metadata": {
+          "format": "advanced_diagnostics_v1",
+          "sequence_origin": "native_audit_sequence",
+          "audit_events_seen": 19,
+          "audit_events_retained": 19,
+          "gap_locations_known": true,
+          "gaps": [],
+          "text_sanitized": true,
+          "text_truncated": false,
+          "argument_capture": "up_to_four_abi_slots",
+          "result_capture": "windows_operations_only",
+          "identity_capture": "absent",
+          "read_only_adapter": true,
+          "interpreter_returned": true,
+          "guest_completion_known": true,
+          "stop": "esExit"
+        }
+      },
+      "expected_rules": [
+        "observe.registry_call"
+      ],
+      "absent_techniques": [
+        "T1547.001",
+        "T1486"
+      ],
+      "audit_records": [
+        {
+          "sequence": 1,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 4,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!SetLastError at 0x7FF800000000"
+        },
+        {
+          "sequence": 2,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 4,
+          "stop": "esNone",
+          "message_text": "call from 0x140001018 (rcx 0x1234, rdx 0x1, r8 0x0, r9 0x0)"
+        },
+        {
+          "sequence": 3,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 21,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegCreateKeyExW at 0x7FF800000020"
+        },
+        {
+          "sequence": 4,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 21,
+          "stop": "esNone",
+          "message_text": "call from 0x140001086 (rcx 0xFFFFFFFF80000001, rdx 0x140004400, r8 0x0, r9 0x0)"
+        },
+        {
+          "sequence": 5,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 21,
+          "stop": "esNone",
+          "message_text": "virtual RegCreateKeyExW HKCU\\Software\\NativeLensProbe => 0x0"
+        },
+        {
+          "sequence": 6,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegSetValueExW at 0x7FF800000030"
+        },
+        {
+          "sequence": 7,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "call from 0x1400010E0 (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x1)"
+        },
+        {
+          "sequence": 8,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 35,
+          "stop": "esNone",
+          "message_text": "virtual RegSetValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 9,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 49,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegQueryValueExW at 0x7FF800000040"
+        },
+        {
+          "sequence": 10,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 49,
+          "stop": "esNone",
+          "message_text": "call from 0x14000113D (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)"
+        },
+        {
+          "sequence": 11,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 49,
+          "stop": "esNone",
+          "message_text": "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 12,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 63,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegQueryValueExW at 0x7FF800000040"
+        },
+        {
+          "sequence": 13,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 63,
+          "stop": "esNone",
+          "message_text": "call from 0x14000119D (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)"
+        },
+        {
+          "sequence": 14,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 63,
+          "stop": "esNone",
+          "message_text": "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0"
+        },
+        {
+          "sequence": 15,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 70,
+          "stop": "esNone",
+          "message_text": "api advapi32.dll!RegCloseKey at 0x7FF800000050"
+        },
+        {
+          "sequence": 16,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 70,
+          "stop": "esNone",
+          "message_text": "call from 0x1400011C4 (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)"
+        },
+        {
+          "sequence": 17,
+          "kind": "eakGuestDiagnostic",
+          "phase": "eapRun",
+          "step": 70,
+          "stop": "esNone",
+          "message_text": "virtual RegCloseKey => 0x0"
+        },
+        {
+          "sequence": 18,
+          "kind": "eakApiDispatch",
+          "phase": "eapRun",
+          "step": 75,
+          "stop": "esNone",
+          "message_text": "api kernel32.dll!GetLastError at 0x7FF800000010"
+        },
+        {
+          "sequence": 19,
+          "kind": "eakApiArguments",
+          "phase": "eapRun",
+          "step": 75,
+          "stop": "esNone",
+          "message_text": "call from 0x1400011DE (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)"
+        }
+      ],
+      "original_api_log": [
+        "api kernel32.dll!SetLastError at 0x7FF800000000",
+        "call from 0x140001018 (rcx 0x1234, rdx 0x1, r8 0x0, r9 0x0)",
+        "api advapi32.dll!RegCreateKeyExW at 0x7FF800000020",
+        "call from 0x140001086 (rcx 0xFFFFFFFF80000001, rdx 0x140004400, r8 0x0, r9 0x0)",
+        "virtual RegCreateKeyExW HKCU\\Software\\NativeLensProbe => 0x0",
+        "api advapi32.dll!RegSetValueExW at 0x7FF800000030",
+        "call from 0x1400010E0 (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x1)",
+        "virtual RegSetValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegQueryValueExW at 0x7FF800000040",
+        "call from 0x14000113D (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)",
+        "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegQueryValueExW at 0x7FF800000040",
+        "call from 0x14000119D (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)",
+        "virtual RegQueryValueExW HKCU\\Software\\NativeLensProbe [Greeting] => 0x0",
+        "api advapi32.dll!RegCloseKey at 0x7FF800000050",
+        "call from 0x1400011C4 (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)",
+        "virtual RegCloseKey => 0x0",
+        "api kernel32.dll!GetLastError at 0x7FF800000010",
+        "call from 0x1400011DE (rcx 0x31000000, rdx 0x140004500, r8 0x0, r9 0x140004114)"
+      ],
+      "capture_provenance": {
+        "kind": "self_generated_benign_fixture_emulation",
+        "fixture_path": "work/native_pe_workflows/64_registry.pe",
+        "fixture_sha256": "b21ee9ab26595ea30f5cfaa0aaa2c14e9c579425f652c839517bae6f578c37c2",
+        "fixture_source_path": "work/native_pe_workflows/64_registry.s",
+        "fixture_source_sha256": "b059d685ccf8798509cbf89d1e74ffa656b3ad32838a2d8bda4207473e165f91",
+        "source_hashes": {
+          "work/native_pe_workflows.py": "4763b29bc96b6eb935dc898d5566c4e7a64db7ba7712dfbbd29ae6f7a85b63f8",
+          "work/build_native.py": "9b242d7244d525ff4c93ab2f3f352319decaacb0438e63012a24096a8fa0fc62",
+          "work/behavior_raw_capture/NativeBehaviorAuditCapture.pas": "a7096d54fd87d3ae94e4f1b94653688da5752a4eed174a017016391e2bd9dd6b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X86.pas": "edd0b2011dd6d258ea6fab982f79548bf08f7a54dcc3a3f6592599c9b76ee69b",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.X64.pas": "eaede34d91d117c36b962f80d49ebcbc801857d7ac8b893c43453b88b11571d9",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Windows.pas": "190c0fafc1b8299f005b24a01bb5b86f5c5fbb99d1709abb8a6615c8e09486e0",
+          "NativeLens/src/emulation/NativeLens.EmuAdv.Numeric.pas": "71dd66c3e32e634de694ce324616e4452386f554e4d6759b797a50614aa727a0"
+        },
+        "native_capture_path": "work/behavior_raw_capture/64_registry.raw.json",
+        "native_capture_sha256": "87a6ba6a7f747e497cc497a7844bf2d866f3fb528ec937389073531b78d2965e",
+        "harness_binary_path": "work/check_NativeBehaviorAuditCapture/NativeBehaviorAuditCapture",
+        "harness_binary_sha256": "f20cdb2e82cd1633aab9435f3001bf0af3404bd8210c5d8ab0cc79c45b02b8fc",
+        "compiler": {
+          "name": "Free Pascal",
+          "version": "3.2.2",
+          "target": "x86_64-linux",
+          "path": "work/toolchain/fpc/lib/fpc/3.2.2/ppcx64",
+          "sha256": "a52213d83ae39978112836a4b71572eb8cce725d213e6257c70e17f4f3862006"
+        },
+        "fixture_and_source_hashes_verified_before_and_after": true,
+        "host_pe_execution": false,
+        "external_sample_used": false,
+        "normalization_performed": false,
+        "purpose": "API audit capture from existing own registry workflow; original API messages and diagnostics retained"
+      },
+      "capture_completion": {
+        "entry_api": "Emu64Unpack",
+        "stop": "esExit",
+        "stop_text": "the program ended (ExitProcess)",
+        "note": "the entry point returned without a jump into the unpacked program",
+        "steps": 81,
+        "return_value": "0x000000000000CAFE",
+        "host_effects_performed": false
+      },
+      "expected_coverage": {
+        "total_events": 7,
+        "events_dropped": 0,
+        "unresolved_events": 2,
+        "matched_events": 5
+      },
+      "absent_facts": [
+        "bytes_written",
+        "bytes_read",
+        "data_nonempty",
+        "destination_path",
+        "target_process_id"
+      ],
+      "expected_facts": {
+        "audit-6": {
+          "registry_path": "HKCU\\Software\\NativeLensProbe",
+          "value_name": "Greeting",
+          "value_type": 1
+        }
+      },
+      "expected_evidence": {
+        "observe.registry_call": [
+          "audit-3",
+          "audit-6",
+          "audit-9",
+          "audit-12",
+          "audit-15"
+        ]
+      }
+    }
+  ],
+  "rejected_traces": [
+    {
+      "name": "duplicate_event_id",
+      "trace": {
+        "run_id": "duplicate_event_id",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Temp\\fixture.dat",
+              "bytes_written": 4
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "file_path": "C:\\Temp\\fixture.dat",
+              "bytes_written": 4
+            },
+            "fact_sources": {
+              "file_path": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown_fact",
+      "trace": {
+        "run_id": "unknown_fact",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "invented_fact": 1
+            },
+            "fact_sources": {
+              "invented_fact": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_fact_type",
+      "trace": {
+        "run_id": "wrong_fact_type",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {
+              "bytes_written": "4"
+            },
+            "fact_sources": {
+              "bytes_written": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "numeric_truth_is_not_boolean",
+      "trace": {
+        "run_id": "numeric_truth_is_not_boolean",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "IsDebuggerPresent",
+            "outcome": "success",
+            "facts": {
+              "debugger_present": 1
+            },
+            "fact_sources": {
+              "debugger_present": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw_slot_has_guessed_name",
+      "trace": {
+        "run_id": "raw_slot_has_guessed_name",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {},
+            "arguments": [
+              {
+                "index": 0,
+                "name": "guessed_handle",
+                "raw_value": "0x1"
+              }
+            ],
+            "arguments_layout": "abi_slots"
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign_fact_provenance",
+      "trace": {
+        "run_id": "foreign_fact_provenance",
+        "events": [
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "foreign-run-event"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "uncaptured_argument_provenance",
+      "trace": {
+        "run_id": "uncaptured_argument_provenance",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "advapi32.dll",
+            "api": "RegSetValueExW",
+            "outcome": "success",
+            "facts": {
+              "value_type": 1
+            },
+            "fact_sources": {
+              "value_type": {
+                "source_kind": "decoded_argument",
+                "event_ids": [
+                  "e1"
+                ],
+                "argument_indices": [
+                  3
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "future_fact_provenance",
+      "trace": {
+        "run_id": "future_fact_provenance",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteProcessMemory",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "bytes_written": 512,
+              "memory_base": "0x7000",
+              "memory_size": 512
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "bytes_written": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_base": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "memory_size": {
+                "event_ids": [
+                  "e1"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          },
+          {
+            "id": "e2",
+            "sequence": 2,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "CreateRemoteThread",
+            "outcome": "success",
+            "facts": {
+              "target_process_id": 4242,
+              "target_process_instance": "p4242:g1",
+              "start_in_written_region": true,
+              "start_address": "0x7080"
+            },
+            "fact_sources": {
+              "target_process_id": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "target_process_instance": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_in_written_region": {
+                "event_ids": [
+                  "e1",
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              },
+              "start_address": {
+                "event_ids": [
+                  "e2"
+                ],
+                "source_kind": "fixture_assertion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate_argument_index",
+      "trace": {
+        "run_id": "duplicate_argument_index",
+        "events": [
+          {
+            "id": "e1",
+            "sequence": 1,
+            "pid": 1000,
+            "tid": 1001,
+            "module": "kernel32.dll",
+            "api": "WriteFile",
+            "outcome": "success",
+            "facts": {},
+            "fact_sources": {},
+            "arguments_layout": "abi_slots",
+            "arguments": [
+              {
+                "index": 0,
+                "raw_value": "0x1"
+              },
+              {
+                "index": 0,
+                "raw_value": "0x2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "reversed_gap_boundaries",
+      "trace": {
+        "run_id": "reversed_gap_boundaries",
+        "events": [],
+        "events_dropped": 1,
+        "source_metadata": {
+          "gaps": [
+            {
+              "reason": "unknown",
+              "after_sequence": 3,
+              "before_sequence": 2
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{7D3A5E12-9B64-4C8F-A1D0-3E5B2F7C9A46}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="apps\NativeLens.GUI\NativeLens.GUI.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.PE\NativeLens.PE.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.PeJson\NativeLens.PeJson.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="tests\delphi\rttidump\RttiDump.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="_dev\tests\CompareNativePe\CompareNativePe.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="_dev\tests\PeRobust\PeRobust.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="_dev\fixtures\ruleprobe\RuleProbe64.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="_dev\fixtures\src\A\FixtureA.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="_dev\fixtures\src\B\FixtureB.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Auto\NativeLens.Auto.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Core\NativeLens.Core.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.EmuWorker\NativeLens.EmuWorker.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.SolveWorker\NativeLens.SolveWorker.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Diff\NativeLens.Diff.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="kb\engine\NativeLensKBTests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="kb\engine\NativeLensKB.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Hex\NativeLens.Hex.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Restore\NativeLens.Restore.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Restore.CoreTool\NativeLens.Restore.CoreTool.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="tests\NativeLens.Restore\NativeLens.Restore.Tests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="apps\NativeLens.Shim.File\NativeLens.Shim.File.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="NativeLens_GUI">
+        <MSBuild Projects="apps\NativeLens.GUI\NativeLens.GUI.dproj"/>
+    </Target>
+    <Target Name="NativeLens_GUI:Clean">
+        <MSBuild Projects="apps\NativeLens.GUI\NativeLens.GUI.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_GUI:Make">
+        <MSBuild Projects="apps\NativeLens.GUI\NativeLens.GUI.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_PE">
+        <MSBuild Projects="apps\NativeLens.PE\NativeLens.PE.dproj"/>
+    </Target>
+    <Target Name="NativeLens_PE:Clean">
+        <MSBuild Projects="apps\NativeLens.PE\NativeLens.PE.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_PE:Make">
+        <MSBuild Projects="apps\NativeLens.PE\NativeLens.PE.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_PeJson">
+        <MSBuild Projects="apps\NativeLens.PeJson\NativeLens.PeJson.dproj"/>
+    </Target>
+    <Target Name="NativeLens_PeJson:Clean">
+        <MSBuild Projects="apps\NativeLens.PeJson\NativeLens.PeJson.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_PeJson:Make">
+        <MSBuild Projects="apps\NativeLens.PeJson\NativeLens.PeJson.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="RttiDump">
+        <MSBuild Projects="tests\delphi\rttidump\RttiDump.dproj"/>
+    </Target>
+    <Target Name="RttiDump:Clean">
+        <MSBuild Projects="tests\delphi\rttidump\RttiDump.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RttiDump:Make">
+        <MSBuild Projects="tests\delphi\rttidump\RttiDump.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CompareNativePe">
+        <MSBuild Projects="_dev\tests\CompareNativePe\CompareNativePe.dproj"/>
+    </Target>
+    <Target Name="CompareNativePe:Clean">
+        <MSBuild Projects="_dev\tests\CompareNativePe\CompareNativePe.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CompareNativePe:Make">
+        <MSBuild Projects="_dev\tests\CompareNativePe\CompareNativePe.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PeRobust">
+        <MSBuild Projects="_dev\tests\PeRobust\PeRobust.dproj"/>
+    </Target>
+    <Target Name="PeRobust:Clean">
+        <MSBuild Projects="_dev\tests\PeRobust\PeRobust.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PeRobust:Make">
+        <MSBuild Projects="_dev\tests\PeRobust\PeRobust.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="RuleProbe64">
+        <MSBuild Projects="_dev\fixtures\ruleprobe\RuleProbe64.dproj"/>
+    </Target>
+    <Target Name="RuleProbe64:Clean">
+        <MSBuild Projects="_dev\fixtures\ruleprobe\RuleProbe64.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RuleProbe64:Make">
+        <MSBuild Projects="_dev\fixtures\ruleprobe\RuleProbe64.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FixtureA">
+        <MSBuild Projects="_dev\fixtures\src\A\FixtureA.dproj"/>
+    </Target>
+    <Target Name="FixtureA:Clean">
+        <MSBuild Projects="_dev\fixtures\src\A\FixtureA.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FixtureA:Make">
+        <MSBuild Projects="_dev\fixtures\src\A\FixtureA.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FixtureB">
+        <MSBuild Projects="_dev\fixtures\src\B\FixtureB.dproj"/>
+    </Target>
+    <Target Name="FixtureB:Clean">
+        <MSBuild Projects="_dev\fixtures\src\B\FixtureB.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FixtureB:Make">
+        <MSBuild Projects="_dev\fixtures\src\B\FixtureB.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Auto">
+        <MSBuild Projects="apps\NativeLens.Auto\NativeLens.Auto.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Auto:Clean">
+        <MSBuild Projects="apps\NativeLens.Auto\NativeLens.Auto.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Auto:Make">
+        <MSBuild Projects="apps\NativeLens.Auto\NativeLens.Auto.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Core">
+        <MSBuild Projects="apps\NativeLens.Core\NativeLens.Core.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Core:Clean">
+        <MSBuild Projects="apps\NativeLens.Core\NativeLens.Core.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Core:Make">
+        <MSBuild Projects="apps\NativeLens.Core\NativeLens.Core.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_EmuWorker">
+        <MSBuild Projects="apps\NativeLens.EmuWorker\NativeLens.EmuWorker.dproj"/>
+    </Target>
+    <Target Name="NativeLens_EmuWorker:Clean">
+        <MSBuild Projects="apps\NativeLens.EmuWorker\NativeLens.EmuWorker.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_EmuWorker:Make">
+        <MSBuild Projects="apps\NativeLens.EmuWorker\NativeLens.EmuWorker.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_SolveWorker">
+        <MSBuild Projects="apps\NativeLens.SolveWorker\NativeLens.SolveWorker.dproj"/>
+    </Target>
+    <Target Name="NativeLens_SolveWorker:Clean">
+        <MSBuild Projects="apps\NativeLens.SolveWorker\NativeLens.SolveWorker.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_SolveWorker:Make">
+        <MSBuild Projects="apps\NativeLens.SolveWorker\NativeLens.SolveWorker.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Diff">
+        <MSBuild Projects="apps\NativeLens.Diff\NativeLens.Diff.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Diff:Clean">
+        <MSBuild Projects="apps\NativeLens.Diff\NativeLens.Diff.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Diff:Make">
+        <MSBuild Projects="apps\NativeLens.Diff\NativeLens.Diff.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLensKBTests">
+        <MSBuild Projects="kb\engine\NativeLensKBTests.dproj"/>
+    </Target>
+    <Target Name="NativeLensKBTests:Clean">
+        <MSBuild Projects="kb\engine\NativeLensKBTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLensKBTests:Make">
+        <MSBuild Projects="kb\engine\NativeLensKBTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLensKB">
+        <MSBuild Projects="kb\engine\NativeLensKB.dproj"/>
+    </Target>
+    <Target Name="NativeLensKB:Clean">
+        <MSBuild Projects="kb\engine\NativeLensKB.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLensKB:Make">
+        <MSBuild Projects="kb\engine\NativeLensKB.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Hex">
+        <MSBuild Projects="apps\NativeLens.Hex\NativeLens.Hex.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Hex:Clean">
+        <MSBuild Projects="apps\NativeLens.Hex\NativeLens.Hex.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Hex:Make">
+        <MSBuild Projects="apps\NativeLens.Hex\NativeLens.Hex.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Restore">
+        <MSBuild Projects="apps\NativeLens.Restore\NativeLens.Restore.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Restore:Clean">
+        <MSBuild Projects="apps\NativeLens.Restore\NativeLens.Restore.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Restore:Make">
+        <MSBuild Projects="apps\NativeLens.Restore\NativeLens.Restore.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Restore_CoreTool">
+        <MSBuild Projects="apps\NativeLens.Restore.CoreTool\NativeLens.Restore.CoreTool.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Restore_CoreTool:Clean">
+        <MSBuild Projects="apps\NativeLens.Restore.CoreTool\NativeLens.Restore.CoreTool.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Restore_CoreTool:Make">
+        <MSBuild Projects="apps\NativeLens.Restore.CoreTool\NativeLens.Restore.CoreTool.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Restore_Tests">
+        <MSBuild Projects="tests\NativeLens.Restore\NativeLens.Restore.Tests.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Restore_Tests:Clean">
+        <MSBuild Projects="tests\NativeLens.Restore\NativeLens.Restore.Tests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Restore_Tests:Make">
+        <MSBuild Projects="tests\NativeLens.Restore\NativeLens.Restore.Tests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeLens_Shim_File">
+        <MSBuild Projects="apps\NativeLens.Shim.File\NativeLens.Shim.File.dproj"/>
+    </Target>
+    <Target Name="NativeLens_Shim_File:Clean">
+        <MSBuild Projects="apps\NativeLens.Shim.File\NativeLens.Shim.File.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeLens_Shim_File:Make">
+        <MSBuild Projects="apps\NativeLens.Shim.File\NativeLens.Shim.File.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="NativeLens_GUI;NativeLens_PE;NativeLens_PeJson;RttiDump;CompareNativePe;PeRobust;RuleProbe64;FixtureA;FixtureB;NativeLens_Auto;NativeLens_Core;NativeLens_EmuWorker;NativeLens_SolveWorker;NativeLens_Diff;NativeLensKBTests;NativeLensKB;NativeLens_Hex;NativeLens_Restore;NativeLens_Restore_CoreTool;NativeLens_Restore_Tests;NativeLens_Shim_File"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="NativeLens_GUI:Clean;NativeLens_PE:Clean;NativeLens_PeJson:Clean;RttiDump:Clean;CompareNativePe:Clean;PeRobust:Clean;RuleProbe64:Clean;FixtureA:Clean;FixtureB:Clean;NativeLens_Auto:Clean;NativeLens_Core:Clean;NativeLens_EmuWorker:Clean;NativeLens_SolveWorker:Clean;NativeLens_Diff:Clean;NativeLensKBTests:Clean;NativeLensKB:Clean;NativeLens_Hex:Clean;NativeLens_Restore:Clean;NativeLens_Restore_CoreTool:Clean;NativeLens_Restore_Tests:Clean;NativeLens_Shim_File:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="NativeLens_GUI:Make;NativeLens_PE:Make;NativeLens_PeJson:Make;RttiDump:Make;CompareNativePe:Make;PeRobust:Make;RuleProbe64:Make;FixtureA:Make;FixtureB:Make;NativeLens_Auto:Make;NativeLens_Core:Make;NativeLens_EmuWorker:Make;NativeLens_SolveWorker:Make;NativeLens_Diff:Make;NativeLensKBTests:Make;NativeLensKB:Make;NativeLens_Hex:Make;NativeLens_Restore:Make;NativeLens_Restore_CoreTool:Make;NativeLens_Restore_Tests:Make;NativeLens_Shim_File:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,9 @@
+# The flow of NativeLens.Auto when no --flow is given: the PE report, then the analysis that fits the kind of the file.
+# Steps run in order; "if <tag>:" runs a step only for files that have the tag, "if not <tag>:" for the others.
+# Tags: pe, delphi, dotnet, native, packed, x64, x86, dll, the packers (upx, ...) and the language (go, rust, ...)
+kind
+if pe: pe-json --no-tree
+if pe: pe-report html
+if delphi: delphi
+if dotnet: net
+if pe: embedded

@@ -1,0 +1,60 @@
+{
+  "schema": "nativelens.shim/2",
+  "diagnostics": {
+    "logPaths": false
+  },
+  "rules": [
+    {
+      "id": "legacy-dns-host",
+      "enabled": true,
+      "group": "network",
+      "protocol": "winsock",
+      "sourceHost": "old-service.invalid",
+      "sourcePort": 42001,
+      "targetHost": "new-service.invalid",
+      "targetPort": 42002,
+      "mode": "observe",
+      "priority": 100,
+      "fallback": "deny"
+    },
+    {
+      "id": "legacy-numeric-loopback",
+      "enabled": true,
+      "group": "network",
+      "protocol": "winsock",
+      "sourceHost": "127.0.0.2",
+      "sourcePort": 42001,
+      "targetHost": "127.0.0.1",
+      "targetPort": 42002,
+      "mode": "disabled",
+      "priority": 101,
+      "fallback": "deny"
+    },
+    {
+      "id": "legacy-winhttp-port",
+      "enabled": true,
+      "group": "network",
+      "protocol": "winhttp",
+      "sourceHost": "localhost",
+      "sourcePort": 42001,
+      "targetHost": "localhost",
+      "targetPort": 42002,
+      "mode": "observe",
+      "priority": 100,
+      "fallback": "deny"
+    },
+    {
+      "id": "legacy-wininet-port",
+      "enabled": true,
+      "group": "network",
+      "protocol": "wininet",
+      "sourceHost": "localhost",
+      "sourcePort": 42001,
+      "targetHost": "localhost",
+      "targetPort": 42002,
+      "mode": "observe",
+      "priority": 100,
+      "fallback": "deny"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "nativelens.shim.file/1",
+  "diagnostics": {
+    "logPaths": false
+  },
+  "rules": [
+    {
+      "id": "legacy-settings",
+      "enabled": true,
+      "group": "file",
+      "source": "C:\\Program Files\\LegacyApp",
+      "target": "%LOCALAPPDATA%\\NativeLens\\Shims\\LegacyApp\\Files",
+      "mode": "redirect",
+      "priority": 100,
+      "fallback": "deny"
+    }
+  ]
+}

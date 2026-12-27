@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Expected: impersonation (low): the version information claims Microsoft, nothing is signed. -->
+  <PropertyGroup>
+    <Company>Microsoft Corporation</Company>
+    <Product>Microsoft Edge Update</Product>
+    <Copyright>(c) Microsoft Corporation. All rights reserved.</Copyright>
+  </PropertyGroup>
+</Project>

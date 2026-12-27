@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Harmless malware SIMULATOR for testing NativeLens. It prints what a multi-stage sample would do and does none of it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NativeLens.SafeSim</AssemblyName>
+    <RootNamespace>NativeLens.SafeSim</RootNamespace>
+  </PropertyGroup>
+
+</Project>

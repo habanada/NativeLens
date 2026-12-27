@@ -1,0 +1,2443 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "nativelens.behavior.windows",
+  "ruleset_version": "1.0.0",
+  "attack_metadata": {
+    "publisher": "MITRE",
+    "domain": "enterprise-attack",
+    "version": "20.1",
+    "release_date": "2026-11-05",
+    "reviewed_on": "2026-12-23",
+    "sources": [
+      {
+        "title": "ATT&CK Version History",
+        "url": "https://attack.mitre.org/resources/versions/"
+      },
+      {
+        "title": "ATT&CK Website Changelog",
+        "url": "https://attack.mitre.org/resources/changelog"
+      },
+      {
+        "title": "Enterprise ATT&CK v20.1 STIX 2.1 collection",
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json"
+      },
+      {
+        "title": "Enterprise tactics",
+        "url": "https://attack.mitre.org/tactics/enterprise/"
+      }
+    ],
+    "tactics": [
+      {
+        "id": "TA0002",
+        "name": "Execution",
+        "url": "https://attack.mitre.org/tactics/TA0002/"
+      },
+      {
+        "id": "TA0003",
+        "name": "Persistence",
+        "url": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      {
+        "id": "TA0004",
+        "name": "Privilege Escalation",
+        "url": "https://attack.mitre.org/tactics/TA0004/"
+      },
+      {
+        "id": "TA0005",
+        "name": "Stealth",
+        "url": "https://attack.mitre.org/tactics/TA0005/"
+      },
+      {
+        "id": "TA0112",
+        "name": "Defense Impairment",
+        "url": "https://attack.mitre.org/tactics/TA0112/"
+      },
+      {
+        "id": "TA0006",
+        "name": "Credential Access",
+        "url": "https://attack.mitre.org/tactics/TA0006/"
+      },
+      {
+        "id": "TA0007",
+        "name": "Discovery",
+        "url": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      {
+        "id": "TA0009",
+        "name": "Collection",
+        "url": "https://attack.mitre.org/tactics/TA0009/"
+      },
+      {
+        "id": "TA0011",
+        "name": "Command and Control",
+        "url": "https://attack.mitre.org/tactics/TA0011/"
+      },
+      {
+        "id": "TA0040",
+        "name": "Impact",
+        "url": "https://attack.mitre.org/tactics/TA0040/"
+      }
+    ],
+    "notes": [
+      "ATT&CK v20.1 uses TA0005 Stealth and TA0112 Defense Impairment. The names are not taken over from an older Defense Evasion matrix.",
+      "Tactic membership describes the official technique definition, not all goals that are proven in a single trace. The rules are a conservative evaluation logic of NativeLens, not official MITRE detectors."
+    ]
+  },
+  "techniques": [
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "tactic_ids": [
+        "TA0003",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1547/001/",
+      "parent_id": "T1547",
+      "parent_name": "Boot or Logon Autostart Execution",
+      "technique_version": "2.1",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1543.003",
+      "name": "Windows Service",
+      "tactic_ids": [
+        "TA0003",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1543/003/",
+      "parent_id": "T1543",
+      "parent_name": "Create or Modify System Process",
+      "technique_version": "1.6",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1569.002",
+      "name": "Service Execution",
+      "tactic_ids": [
+        "TA0002"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1569/002/",
+      "parent_id": "T1569",
+      "parent_name": "System Services",
+      "technique_version": "1.3",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "tactic_ids": [
+        "TA0011"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/001/",
+      "parent_id": "T1071",
+      "parent_name": "Application Layer Protocol",
+      "technique_version": "1.5",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactic_ids": [
+        "TA0011"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1105/",
+      "technique_version": "2.6",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1055",
+      "name": "Process Injection",
+      "tactic_ids": [
+        "TA0005",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1055/",
+      "technique_version": "2.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "tactic_ids": [
+        "TA0005",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1055/012/",
+      "parent_id": "T1055",
+      "parent_name": "Process Injection",
+      "technique_version": "2.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1055.003",
+      "name": "Thread Execution Hijacking",
+      "tactic_ids": [
+        "TA0005",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1055/003/",
+      "parent_id": "T1055",
+      "parent_name": "Process Injection",
+      "technique_version": "2.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1055.004",
+      "name": "Asynchronous Procedure Call",
+      "tactic_ids": [
+        "TA0005",
+        "TA0004"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1055/004/",
+      "parent_id": "T1055",
+      "parent_name": "Process Injection",
+      "technique_version": "2.0",
+      "last_modified": "2026-11-04"
+    },
+    {
+      "id": "T1622",
+      "name": "Debugger Evasion",
+      "tactic_ids": [
+        "TA0005",
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1622/",
+      "technique_version": "2.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "tactic_ids": [
+        "TA0005",
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1497/001/",
+      "parent_id": "T1497",
+      "parent_name": "Virtualization/Sandbox Evasion",
+      "technique_version": "3.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1497.003",
+      "name": "Time Based Checks",
+      "tactic_ids": [
+        "TA0005",
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1497/003/",
+      "parent_id": "T1497",
+      "parent_name": "Virtualization/Sandbox Evasion",
+      "technique_version": "3.0",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1082",
+      "name": "System Information Discovery",
+      "tactic_ids": [
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1082/",
+      "technique_version": "3.0",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1033",
+      "name": "System Owner/User Discovery",
+      "tactic_ids": [
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1033/",
+      "technique_version": "1.6",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1057",
+      "name": "Process Discovery",
+      "tactic_ids": [
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1057/",
+      "technique_version": "1.6",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactic_ids": [
+        "TA0007"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1083/",
+      "technique_version": "1.7",
+      "last_modified": "2026-09-11"
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "tactic_ids": [
+        "TA0009",
+        "TA0006"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1056/001/",
+      "parent_id": "T1056",
+      "parent_name": "Input Capture",
+      "technique_version": "1.3",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1115",
+      "name": "Clipboard Data",
+      "tactic_ids": [
+        "TA0009"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1115/",
+      "technique_version": "1.2",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "tactic_ids": [
+        "TA0009"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1113/",
+      "technique_version": "1.1",
+      "last_modified": "2026-05-12"
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "tactic_ids": [
+        "TA0040"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1490/",
+      "technique_version": "1.6",
+      "last_modified": "2026-11-04"
+    },
+    {
+      "id": "T1027.007",
+      "name": "Dynamic API Resolution",
+      "tactic_ids": [
+        "TA0005"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1027/007/",
+      "parent_id": "T1027",
+      "parent_name": "Obfuscated Files or Information",
+      "technique_version": "2.0",
+      "last_modified": "2026-05-12"
+    }
+  ],
+  "evaluation_contract": {
+    "input_schema": "trace-report.schema.json",
+    "api_catalog": "windows-api-catalog.json",
+    "correlation_scope": [
+      "run_id",
+      "scenario_id"
+    ],
+    "cross_trace_correlation": false,
+    "event_order": "strictly_increasing_sequence",
+    "max_sequence_gap_basis": "last_sequence_minus_first_sequence",
+    "sequence_steps_are_distinct": true,
+    "missing_fields_match": false,
+    "api_names_case_sensitive": true,
+    "module_names_case_sensitive": false,
+    "module_representation": "full_dll_basename",
+    "require_catalog_api_module_pair": true,
+    "registry_key": {
+      "hive_aliases": {
+        "HKEY_CURRENT_USER": "HKCU",
+        "HKEY_LOCAL_MACHINE": "HKLM"
+      },
+      "case_sensitive": false,
+      "match": "exact_key",
+      "multiple_values": "any_of",
+      "allow_substring": false
+    },
+    "path_under": {
+      "root_source": "trace.environment.roots",
+      "multiple_values": "any_of",
+      "match": "normalized_strict_descendant",
+      "reject": [
+        "missing_root",
+        "relative_or_unresolved_path",
+        "device_path",
+        "alternate_data_stream",
+        "root_itself"
+      ]
+    },
+    "evidence_links": "Every link requires that fact_sources of the named fact contains the ID of the source_step that was actually matched; a general Boolean statement is not enough.",
+    "identity": "Process and object identifiers are local to the trace and bound to a lifetime. Missing join fields or a reused numeric PID/handle without a generation prevent a sequence assignment.",
+    "outcomes": {
+      "success": "Result proven by the API contract and the actual model state; a general success stub without the required side effects is not enough.",
+      "failure": "Confirmed negative API result; the call attempt remains observed.",
+      "blocked": "Explicitly blocked call; no completed effect.",
+      "unknown": "The return contract, the ABI or the required data are not sufficient for a decision on the result."
+    },
+    "reporting": {
+      "host_effects_performed": false,
+      "observed_attempt": "The event first proves only the logged guest call.",
+      "modeled_success": "Only outcome=success with a confirmed model state; every technique rule requires success at all steps.",
+      "synthetic_outcome": "A return value produced in the model stays synthetic and is no host success. source_kind and the scenario must be kept in the report.",
+      "uncertainty": "possible denotes a technique candidate; supported denotes the proven technical pattern, not malicious intent. Event gaps, missing facts and model limits must stay visible.",
+      "coverage": "events_dropped and unresolvable events allow neither claims of completeness nor conclusions from absence."
+    },
+    "no_execution": [
+      "host_network",
+      "host_process_creation",
+      "host_registry_changes",
+      "host_file_changes",
+      "cryptographic_operations"
+    ],
+    "legacy_adapter": "Pre-decoded raw arguments, requested byte counts and mere source paths are not added as fully resolved facts. Missing evidence disables the specific rule, while generic observations remain."
+  },
+  "rules": [
+    {
+      "id": "observe.registry_call",
+      "category": "persistence",
+      "behavior": "Registry call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "RegCreateKeyExA",
+            "RegCreateKeyExW",
+            "RegOpenKeyExA",
+            "RegOpenKeyExW",
+            "RegSetValueExA",
+            "RegSetValueExW",
+            "RegQueryValueExA",
+            "RegQueryValueExW",
+            "RegDeleteValueA",
+            "RegDeleteValueW",
+            "RegDeleteKeyA",
+            "RegDeleteKeyW",
+            "RegCloseKey"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1112/"
+      ],
+      "limitations": [
+        "Records the call including failed, blocked and unknown results; the API alone proves neither persistence nor a registry change.",
+        "registry_path comes from the decoded subkey and the resolved registry object of the same handle generation. Unknown paths, value types or data are not added."
+      ]
+    },
+    {
+      "id": "persist.registry_run_value",
+      "category": "persistence",
+      "behavior": "Non-empty autostart value written in the registry model",
+      "techniques": [
+        {
+          "id": "T1547.001",
+          "confidence": "supported"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "RegSetValueExA",
+            "RegSetValueExW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.registry_path",
+              "op": "registry_key",
+              "value": [
+                "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+                "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+              ]
+            },
+            {
+              "field": "facts.value_name",
+              "op": "exists"
+            },
+            {
+              "field": "facts.value_type",
+              "op": "in",
+              "value": [
+                1,
+                2
+              ]
+            },
+            {
+              "field": "facts.data_nonempty",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1547/001/"
+      ],
+      "limitations": [
+        "Requires the completely resolved exact Run/RunOnce key as well as a decoded value name, REG_SZ/REG_EXPAND_SZ and confirmed non-empty data; an API name or cbData alone is not enough.",
+        "success denotes the confirmed model result. A generic success stub proves no actual start at logon; legitimate autostart entries remain possible.",
+        "Other keys, failed write calls and arbitrary AppData files do not receive this assignment."
+      ]
+    },
+    {
+      "id": "persist.startup_file_write",
+      "category": "persistence",
+      "behavior": "Data written to a file under a confirmed autostart folder",
+      "techniques": [
+        {
+          "id": "T1547.001",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "WriteFile"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.file_path",
+              "op": "path_under",
+              "value": [
+                "startup_user",
+                "startup_common"
+              ]
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1547/001/"
+      ],
+      "limitations": [
+        "file_path must come from the opened file object; startup_user/startup_common must be present in the trace as resolved virtual roots.",
+        "bytes_written is the confirmed transferred amount, never the requested buffer length. Path similarity, the root folder itself, ADS and unresolved relative paths are not enough.",
+        "File type, executability and a later logon are not proven; an ordinary data file can also lie in this folder."
+      ]
+    },
+    {
+      "id": "persist.startup_file_copy",
+      "category": "persistence",
+      "behavior": "File copy to a confirmed autostart folder modelled",
+      "techniques": [
+        {
+          "id": "T1547.001",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CopyFileA",
+            "CopyFileW",
+            "CopyFileExA",
+            "CopyFileExW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.file_path",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.destination_path",
+              "op": "path_under",
+              "value": [
+                "startup_user",
+                "startup_common"
+              ]
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1547/001/"
+      ],
+      "limitations": [
+        "destination_path must come separately from the destination argument; a legacy log with only the source path proves no destination folder.",
+        "success confirms at most the modelled copy. Without file type and logon execution the persistence effect stays uncertain; legitimate installations are a counter case."
+      ]
+    },
+    {
+      "id": "observe.service_call",
+      "category": "services",
+      "behavior": "Service control call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "OpenSCManagerA",
+            "OpenSCManagerW",
+            "OpenServiceA",
+            "OpenServiceW",
+            "CreateServiceA",
+            "CreateServiceW",
+            "StartServiceA",
+            "StartServiceW",
+            "ControlService",
+            "DeleteService",
+            "CloseServiceHandle"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1543/003/",
+        "https://attack.mitre.org/techniques/T1569/002/"
+      ],
+      "limitations": [
+        "An SCM or service handle alone is neither persistence nor execution. service_name is the internal name of the resolved virtual service object.",
+        "Errors, blocked results and unknown return contracts stay visible; no successful service start is derived from them."
+      ]
+    },
+    {
+      "id": "persist.service_autostart",
+      "category": "persistence",
+      "behavior": "Automatically starting Windows service created in the model",
+      "techniques": [
+        {
+          "id": "T1543.003",
+          "confidence": "supported"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CreateServiceA",
+            "CreateServiceW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.service_name",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.service_binary_path",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.start_type",
+              "op": "eq",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1543/003/"
+      ],
+      "limitations": [
+        "Requires a decoded internal service name, binary path and SERVICE_AUTO_START. An opening SCM call or an unknown start flag is not enough.",
+        "A returned synthetic handle proves no host service and no later restart. Regular service installation has the same technical pattern."
+      ]
+    },
+    {
+      "id": "execute.created_service",
+      "category": "services",
+      "behavior": "Start of a previously created service requested in the model",
+      "techniques": [
+        {
+          "id": "T1569.002",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "CreateServiceA",
+            "CreateServiceW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.service_name",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.service_binary_path",
+              "op": "nonempty"
+            }
+          ]
+        },
+        {
+          "apis": [
+            "StartServiceA",
+            "StartServiceW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.service_name",
+          "facts.object_id",
+          "facts.object_generation"
+        ],
+        "max_sequence_gap": 128
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1569/002/"
+      ],
+      "limitations": [
+        "Both events must name the same internal service name and the same resolved service object with an unchanged generation; reused raw handles must not be joined.",
+        "StartService success proves the assumed start request, not executed service code. Regular installation and maintenance are counter cases."
+      ]
+    },
+    {
+      "id": "observe.network_call",
+      "category": "network",
+      "behavior": "Network or name resolution call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "WSAStartup",
+            "socket",
+            "connect",
+            "WSAConnect",
+            "send",
+            "WSASend",
+            "recv",
+            "gethostbyname",
+            "getaddrinfo",
+            "closesocket",
+            "InternetOpenA",
+            "InternetOpenW",
+            "InternetConnectA",
+            "InternetConnectW",
+            "HttpOpenRequestA",
+            "HttpOpenRequestW",
+            "HttpSendRequestA",
+            "HttpSendRequestW",
+            "HttpSendRequestExA",
+            "HttpSendRequestExW",
+            "InternetReadFile",
+            "InternetCloseHandle",
+            "URLDownloadToFileA",
+            "URLDownloadToFileW",
+            "WinHttpOpen",
+            "WinHttpConnect",
+            "WinHttpOpenRequest",
+            "WinHttpSendRequest",
+            "WinHttpReceiveResponse",
+            "WinHttpReadData",
+            "WinHttpCloseHandle"
+          ],
+          "modules": [
+            "ws2_32.dll",
+            "wininet.dll",
+            "urlmon.dll",
+            "winhttp.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1071/001/",
+        "https://attack.mitre.org/techniques/T1105/"
+      ],
+      "limitations": [
+        "The evaluation is offline; calls, targets and confirmed amounts are read only from the trace. No connections or DNS queries are made.",
+        "HTTP, DNS and sockets are ordinary program functions. Neither a host name nor a synthetic network handle proves C2, exfiltration or an answered request."
+      ]
+    },
+    {
+      "id": "network.http_possible_c2",
+      "category": "network",
+      "behavior": "HTTP request sent in the network model; possible C2 communication",
+      "techniques": [
+        {
+          "id": "T1071.001",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "HttpSendRequestA",
+            "HttpSendRequestW",
+            "HttpSendRequestExA",
+            "HttpSendRequestExW",
+            "WinHttpSendRequest"
+          ],
+          "modules": [
+            "wininet.dll",
+            "winhttp.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.protocol",
+              "op": "in",
+              "value": [
+                "http",
+                "https"
+              ]
+            },
+            {
+              "field": "facts.url",
+              "op": "regex",
+              "value": "^https?://[^\\s/]+(?:/[^\\s]*)?$"
+            },
+            {
+              "field": "facts.request_method",
+              "op": "nonempty"
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1071/001/"
+      ],
+      "limitations": [
+        "URL, protocol and method must come from the resolved request object and decoded arguments, not from a guessed port assignment.",
+        "An accepted HTTP request proves neither a reachable server nor C2. Updaters, browsers and telemetry use the same pattern; the purpose of the payload and the remote end stay open."
+      ]
+    },
+    {
+      "id": "network.socket_write",
+      "category": "network",
+      "behavior": "Connection and data transfer correlated on the same virtual socket",
+      "techniques": [],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "connect",
+            "WSAConnect"
+          ],
+          "modules": [
+            "ws2_32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.endpoint_ip",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.endpoint_port",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "send",
+            "WSASend"
+          ],
+          "modules": [
+            "ws2_32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.bytes_sent",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.object_id",
+          "facts.object_generation",
+          "facts.endpoint_ip",
+          "facts.endpoint_port"
+        ],
+        "max_sequence_gap": 128
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1071/001/"
+      ],
+      "limitations": [
+        "The object must name the same socket generation and the same decoded peer over the whole sequence. Reconnects or handle reuse must not be mixed.",
+        "bytes_sent is the confirmed accepted amount; for asynchronous WSASend a pending operation is not enough. No real transfer, no specific application protocol and no C2 purpose is claimed."
+      ]
+    },
+    {
+      "id": "network.url_to_file",
+      "category": "network",
+      "behavior": "HTTP transfer to a virtual target file modelled",
+      "techniques": [
+        {
+          "id": "T1105",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "URLDownloadToFileA",
+            "URLDownloadToFileW"
+          ],
+          "modules": [
+            "urlmon.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.url",
+              "op": "regex",
+              "value": "^https?://[^\\s/]+(?:/[^\\s]*)?$"
+            },
+            {
+              "field": "facts.destination_path",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1105/"
+      ],
+      "limitations": [
+        "Requires a decoded URL, a separate file target and a confirmed positive model write amount. An HRESULT alone proves neither file creation nor content.",
+        "There is no real download. An ordinary data file or a legitimate update also fulfils the pattern; the purpose of tool, payload and execution is not proven."
+      ]
+    },
+    {
+      "id": "observe.process_call",
+      "category": "process",
+      "behavior": "Process, thread or foreign memory call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CreateProcessA",
+            "CreateProcessW",
+            "OpenProcess",
+            "VirtualAllocEx",
+            "WriteProcessMemory",
+            "CreateRemoteThread",
+            "CreateRemoteThreadEx",
+            "SuspendThread",
+            "SetThreadContext",
+            "ResumeThread",
+            "QueueUserAPC",
+            "NtUnmapViewOfSection",
+            "ShellExecuteA",
+            "ShellExecuteW",
+            "WinExec"
+          ],
+          "modules": [
+            "kernel32.dll",
+            "ntdll.dll",
+            "shell32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1055/"
+      ],
+      "limitations": [
+        "OpenProcess, VirtualAllocEx and CreateProcess are no proof of injection on their own. A process created suspended alone proves no hollowing.",
+        "Target process, process instance and thread membership must be resolved from the virtual objects. Unknown or blocked calls remain pure observation."
+      ]
+    },
+    {
+      "id": "inject.remote_write_thread",
+      "category": "process",
+      "behavior": "Foreign memory written and a thread start in exactly this region modelled",
+      "techniques": [
+        {
+          "id": "T1055",
+          "confidence": "supported"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "WriteProcessMemory"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "CreateRemoteThread",
+            "CreateRemoteThreadEx"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.start_in_written_region",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.target_process_id",
+          "facts.target_process_instance"
+        ],
+        "max_sequence_gap": 128,
+        "evidence_links": [
+          {
+            "step": 1,
+            "fact": "start_in_written_region",
+            "source_step": 0
+          }
+        ]
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1055/"
+      ],
+      "limitations": [
+        "target_process_instance is a stable process identity including lifetime, not just a PID. Both calls must concern the same foreign process instance.",
+        "start_in_written_region requires confirmed region bounds from bytes that were actually written and the resolved start address. fact_sources must point to exactly the WriteProcessMemory event that was matched.",
+        "A modelled thread start is no proof of executed code or malicious intent; debuggers and instrumentation are counter cases."
+      ]
+    },
+    {
+      "id": "inject.suspended_hollowing",
+      "category": "process",
+      "behavior": "Sequence for possible hollowing of a process created suspended modelled",
+      "techniques": [
+        {
+          "id": "T1055.012",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "CreateProcessA",
+            "CreateProcessW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.creation_flags",
+              "op": "has_bits",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "apis": [
+            "NtUnmapViewOfSection"
+          ],
+          "modules": [
+            "ntdll.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            }
+          ]
+        },
+        {
+          "apis": [
+            "WriteProcessMemory"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "SetThreadContext"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.context_points_to_written_region",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "apis": [
+            "ResumeThread"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.context_points_to_written_region",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.target_process_id",
+          "facts.target_process_instance"
+        ],
+        "max_sequence_gap": 256,
+        "evidence_links": [
+          {
+            "step": 3,
+            "fact": "context_points_to_written_region",
+            "source_step": 2
+          },
+          {
+            "step": 4,
+            "fact": "context_points_to_written_region",
+            "source_step": 3
+          }
+        ]
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1055/012/"
+      ],
+      "limitations": [
+        "All five events must concern the same new foreign process instance. CREATE_SUSPENDED must be decoded from the creation flags; an isolated flag is not enough.",
+        "The context provenance must prove the primary thread, its generation and the region that was actually written. ResumeThread must reference the same context change of the same thread.",
+        "The sequence proves neither a complete image replacement nor resumption or code execution. Unmap can concern another section; therefore the specific hollowing assignment remains possible."
+      ]
+    },
+    {
+      "id": "inject.thread_context_redirect",
+      "category": "process",
+      "behavior": "Foreign thread redirected to the written region after writing and suspension",
+      "techniques": [
+        {
+          "id": "T1055.003",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "WriteProcessMemory"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "SuspendThread"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            }
+          ]
+        },
+        {
+          "apis": [
+            "SetThreadContext"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.context_points_to_written_region",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "apis": [
+            "ResumeThread"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.context_points_to_written_region",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.target_process_id",
+          "facts.target_process_instance"
+        ],
+        "max_sequence_gap": 192,
+        "evidence_links": [
+          {
+            "step": 2,
+            "fact": "context_points_to_written_region",
+            "source_step": 0
+          },
+          {
+            "step": 2,
+            "fact": "context_points_to_written_region",
+            "source_step": 1
+          },
+          {
+            "step": 3,
+            "fact": "context_points_to_written_region",
+            "source_step": 2
+          }
+        ]
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1055/003/"
+      ],
+      "limitations": [
+        "All process assignments must resolve to the same foreign process including its lifetime. Suspension, context change and resumption must belong together through the resolved thread objects.",
+        "context_points_to_written_region must prove the relevant architecture, the instruction pointer, exactly the memory event that was matched and the suspension of the same thread object that was matched; the resume provenance must point to the context change that was matched.",
+        "The rule proves no executed thread command and, without further lifetime data, does not tell an originally existing thread from a newly created one. Regular debuggers are a counter case."
+      ]
+    },
+    {
+      "id": "inject.apc_queue",
+      "category": "process",
+      "behavior": "APC queued for a previously described foreign memory region",
+      "techniques": [
+        {
+          "id": "T1055.004",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "WriteProcessMemory"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.bytes_written",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "QueueUserAPC"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            },
+            {
+              "field": "facts.start_in_written_region",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "facts.thread_target_process_id",
+              "op": "neq_field",
+              "value": "pid"
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.target_process_id",
+          "facts.target_process_instance"
+        ],
+        "max_sequence_gap": 128,
+        "evidence_links": [
+          {
+            "step": 1,
+            "fact": "start_in_written_region",
+            "source_step": 0
+          }
+        ]
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1055/004/"
+      ],
+      "limitations": [
+        "The target thread must be assigned through the virtual thread object of the same foreign process instance. The APC routine must lie inside exactly the confirmed write region that was matched.",
+        "The source link is mandatory; the same PID or the same numeric address alone are not enough. A successfully queued APC proves neither an alertable state nor execution."
+      ]
+    },
+    {
+      "id": "observe.environment_query",
+      "category": "environment",
+      "behavior": "Debugger, time or environment query logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "IsDebuggerPresent",
+            "CheckRemoteDebuggerPresent",
+            "NtQueryInformationProcess",
+            "GetTickCount",
+            "GetTickCount64",
+            "QueryPerformanceCounter",
+            "OutputDebugStringA",
+            "OutputDebugStringW",
+            "GetSystemInfo",
+            "GetNativeSystemInfo",
+            "GlobalMemoryStatus",
+            "GlobalMemoryStatusEx",
+            "GetUserNameA",
+            "GetUserNameW",
+            "GetComputerNameA",
+            "GetComputerNameW"
+          ],
+          "modules": [
+            "kernel32.dll",
+            "ntdll.dll",
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1622/",
+        "https://attack.mitre.org/techniques/T1497/001/",
+        "https://attack.mitre.org/techniques/T1497/003/"
+      ],
+      "limitations": [
+        "An API call alone proves no evasion. Checking the return value, a dependent program branch and concrete environment features must be proven separately.",
+        "Synthetic environment values and accelerated time must be kept visible as a property of the model; they describe neither the host nor a real debugger."
+      ]
+    },
+    {
+      "id": "evasion.debugger_branch",
+      "category": "environment",
+      "behavior": "Program decision made dependent on a debugger status",
+      "techniques": [
+        {
+          "id": "T1622",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "IsDebuggerPresent",
+            "CheckRemoteDebuggerPresent"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.debugger_present",
+              "op": "exists"
+            },
+            {
+              "field": "facts.branch_depends_on_result",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1622/"
+      ],
+      "limitations": [
+        "branch_depends_on_result requires a proven data flow from the decoded BOOL or output parameter to a decision that was actually observed. The call name or a nonzero raw value alone is not enough.",
+        "A false value of IsDebuggerPresent is a valid query result and no API error. For CheckRemoteDebuggerPresent, API success and the debugger status that was returned must be evaluated separately.",
+        "Diagnostic programs can also branch on the debugger status; an abort of the analysis or malicious intent is not proven."
+      ]
+    },
+    {
+      "id": "evasion.nt_debugger_branch",
+      "category": "environment",
+      "behavior": "Program decision made dependent on an NT debugger query",
+      "techniques": [
+        {
+          "id": "T1622",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "NtQueryInformationProcess"
+          ],
+          "modules": [
+            "ntdll.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.information_class",
+              "op": "in",
+              "value": [
+                7,
+                30,
+                31
+              ]
+            },
+            {
+              "field": "facts.debugger_present",
+              "op": "exists"
+            },
+            {
+              "field": "facts.branch_depends_on_result",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1622/"
+      ],
+      "limitations": [
+        "Only ProcessDebugPort, ProcessDebugObjectHandle and ProcessDebugFlags are recorded. The adapter must correctly decode the size, the NTSTATUS and the output semantics of the class, including the inverted DebugFlags.",
+        "branch_depends_on_result must come from an actual data flow. General process information, a negative answer or an unknown NTSTATUS is not reinterpreted as an evasion success."
+      ]
+    },
+    {
+      "id": "evasion.vm_registry_branch",
+      "category": "environment",
+      "behavior": "Program decision bound to a confirmed VM registry feature",
+      "techniques": [
+        {
+          "id": "T1497.001",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "RegOpenKeyExA",
+            "RegOpenKeyExW",
+            "RegQueryValueExA",
+            "RegQueryValueExW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.registry_path",
+              "op": "registry_key",
+              "value": [
+                "HKLM\\SOFTWARE\\VMware, Inc.\\VMware Tools",
+                "HKLM\\SOFTWARE\\Oracle\\VirtualBox Guest Additions"
+              ]
+            },
+            {
+              "field": "facts.branch_depends_on_result",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1497/001/"
+      ],
+      "limitations": [
+        "Only the two exact resolved product keys and a confirmed dependent branch are recorded; substrings such as VM or VMware are not enough.",
+        "A generic RegOpen success stub without an existing model object does not prove the feature. Guest tools and their installers legitimately check the same keys.",
+        "Failed queries and other VM indicators remain observations; this conservative rule does not reconstruct evasion paths that were only guessed from missing events."
+      ]
+    },
+    {
+      "id": "evasion.timing_branch",
+      "category": "environment",
+      "behavior": "Time measurement around a wait request influenced a program decision",
+      "techniques": [
+        {
+          "id": "T1497.003",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "GetTickCount64"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        },
+        {
+          "apis": [
+            "Sleep",
+            "SleepEx"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.delay_ms",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "apis": [
+            "GetTickCount64"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.elapsed_ms",
+              "op": "exists"
+            },
+            {
+              "field": "facts.branch_depends_on_result",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "tid"
+        ],
+        "max_sequence_gap": 64,
+        "evidence_links": [
+          {
+            "step": 2,
+            "fact": "elapsed_ms",
+            "source_step": 0
+          },
+          {
+            "step": 2,
+            "fact": "elapsed_ms",
+            "source_step": 1
+          }
+        ]
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1497/003/"
+      ],
+      "limitations": [
+        "Both measurements must come from the same virtual 64-bit clock. elapsed_ms must reference the first measurement and the wait request that were actually matched, not another measurement in the process.",
+        "The adapter must prove the branch dependency on the time comparison. A timer call, Sleep alone or a mere time difference is not enough.",
+        "Schedulers, timeouts and performance diagnostics are counter cases. Skipped wait times and synthetic clocks influence the result; actual sandbox detection is not claimed."
+      ]
+    },
+    {
+      "id": "discovery.system_information",
+      "category": "discovery",
+      "behavior": "System information queried in the environment model",
+      "techniques": [
+        {
+          "id": "T1082",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "GetSystemInfo",
+            "GetNativeSystemInfo",
+            "GlobalMemoryStatus",
+            "GlobalMemoryStatusEx",
+            "GetComputerNameA",
+            "GetComputerNameW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1082/"
+      ],
+      "limitations": [
+        "Success follows the documented API contract; void queries require correctly initialised model outputs and are not judged by a random EAX.",
+        "Inventory, compatibility checks and display programs are counter cases. The query alone is no proof of sandbox detection or malicious discovery."
+      ]
+    },
+    {
+      "id": "discovery.user_name",
+      "category": "discovery",
+      "behavior": "Current user name queried in the environment model",
+      "techniques": [
+        {
+          "id": "T1033",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "GetUserNameA",
+            "GetUserNameW"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1033/"
+      ],
+      "limitations": [
+        "Requires success and an output buffer written according to the A/W contract; a buffer that is too small is no successful retrieval.",
+        "Regular user interfaces and configurations query the same value. No host user is read out."
+      ]
+    },
+    {
+      "id": "discovery.process_list",
+      "category": "discovery",
+      "behavior": "Process list of the model queried",
+      "techniques": [
+        {
+          "id": "T1057",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "Process32First",
+            "Process32FirstW",
+            "Process32Next",
+            "Process32NextW",
+            "EnumProcesses",
+            "K32EnumProcesses"
+          ],
+          "modules": [
+            "kernel32.dll",
+            "psapi.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1057/"
+      ],
+      "limitations": [
+        "The variant and the output structure format must match the architecture. For Process32Next the end of the list does not mean a successfully delivered entry.",
+        "CreateToolhelp32Snapshot alone is not assigned, because a snapshot can serve other object classes as well. Task managers and diagnostic tools are counter cases."
+      ]
+    },
+    {
+      "id": "discovery.directory_iteration",
+      "category": "discovery",
+      "behavior": "Directory entries enumerated on the same virtual search object",
+      "techniques": [
+        {
+          "id": "T1083",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "sequence",
+      "steps": [
+        {
+          "apis": [
+            "FindFirstFileA",
+            "FindFirstFileW",
+            "FindFirstFileExA",
+            "FindFirstFileExW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.file_path",
+              "op": "nonempty"
+            }
+          ]
+        },
+        {
+          "apis": [
+            "FindNextFileA",
+            "FindNextFileW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": []
+        }
+      ],
+      "correlation": {
+        "same_fields": [
+          "pid",
+          "facts.object_id",
+          "facts.object_generation"
+        ],
+        "max_sequence_gap": 128
+      },
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1083/"
+      ],
+      "limitations": [
+        "Both events must concern the same search object generation. A FindFirst success and at least one follow-up entry that was actually delivered are required; ERROR_NO_MORE_FILES is not a match.",
+        "A single existence check is not enough. File dialogs, backups and ordinary directory searches show the same sequence."
+      ]
+    },
+    {
+      "id": "observe.file_call",
+      "category": "files",
+      "behavior": "File or directory call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CreateFileA",
+            "CreateFileW",
+            "ReadFile",
+            "WriteFile",
+            "DeleteFileA",
+            "DeleteFileW",
+            "CopyFileA",
+            "CopyFileW",
+            "CopyFileExA",
+            "CopyFileExW",
+            "MoveFileExA",
+            "MoveFileExW",
+            "SetFileAttributesA",
+            "SetFileAttributesW",
+            "FindFirstFileA",
+            "FindFirstFileW",
+            "FindFirstFileExA",
+            "FindFirstFileExW",
+            "FindNextFileA",
+            "FindNextFileW",
+            "SHGetFolderPathA",
+            "SHGetFolderPathW"
+          ],
+          "modules": [
+            "kernel32.dll",
+            "shell32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1083/",
+        "https://attack.mitre.org/techniques/T1547/001/"
+      ],
+      "limitations": [
+        "The recorded request, the number of bytes actually transferred and the file target are different facts. A bytes=N logged before the transfer is treated as requested_bytes, not as bytes_read/bytes_written.",
+        "AppData alone does not mean persistence; DeleteFile alone does not mean removal of traces. MoveFileEx without confirmed flags shows neither a restart action nor its success."
+      ]
+    },
+    {
+      "id": "observe.collection_call",
+      "category": "collection",
+      "behavior": "Input, clipboard or graphics call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "GetAsyncKeyState",
+            "GetKeyboardState",
+            "SetWindowsHookExA",
+            "SetWindowsHookExW",
+            "GetClipboardData",
+            "GetForegroundWindow",
+            "GetDC",
+            "GetWindowDC",
+            "BitBlt",
+            "StretchBlt"
+          ],
+          "modules": [
+            "user32.dll",
+            "gdi32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1056/001/",
+        "https://attack.mitre.org/techniques/T1115/",
+        "https://attack.mitre.org/techniques/T1113/"
+      ],
+      "limitations": [
+        "GetAsyncKeyState alone proves no keyboard recording. An arbitrary hook is not necessarily a keyboard hook.",
+        "A DC handle or any BitBlt call proves no screenshot. The origin of the image source, the clipboard format and the hook type need decoded facts."
+      ]
+    },
+    {
+      "id": "collection.keyboard_hook",
+      "category": "collection",
+      "behavior": "Keyboard hook installed in the model",
+      "techniques": [
+        {
+          "id": "T1056.001",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "SetWindowsHookExA",
+            "SetWindowsHookExW"
+          ],
+          "modules": [
+            "user32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.hook_type",
+              "op": "in",
+              "value": [
+                2,
+                13
+              ]
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1056/001/"
+      ],
+      "limitations": [
+        "hook_type must be decoded from idHook: WH_KEYBOARD or WH_KEYBOARD_LL. Other hook kinds do not receive this assignment.",
+        "A returned hook handle proves neither transmitted key presses nor stored credentials. Accessibility aids and hotkey programs are counter cases."
+      ]
+    },
+    {
+      "id": "collection.clipboard_text",
+      "category": "collection",
+      "behavior": "Text format of the virtual clipboard requested",
+      "techniques": [
+        {
+          "id": "T1115",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "GetClipboardData"
+          ],
+          "modules": [
+            "user32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.clipboard_format",
+              "op": "in",
+              "value": [
+                1,
+                13
+              ]
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1115/"
+      ],
+      "limitations": [
+        "clipboard_format must be CF_TEXT or CF_UNICODETEXT from the format argument that was actually passed. A NULL result is no success.",
+        "The data handle proves neither further reading nor exfiltration or password theft. Paste functions and clipboard managers are counter cases; real clipboard contents are not retrieved."
+      ]
+    },
+    {
+      "id": "collection.screen_copy",
+      "category": "collection",
+      "behavior": "Image copy from a confirmed virtual screen source modelled",
+      "techniques": [
+        {
+          "id": "T1113",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "BitBlt",
+            "StretchBlt"
+          ],
+          "modules": [
+            "gdi32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.screen_capture",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1113/"
+      ],
+      "limitations": [
+        "screen_capture must come from the tracked origin of the source DC, its object generation and the copy parameters that were actually used; an arbitrary GDI call is not enough.",
+        "A successful graphics stub proves no real screen image. Screen capture and remote maintenance programs are counter cases; pure offscreen blits are excluded."
+      ]
+    },
+    {
+      "id": "observe.crypto_call",
+      "category": "files",
+      "behavior": "Cryptography or data protection API logged from its call metadata",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CryptAcquireContextA",
+            "CryptAcquireContextW",
+            "CryptGenKey",
+            "CryptEncrypt",
+            "CryptGenRandom",
+            "CryptReleaseContext",
+            "CryptUnprotectData",
+            "BCryptOpenAlgorithmProvider",
+            "BCryptGenerateSymmetricKey",
+            "BCryptEncrypt",
+            "BCryptGenRandom",
+            "BCryptCloseAlgorithmProvider",
+            "BCryptDestroyKey"
+          ],
+          "modules": [
+            "advapi32.dll",
+            "crypt32.dll",
+            "bcrypt.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1486/",
+        "https://attack.mitre.org/techniques/T1555/"
+      ],
+      "limitations": [
+        "Only the API identity, known argument metadata and the result status are classified; no keys, protected contents or cryptographic transformations are processed.",
+        "CryptEncrypt or BCryptEncrypt alone proves neither ransomware nor data loss. CryptUnprotectData alone proves no access to a password store and no credential theft.",
+        "Legitimate encryption, random values and DPAPI configurations are counter cases. Results that cannot be modelled remain unknown; no success is assumed from a general stub."
+      ]
+    },
+    {
+      "id": "impact.shadowcopy_delete_command",
+      "category": "impact",
+      "behavior": "Process start with an explicit request to delete shadow copies modelled",
+      "techniques": [
+        {
+          "id": "T1490",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CreateProcessA",
+            "CreateProcessW"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.process_image",
+              "op": "regex",
+              "value": "^(?:[A-Za-z]:[\\\\/](?:[^\\r\\n\"<>|?*\\\\/]+[\\\\/])*)?vssadmin\\.exe$"
+            },
+            {
+              "field": "facts.command_line",
+              "op": "regex",
+              "value": "^\\s*(?:\"(?:[A-Za-z]:[\\\\/](?:[^\\r\\n\"<>|?*\\\\/]+[\\\\/])*)?vssadmin(?:\\.exe)?\"|(?:[A-Za-z]:[\\\\/](?:[^\\s\"<>|?*\\\\/]+[\\\\/])*)?vssadmin(?:\\.exe)?)\\s+delete\\s+shadows\\s+(?:/all(?:\\s+/quiet)?|/quiet\\s+/all)\\s*$"
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1490/"
+      ],
+      "limitations": [
+        "Requires a separately resolved vssadmin.exe image and a completely matching direct command line. Help, List, Echo and shell wrapper calls or mere substrings do not match.",
+        "The model only logs the assumed process creation with a delete request. It runs no command and proves neither existing shadow copies nor their deletion; administrative maintenance is a counter case."
+      ]
+    },
+    {
+      "id": "observe.token_call",
+      "category": "privileges",
+      "behavior": "Token or privilege call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "OpenProcessToken",
+            "OpenThreadToken",
+            "LookupPrivilegeValueA",
+            "LookupPrivilegeValueW",
+            "AdjustTokenPrivileges"
+          ],
+          "modules": [
+            "advapi32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/tactics/TA0004/"
+      ],
+      "limitations": [
+        "Opening a token or enabling an existing privilege proves no token forgery, impersonation or privilege escalation and therefore receives no automatic technique.",
+        "AdjustTokenPrivileges can return a success value although ERROR_NOT_ALL_ASSIGNED is set. privilege_name, privilege_enabled and all_privileges_assigned may only come from decoded and confirmed results."
+      ]
+    },
+    {
+      "id": "observe.loader_call",
+      "category": "loading",
+      "behavior": "Module or export resolution call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "LoadLibraryA",
+            "LoadLibraryW",
+            "LoadLibraryExA",
+            "LoadLibraryExW",
+            "GetModuleHandleA",
+            "GetModuleHandleW",
+            "GetProcAddress",
+            "LdrLoadDll",
+            "LdrGetProcedureAddress"
+          ],
+          "modules": [
+            "kernel32.dll",
+            "ntdll.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1027/007/"
+      ],
+      "limitations": [
+        "Ordinary loading and resolving by name or ordinal proves no obfuscation. resolved_module and resolved_api may only come from a confirmed model state.",
+        "LdrLoadDll/LdrGetProcedureAddress with an unknown ABI remain metadata observations. No argument count, stack cleanup or successful result is guessed from them."
+      ]
+    },
+    {
+      "id": "loading.obfuscated_resolution",
+      "category": "loading",
+      "behavior": "API resolution observed with a confirmed obfuscated name origin",
+      "techniques": [
+        {
+          "id": "T1027.007",
+          "confidence": "possible"
+        }
+      ],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "GetProcAddress"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success"
+          ],
+          "conditions": [
+            {
+              "field": "facts.resolved_module",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.resolved_api",
+              "op": "nonempty"
+            },
+            {
+              "field": "facts.resolution_kind",
+              "op": "in",
+              "value": [
+                "hash",
+                "encoded_name"
+              ]
+            }
+          ]
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1027/007/"
+      ],
+      "limitations": [
+        "resolution_kind requires an already proven origin of the resolved name from an obfuscated identifier. A normal name, an ordinal or GetProcAddress alone is not enough.",
+        "The rule processes only the supplied resolution metadata; it computes no hash inversion, decryption or key reconstruction.",
+        "Legitimate software protection and dynamic loaders can have the same pattern. The assignment proves neither a following API execution nor malicious intent."
+      ]
+    },
+    {
+      "id": "observe.synchronization_call",
+      "category": "synchronization",
+      "behavior": "Synchronisation or wait call logged",
+      "techniques": [],
+      "kind": "event",
+      "steps": [
+        {
+          "apis": [
+            "CreateMutexA",
+            "CreateMutexW",
+            "OpenMutexA",
+            "OpenMutexW",
+            "CreateEventA",
+            "CreateEventW",
+            "OpenEventA",
+            "OpenEventW",
+            "WaitForSingleObject",
+            "WaitForMultipleObjects",
+            "Sleep",
+            "SleepEx"
+          ],
+          "modules": [
+            "kernel32.dll"
+          ],
+          "outcomes": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "conditions": []
+        }
+      ],
+      "documentation": [
+        "https://attack.mitre.org/techniques/T1497/003/"
+      ],
+      "limitations": [
+        "An ordinary mutex or event receives no ATT&CK technique. Name, presence and synthetic handle prove neither a malware family nor persistence.",
+        "Sleep alone proves no evasion. A skipped wait time must stay visible as a model decision; it is no proof of elapsed host time."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nativelens:behavior:trace-report:1",
+  "title": "NativeLens Behavior Trace and Report",
+  "description": "Version 1: strictly typed, loss-aware API events and evidence-bound reports. JSON Schema validation replaces no check of sequence order, references, API return contracts, process/object identity and source completeness.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/trace"
+    },
+    {
+      "$ref": "#/$defs/report"
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Non-empty identifier; stable within the corresponding run/scenario namespace."
+    },
+    "hex_value": {
+      "type": "string",
+      "pattern": "^0x[0-9A-Fa-f]{1,16}$",
+      "description": "Unsigned raw 32/64-bit word as a hex string, so that no JSON number precision is lost. Width and meaning follow the architecture or the API signature."
+    },
+    "nonnegative_integer": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "emulator_audit",
+        "normalized_fixture"
+      ],
+      "description": "emulator_audit comes from an own-test or guest interpretation that was actually logged; normalized_fixture is an explicitly synthetic rule check."
+    },
+    "roots": {
+      "type": "object",
+      "description": "Virtual Windows roots. Include only roots that are actually known. Missing roots prevent matching path rules; never insert host paths or assumed user directories.",
+      "properties": {
+        "startup_user": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Resolved virtual autostart folder of the user."
+        },
+        "startup_common": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Resolved shared virtual autostart folder."
+        },
+        "user_profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "appdata_roaming": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "appdata_local": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "program_data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "temp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "windows": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "system32": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "syswow64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "current_directory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "program_files": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "program_files_x86": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "description": "Chosen or actually observed virtual environment profile. A profile name alone proves neither concrete paths nor API answers.",
+      "properties": {
+        "profile_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "roots": {
+          "$ref": "#/$defs/roots"
+        }
+      },
+      "required": [
+        "profile_id",
+        "roots"
+      ],
+      "additionalProperties": false
+    },
+    "facts": {
+      "type": "object",
+      "description": "Flat, decoded and proven values. Unknown values are left out; null, empty substitute values and freely invented defaults are not permitted. New keys require an explicit schema extension.",
+      "properties": {
+        "registry_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Completely resolved virtual registry path including the hive; no raw HKEY."
+        },
+        "value_name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32768,
+          "description": "Registry value name. The empty string denotes the default value."
+        },
+        "value_type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Win32 registry DWORD constant, for example 1 for REG_SZ and 2 for REG_EXPAND_SZ."
+        },
+        "file_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Resolved virtual file path of the affected object or the source path."
+        },
+        "destination_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Separately decoded target path; never added from a logged source path."
+        },
+        "service_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Internal service name, not merely its display name."
+        },
+        "service_binary_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Decoded binary path including the service arguments that were passed."
+        },
+        "start_type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Decoded SERVICE_START_TYPE constant; 2 is SERVICE_AUTO_START."
+        },
+        "process_image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Decoded image path, or one resolved from the virtual process object."
+        },
+        "command_line": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32768,
+          "description": "Decoded command line that was passed, without assumed additions."
+        },
+        "creation_flags": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Windows process creation flags that were passed, as a bit mask."
+        },
+        "target_process_id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Observed virtual target PID. Missing means unknown; 0 is no substitute value."
+        },
+        "target_process_instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Trace-local stable process instance including lifetime/generation. The same PID alone proves no same instance."
+        },
+        "thread_target_process_id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Target PID proven from the thread object; not automatically the calling PID."
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Trace-local stable identity of the resolved virtual object; no raw handle number."
+        },
+        "object_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lifetime generation of the object or handle; reuse of a handle number creates a new generation."
+        },
+        "memory_base": {
+          "$ref": "#/$defs/hex_value"
+        },
+        "memory_size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Decoded size of the virtual memory region in bytes."
+        },
+        "protection": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Win32-Speicherschutzmaske."
+        },
+        "start_address": {
+          "$ref": "#/$defs/hex_value"
+        },
+        "start_in_written_region": {
+          "type": "boolean",
+          "description": "True only after a proven region comparison within the same target process instance. fact_sources must reference the concrete write operation and start operation."
+        },
+        "context_points_to_written_region": {
+          "type": "boolean",
+          "description": "True only after a proven correlation of thread context and memory region within the same target process instance; setting the context alone is not enough."
+        },
+        "endpoint_host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Observed target host name. Not a host name guessed from an IP address."
+        },
+        "endpoint_ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Decoded IPv4 or IPv6 destination address as text; no real name resolution by the adapter."
+        },
+        "endpoint_port": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Decoded target port in host byte order.",
+          "maximum": 65535
+        },
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "tcp",
+            "udp",
+            "http",
+            "https"
+          ],
+          "description": "Proven transport or application protocol in lower case; a port number alone is no proof of a protocol."
+        },
+        "request_method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Decoded HTTP method; not added when the request state is unknown."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "URL observed or assembled from a proven virtual request state."
+        },
+        "bytes_written": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes that the model actually confirmed as written; not automatically the requested length."
+        },
+        "bytes_read": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes that the model actually confirmed as read."
+        },
+        "bytes_sent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes that the virtual transport actually confirmed as accepted; no proof of a host network transfer."
+        },
+        "data_nonempty": {
+          "type": "boolean",
+          "description": "Proven non-empty input content or confirmed positive payload length; a non-null pointer is not enough."
+        },
+        "information_class": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Numeric NT information class."
+        },
+        "debugger_present": {
+          "type": "boolean",
+          "description": "Decoded virtual debugger finding; FALSE is a legitimate predicate result and no call error."
+        },
+        "branch_depends_on_result": {
+          "type": "boolean",
+          "description": "True only with an observed data or control flow dependency of a branch on the result; naming the API alone is not enough."
+        },
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Requested virtual delay in milliseconds. INFINITE must be interpreted separately according to the API contract."
+        },
+        "elapsed_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Observed time difference within the same virtual clock, not host run time."
+        },
+        "hook_type": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647,
+          "description": "Signed Win32 C int hook type; -1 for WH_MSGFILTER, 2 for WH_KEYBOARD or 13 for WH_KEYBOARD_LL."
+        },
+        "clipboard_format": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Decoded Windows clipboard format."
+        },
+        "screen_capture": {
+          "type": "boolean",
+          "description": "True only with a proven screen DC origin; BitBlt or GetDC alone prove no screenshot."
+        },
+        "privilege_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Decoded privilege name."
+        },
+        "privilege_enabled": {
+          "type": "boolean",
+          "description": "Proven requested or reported enable state according to the rule; not derived from BOOL success alone."
+        },
+        "all_privileges_assigned": {
+          "type": "boolean",
+          "description": "Proven complete success of the privilege assignment; ERROR_NOT_ALL_ASSIGNED must be excluded."
+        },
+        "resolved_module": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Observed resolved module name."
+        },
+        "resolved_api": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "description": "Observed resolved export name or explicitly documented ordinal representation."
+        },
+        "resolution_kind": {
+          "type": "string",
+          "enum": [
+            "name",
+            "ordinal",
+            "hash",
+            "encoded_name"
+          ],
+          "description": "Proven origin of the name resolution. hash/encoded_name require additional evidence of origin; GetProcAddress alone is not enough."
+        },
+        "requested_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Requested buffer or transfer length in bytes; no statement about data actually read, written or sent."
+        },
+        "file_offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Observed virtual file cursor before the logged I/O call."
+        }
+      },
+      "additionalProperties": false
+    },
+    "fact_name": {
+      "type": "string",
+      "enum": [
+        "registry_path",
+        "value_name",
+        "value_type",
+        "file_path",
+        "destination_path",
+        "service_name",
+        "service_binary_path",
+        "start_type",
+        "process_image",
+        "command_line",
+        "creation_flags",
+        "target_process_id",
+        "target_process_instance",
+        "thread_target_process_id",
+        "object_id",
+        "object_generation",
+        "memory_base",
+        "memory_size",
+        "protection",
+        "start_address",
+        "start_in_written_region",
+        "context_points_to_written_region",
+        "endpoint_host",
+        "endpoint_ip",
+        "endpoint_port",
+        "protocol",
+        "request_method",
+        "url",
+        "bytes_written",
+        "bytes_read",
+        "bytes_sent",
+        "data_nonempty",
+        "information_class",
+        "debugger_present",
+        "branch_depends_on_result",
+        "delay_ms",
+        "elapsed_ms",
+        "hook_type",
+        "clipboard_format",
+        "screen_capture",
+        "privilege_name",
+        "privilege_enabled",
+        "all_privileges_assigned",
+        "resolved_module",
+        "resolved_api",
+        "resolution_kind",
+        "requested_bytes",
+        "file_offset"
+      ]
+    },
+    "argument": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Zero-based position according to arguments_layout. For abi_slots it counts physical ABI slots, not logical SDK parameters."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Set only with a proven assignment to a logical SDK parameter."
+        },
+        "raw_value": {
+          "$ref": "#/$defs/hex_value"
+        },
+        "decoded_value": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 32768
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "description": "Proven decoded scalar value. Do not output pointer/length pairs as content without a readable and fully validated guest buffer."
+        }
+      },
+      "required": [
+        "index",
+        "raw_value"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "description": "If a result is missing it stays unknown. Depending on the API, 0 can mean success, failure, a legitimate value or a null handle. LSTATUS/NTSTATUS/HRESULT are kept in the original return word.",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/hex_value"
+        },
+        "return_family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Known return family from windows-api-catalog.json. Without a secured contract the raw value must not be interpreted as success."
+        },
+        "error_channel": {
+          "type": "string",
+          "enum": [
+            "win32_last_error",
+            "winsock_last_error",
+            "return_value",
+            "none",
+            "unknown"
+          ]
+        },
+        "last_error": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Win32 thread error explicitly observed at the call. Do not derive it from LSTATUS/NTSTATUS/HRESULT and do not clear it across the board on success.",
+          "maximum": 4294967295
+        },
+        "wsa_error": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "description": "Winsock C int thread error that was explicitly observed; separate from Win32 GetLastError.",
+          "maximum": 2147483647
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "modeled",
+            "synthetic_stub",
+            "fixture_assertion",
+            "unknown"
+          ],
+          "description": "Origin of the result. Each of these answers stays virtual; synthetic_stub proves no real execution."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "fact_source": {
+      "type": "object",
+      "description": "References must exist in the same run/scenario. argument_indices refer to the layout of exactly one referenced event. Derived region facts must reference the concrete write, start and context events.",
+      "properties": {
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "decoded_argument",
+            "resolved_state",
+            "derived_correlation",
+            "fixture_assertion"
+          ]
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "argument_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "description": "Short explanation of the derivation or of the reference to the state."
+        }
+      },
+      "required": [
+        "source_kind",
+        "event_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "argument_indices"
+            ]
+          },
+          "then": {
+            "properties": {
+              "event_ids": {
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gap": {
+      "type": "object",
+      "description": "Missing bounds mean an unknown gap position. Sequence correlation must not bridge such a gap unnoticed.",
+      "properties": {
+        "after_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Last known audit sequence before the gap."
+        },
+        "before_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "First known audit sequence after the gap."
+        },
+        "dropped_events": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Known number of omitted audit events, not automatically the number of lost API calls."
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "native_audit_cap",
+            "adapter_middle_cut",
+            "wire_tail_cut",
+            "text_truncation",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "source_metadata": {
+      "type": "object",
+      "description": "Loss contract of the existing audit: NativeLens.EmuAdv.X86/X64 log api_dispatch before the policy check; for denial/unknown the arguments can be missing. After that at most four raw ABI slots follow, although dispatch reads further parameters. x86: 'call from 0x... args 0x... ...'; x64: 'call from 0x... (rcx 0x..., rdx 0x..., r8 0x..., r9 0x...)'. The first address is the return address, the address in 'api ... at 0x...' is a virtual API stub. The native TEmuAuditEvent has Sequence/Kind/Phase/Step/Stop/Text, but no RunId/PID/TID/CallId. 'virtual API ... => 0x...' contains only results of certain Windows model handlers, no general LastError or out parameter capture. Registry value data and CopyFile/MoveFile destinations are missing in today's operation text. EmuAuditSafe limits to 1024 UTF-16 code units and replaces control and surrogate characters; separators are not escaped reliably. Texts that cannot be decoded unambiguously produce no facts. Native audit limit: 8192; terminal events can replace the last stored entry. FromAdv keeps at most the first 600 plus the last 600 audit texts, and separately only the first 400 ApiLog texts; EmuWire keeps at most 1200 texts with up to 4096 UTF-8 bytes. An adapter can lose Sequence/Kind/Step and the position of omitted texts. A read-only adapter receives the raw text, names gaps and neither reads host files or registry nor guest buffers afterwards; it adds no results, identities or handles. Missing metadata guarantee no completeness. Today's FileApi operation text 'bytes=N offset=N' is made before ReadFile truncates at EOF: N is only requested_bytes and offset is file_offset. Do not add confirmed bytes_read/bytes_written from it. A BOOL success also does not automatically prove the requested transfer length.",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "advanced_diagnostics_v1",
+            "api_log_text",
+            "adapter_audit_log",
+            "structured_calls",
+            "normalized_fixture"
+          ]
+        },
+        "sequence_origin": {
+          "type": "string",
+          "enum": [
+            "native_audit_sequence",
+            "observed_text_order",
+            "structured_call_sequence",
+            "fixture_order"
+          ]
+        },
+        "audit_events_seen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audit_events_retained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gap_locations_known": {
+          "type": "boolean"
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gap"
+          }
+        },
+        "text_sanitized": {
+          "type": "boolean"
+        },
+        "text_truncated": {
+          "type": "boolean"
+        },
+        "argument_capture": {
+          "type": "string",
+          "enum": [
+            "up_to_four_abi_slots",
+            "partial",
+            "complete",
+            "unknown"
+          ]
+        },
+        "result_capture": {
+          "type": "string",
+          "enum": [
+            "windows_operations_only",
+            "partial",
+            "complete",
+            "unknown"
+          ]
+        },
+        "identity_capture": {
+          "type": "string",
+          "enum": [
+            "absent",
+            "partial",
+            "explicit"
+          ]
+        },
+        "read_only_adapter": {
+          "const": true
+        },
+        "interpreter_returned": {
+          "type": "boolean",
+          "description": "The interpreter returned. This is no statement about a successful or complete run time of the guest program."
+        },
+        "guest_completion_known": {
+          "type": "boolean"
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Order of the observed API events. Keep the original audit sequences when available; mark an order generated from text as such. Jumps caused by non-API audit events alone prove no gap."
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Virtual caller PID that was actually observed, optional. Do not replace unknown with 0.",
+          "maximum": 4294967295
+        },
+        "tid": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Virtual caller TID that was actually observed, optional. Do not invent it from the caller PID.",
+          "maximum": 4294967295
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Observed module name; the assignment must be checked canonically before matching."
+        },
+        "api": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Observed export name including the A/W suffix or a proven ordinal representation."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failure",
+            "blocked",
+            "unknown"
+          ],
+          "description": "Outcome of the call according to the API contract: success requires an explicit successful model answer, failure an explicit failure, blocked an explicit policy block. Dispatch, a missing terminal entry or RunCompleted prove no success."
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/argument"
+          },
+          "maxItems": 256
+        },
+        "arguments_layout": {
+          "type": "string",
+          "enum": [
+            "abi_slots",
+            "logical"
+          ],
+          "description": "No default. Today's four logged values are anonymous abi_slots: x86 stack slots, the first four argument registers on x64. An x86 LARGE_INTEGER can occupy two slots. Without a signature no logical arity is claimed."
+        },
+        "arguments_complete": {
+          "type": "boolean",
+          "description": "True only with a complete, proven capture. Today's four-slot audits are false, even if an API happens to have at most four parameters."
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        },
+        "raw": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 65536,
+          "description": "Unchanged existing audit text or related source lines. Characters that the emulator already replaced or truncated cannot be restored."
+        },
+        "source_event_sequences": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "fact_sources": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/fact_name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/fact_source"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "sequence",
+        "module",
+        "api",
+        "outcome",
+        "facts"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "arguments"
+            ]
+          },
+          "then": {
+            "required": [
+              "arguments_layout"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "arguments_complete"
+            ],
+            "properties": {
+              "arguments_complete": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "arguments",
+              "arguments_layout"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "arguments_layout"
+            ],
+            "properties": {
+              "arguments_layout": {
+                "const": "abi_slots"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "arguments": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "name"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "technique": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "possible"
+          ],
+          "description": "Evidence level of the technique assignment; no statement about a real attack success or intent."
+        }
+      },
+      "required": [
+        "id",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/technique"
+          },
+          "uniqueItems": true,
+          "description": "Leave empty for pure API observations and failed/blocked operations without sufficient technique evidence."
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "observed_in_emulation",
+            "fixture_match"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "rule_id",
+        "behavior",
+        "category",
+        "techniques",
+        "event_ids",
+        "outcome",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "total_events": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of normalised API events that exist, not the number of all interpreter and audit events."
+        },
+        "events_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of lost source audit events that was taken over. Do not invent a number of lost API calls from it."
+        },
+        "unresolved_events": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of unique unresolved_event_ids."
+        },
+        "matched_events": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of unique event IDs in all findings, not the number of findings."
+        }
+      },
+      "required": [
+        "total_events",
+        "events_dropped",
+        "unresolved_events",
+        "matched_events"
+      ],
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "object",
+      "description": "Read-only normalisation format. The reader must additionally check unique event IDs, strictly rising sequences, existing fact sources and valid references. Correlation only within the same run_id/scenario_id and with completely proven join facts; a missing PID, process instance, object generation or gaps that cannot be located block the sequence rules concerned. facts stay optional, missing facts are unknown. Normalisation executes neither guest code nor host actions.",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "trace"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "architecture": {
+          "type": "string",
+          "enum": [
+            "x86",
+            "x64"
+          ]
+        },
+        "source_kind": {
+          "$ref": "#/$defs/source_kind"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "events_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lost source audit events; a positive number is no precise number of lost API calls."
+        },
+        "source_metadata": {
+          "$ref": "#/$defs/source_metadata"
+        },
+        "host_effects_performed": {
+          "const": false
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "scenario_id",
+        "architecture",
+        "source_kind",
+        "environment",
+        "events_dropped",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "description": "Report on observations in virtual emulation or synthetic fixture matches. References must exist in the corresponding trace. matched_events counts the union of all finding IDs; unmapped_event_ids contains the remaining events. unresolved_event_ids can also contain partially assigned events. Counters, run/scenario identity and these set relations must additionally be checked outside JSON Schema. Virtual answers that look successful prove no host action; failed or blocked calls must not suggest a technique that was carried out.",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "report"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/source_kind"
+        },
+        "host_effects_performed": {
+          "const": false
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "unmapped_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "scenario_id",
+        "source_kind",
+        "host_effects_performed",
+        "coverage",
+        "findings",
+        "unmapped_event_ids",
+        "unresolved_event_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_kind": {
+                "const": "normalized_fixture"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "items": {
+                  "properties": {
+                    "outcome": {
+                      "const": "fixture_match"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_kind": {
+                "const": "emulator_audit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "items": {
+                  "properties": {
+                    "outcome": {
+                      "const": "observed_in_emulation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

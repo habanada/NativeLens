@@ -1,0 +1,153 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{CC5B6FD1-0603-43F0-A432-94C489340664}</ProjectGuid>
+        <ProjectVersion>20.3</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <MainSource>NativeLens.Hex.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win64</Platform>
+        <TargetedPlatforms>2</TargetedPlatforms>
+        <AppType>Application</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">NativeLens.Hex</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_ExeOutput>..\..\bin\$(Platform)\$(Config)</DCC_ExeOutput>
+        <DCC_DcuOutput>..\..\dcu\$(Platform)\$(Config)\$(ProjectName)</DCC_DcuOutput>
+        <DCC_UnitSearchPath>..\..\src;..\..\src\transform;..\..\src\pe;..\..\..\DelphiYara\src;..\..\src\delphi;..\..\src\emulation;..\..\src\unpack;..\..\..\NativeStack\NativeProcesses\src;..\..\..\NativeStack\NativeTrace\src;..\..\..\NimbusForms\NimbusForms.Controls\src;..\..\..\NimbusForms\NimbusForms.Theming\src;..\..\..\NimbusForms\NimbusForms.HexEditor\src;..\..\..\NativePattern\src;..\..\..\NativeASM\Source;..\..\..\NativePe\src;..\..\..\NativeMirror\src;..\..\..\NativeMirror\src\Core;..\..\..\NativeMirror\src\Scanner;..\..\..\NativeMirror\src\Platform;..\..\..\NativeMirror\src\Dumper;..\..\..\NativeMirror\src\Dumper\Imports;..\..\..\NativeMirror\src\Layer;..\..\..\NativeMirror\src\Adapters;..\..\..\NativeMirror\src\Stats;..\..\..\NativeMirror\src\Api;..\..\..\NativeMirror\src\Reporting;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_Namespace>System;System.Win;Winapi;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
+        <SanitizedProjectName>NativeLens_Hex</SanitizedProjectName>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - hex editor;FileVersion=0.1.0.0;InternalName=NativeLens.Hex;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLens.Hex.exe;ProductName=NativeLens;ProductVersion=0.1.0.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
+        <DCC_LocalDebugSymbols>true</DCC_LocalDebugSymbols>
+        <DCC_IntegerOverflowCheck>true</DCC_IntegerOverflowCheck>
+        <DCC_RangeChecking>true</DCC_RangeChecking>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_Optimize>true</DCC_Optimize>
+        <DCC_GenerateStackFrames>false</DCC_GenerateStackFrames>
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+        <DCC_MapFile>3</DCC_MapFile>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="..\..\src\NativeLens.AppPath.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.CommandLine.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Settings.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Log.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.AppLog.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Layout.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Refs.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexSource.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexQuery.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Flow.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Disasm.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.DisasmNotes.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Disasm.Capstone.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Disasm.NativeAsm.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeExtras.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.ListSearch.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.SearchBar.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.ListCopy.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Follow.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.DisasmView.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeTree.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.Inflate.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.Transform.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.TransformCrypto.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.Sosemanuk.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.Blowfish.pas"/>
+        <DCCReference Include="..\..\src\transform\NativeLens.TransformPack.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.IconUtil.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Commands.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeCarve.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexStruct.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexStats.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexDiff.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexRegions.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.FolderSearch.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexExport.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexValues.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexHash.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexTlsh.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.WinHash.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Snapshot.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.StateJson.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Progress.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Dialogs.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.FileDialogs.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.ScrollView.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexShift.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexViz.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexText.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexCode.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexImport.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.HexAnomalies.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.YaraScan.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.HexMap.pas"/>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.About.pas">
+            <Form>AboutForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Shortcuts.pas">
+            <Form>ShortcutForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.HexWindow.pas">
+            <Form>frmHex</Form>
+        </DCCReference>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">NativeLens.Hex.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">False</Platform>
+                <Platform value="Win64">True</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>

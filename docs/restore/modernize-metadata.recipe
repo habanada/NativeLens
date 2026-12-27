@@ -1,0 +1,9 @@
+; Review each selected value before use. Acknowledgements are deliberately false.
+create-version=true
+file-version=2.0.0.0
+product-version=2.0.0.0
+mark-patched=true
+Comments=Edited with NativeLens Restore
+checksum=true
+risk-accepted=false
+allow-signature-invalidation=false

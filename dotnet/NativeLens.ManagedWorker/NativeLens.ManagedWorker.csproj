@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NativeLens.NetJson\NativeLens.NetJson.csproj" />
+    <PackageReference Include="ICSharpCode.Decompiler" Version="[11.2.0.10050]" />
+    <!-- dnlib (MIT, 0xd4d): the optional tolerant reader of the decompile option reader=dnlib; never used unless asked for -->
+    <PackageReference Include="dnlib" Version="[4.5.0]" />
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="[4.2.751201]" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="[4.0.2]" />
+    <PackageReference Include="Microsoft.Diagnostics.NETCore.Client" Version="[0.2.750501]" />
+  </ItemGroup>
+</Project>

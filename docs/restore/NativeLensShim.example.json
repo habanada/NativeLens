@@ -1,0 +1,28 @@
+{
+  "schema": "nativelens.shim/1",
+  "diagnostics": {
+    "logPaths": false
+  },
+  "rules": [
+    {
+      "id": "legacy-file-settings",
+      "enabled": true,
+      "group": "file",
+      "source": "C:\\Program Files\\LegacyApp",
+      "target": "%LOCALAPPDATA%\\NativeLens\\Shims\\LegacyApp\\Files",
+      "mode": "observe",
+      "priority": 100,
+      "fallback": "deny"
+    },
+    {
+      "id": "legacy-registry-settings",
+      "enabled": true,
+      "group": "registry",
+      "source": "HKLM\\Software\\NativeLensShimTest",
+      "target": "HKCU\\Software\\NativeLens\\Shims\\NativeLensShimTest\\Registry",
+      "mode": "redirect",
+      "priority": 100,
+      "fallback": "deny"
+    }
+  ]
+}

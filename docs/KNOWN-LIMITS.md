@@ -1,0 +1,70 @@
+# Known limits of 0.1.0-alpha
+
+What NativeLens does not do or does not do well. Each point is a measured or a known limit, not a guess.
+
+## Reading
+
+* **Static only.** Nothing is run, so behaviour that exists only at run time (a key made by code, a payload that a server sends, what a packer does in memory beyond UPX and MPRESS) is not seen.
+* **A report without a hypothesis is not "harmless".** Few imports, texts that are encrypted, or calls without a name give few facts. The report rates how much was visible; the limits of that rating are rules of thumb and not measured on a large corpus.
+* **The code reading is Pascal-like text, not source.** Types are Integer or Int64, names are registers and stack slots; calls through pointers stay unnamed.
+
+## Program and library
+
+* **Delphi:** the split uses the classes of the program and of the library units. Measured on programs with a MAP: about 90 % of the program's own routines are kept; routines that no call, no class and no handler reaches (never called) are missed. Library routines that the linker puts behind the program (generic instances of the library) can be listed as program (up to 25 % in large programs).
+* **Rust:** the code of the crate is cut at the allocator shims. This works for normal builds; builds with LTO (`lto=fat`) are not cut. 32 bit Rust was not tested (no toolchain). Rust routines get a name only from a place of panic (`file.L<line>`): about one routine in ten; the name is a place in the source, not the name of the function.
+* **Other languages:** C/C++ is not split into program and library (the whole code is read, with a limit of time). Go is split by the function table of the program (package `main` and the packages of its module are the program). The routines are read with the Windows calling convention, but Go passes arguments in its own registers (RAX, RBX, RCX, ... on amd64) and has its own stack growth check: parameters and results in the pseudo code are not reliable.
+
+## Names
+
+* About a third of the own routines of a Delphi program have the right name, the rest have none: names of private methods and free procedures are not in the file. Names from a catalog (`catalog`) were wrong on own code and are dropped there; library names from a catalog are right in 38 of 41 measured cases.
+
+## Installers and archives
+
+* **NSIS** is unpacked by NativeLens itself (zlib, LZMA, bzip2, solid, ANSI and Unicode; the files are byte-equal to 7-Zip's in all tests). The commands of the script are not decoded, only its texts.
+* **Inno Setup** is found and cut into stub and data; the files are taken out only with `innoextract` (up to 6.0.5, not encrypted installers). A loader that grew after the setup was made is repaired in a copy.
+* **WiX Burn:** only the attached containers; the packages are often outside the file. **InstallShield:** recognised by names and the overlay, not checked on a real setup (the corpus has none), the data format is not read.
+* **7-Zip, RAR, ZIP SFX, IExpress:** found by the structure and cut; the inside needs 7-Zip.
+
+## Encrypted texts (`decrypt-strings`)
+
+* Finds routines that are called from many places with the address of an encrypted text and a key in the data (XOR, one byte). Measured: 1 real sample and 1 own test found, 0 false findings on about 3600 files. Not found: RC4, AES, keys made by code, stack strings, UTF-16 texts, a decryptor that is inlined, an encryption that keeps the text readable (a small ADD or XOR). The recall on other families is not known.
+
+## Unpackers
+
+* UPX (with the call filter), MPRESS and Petite 1.3a are unpacked statically and compared with the originals. UPX and MPRESS are found by the loader at the entry point too, when section names and the UPX header are removed (measured: 98 % of 2650 UPX files, all 1648 MPRESS files of the corpus).
+* **Other packers, 32 bit and 64 bit** (ASPack, Upack, NSPack, PECompact, changed UPX ...) are unpacked by an interpreter that carries out the loader in memory. Nothing of the file runs on the processor and no call into Windows is made (the unit answers the few calls of a loader itself). Measured on the corpus: ASPack 24 of 37 (10 are dumps of an unpacked program, 3 are not reached), Upack 22 of 23, Petite 1 of 2, UPX 32 bit 2483 of 2633 (the rest are mostly dumps that are not packed any more) and 64 bit 15 of 17, MPRESS 32 bit 1642 of 1642 and 64 bit 6 of 6; with a UPX packed DLL the result is more exact than the static one (relocations, other filters).
+* **Not covered by the interpreter:** floating point/MMX/SSE instructions (kkrunchy), exceptions in 64 bit code (x64 has no handler chain to follow; the 32 bit interpreter follows the chain), packers that jump into memory that they allocate, protectors with anti-debug checks or a virtual machine (Themida, VMProtect, Enigma, `delph6-key.exe` of the keygens folder ends at its own "Debugger detected" message). By default it stops after 250 million steps, 20 seconds or 768 MB, and it does not interpret images over 64 MB; the watchdog of the worker process is 60 seconds. These are defaults, not limits of the design: the entries `maxImageMb`, `memoryMb`, `stepsMillion`, `runSeconds` and `timeoutSeconds` in the section `emulation` of `settings.json` raise or lower them (see `AUTO.md`), so larger samples can be analysed later. A file that is only a dump of an unpacked program has no loader: nothing is done to it. About 3 files in 100 of a corpus that is mostly malware are called "unknown packer" because their entry point unpacks or decrypts code that the loader then enters (crypters and infectors such as Sality, Padodor, Qukart); none of 1242 benign files (Windows programs and libraries, test files) was. The label says that a loader was found and interpreted, not which one.
+* **Two interpreters:** the basic interpreter (`NativeLens.Emu.*`) and the advanced one (`NativeLens.EmuAdv.*`, from an outside hardening package) are separate code; a fix in one is not automatically in the other. The advanced one was changed to accept what packers do (raw data below SizeOfHeaders, an image size that is not a multiple of the page size, the program-started rule for an unknown call) and is measured against the basic one with `tests\delphi\emu-compare` (51 of 189 files each, no file that only the advanced one unpacks yet). Its policy stops a loader that calls the file system, network, registry or other processes: that is a stop with a reason, not an unpack. Calls that neither interpreter answers (for example `LoadLibraryExW`, `InitializeCriticalSectionEx`) are the main reason why programs that are not packed stop early.
+* **Isolation of the interpreter:** the loader of a packed file is carried out as arithmetic, nothing of the file runs on the processor. That is safe as long as the interpreter has no memory fault of its own; the range checks of the interpreter stay on (an index outside an array ends the run as "not unpacked") and it was tested with the checks on over about 15000 runs of packed files and with fuzzing. Further walls are the worker process with job object, restricted token, low integrity level and watchdog (needs `NativeLens.EmuWorker.exe` next to the programs; without it the loader is not interpreted; the interpreter runs inside the analysing program only with `inProcess` in the section `emulation` of `settings.json` or `--emu-inprocess`). A virtual machine around the whole analysis is still the right place for unknown malware: nothing here replaces it.
+* UPX 1.20 to 3.91 (header versions 12 and 13) was tested with files packed by those ten versions (70 files: ping, find, xcopy of Windows, default and --best, --lzma from 3.06 on): all are recognised, unpacked statically and by the interpreter; UPX before 1.20 is not tested (the old versions are not on the download pages that were tried, so there is no sample).
+
+## The programs with windows
+
+* `NativeLens.PE.exe` and `NativeLens.GUI.exe` are built by the author; the automatic tests of this release (which are run on `NativeLens.Auto.exe` and on the libraries) do not cover the windows.
+* A flow that was saved from a window can have a name that Windows cannot open (seen once, 26 November, cause not found).
+
+## Restore and the compatibility shim
+
+* Restore changes a copy and never starts the program. The shim package must be tested with the program itself; passing the checks of this release does not show that a particular program runs.
+* The shim redirects imports by name of the main program (static and delay-load imports) and the program's own `GetProcAddress`. Not covered: imports by ordinal, imports of other libraries of the program, lookups through `ntdll`, other `GetProcAddress` callers than the program, calls the program builds itself (direct system calls).
+* The shim covers the file, registry and network functions of `docs/restore/COMPATIBILITY-SHIM.md`. WinSock is covered for `ws2_32.dll` and, for `connect` and `gethostbyname`, `wsock32.dll`; WinHTTP and WinINet map ports with the original host unchanged; TLS, proxy settings and HTTP hosts are not changed.
+* A program is refused when it has no function that a rule covers, when a library descriptor has no name table, or when the headers have no room for a section header and the last section is discarded after loading (for example `.reloc`). On a folder of 313 x86 and x64 PE files (old Windows tools, Delphi, Visual Basic and C programs) 151 were accepted, 148 had no covered function and 13 hit the section limit.
+* The change leaves the import table of the original in the file as unused data. A signature (Authenticode) and the checksum are invalid afterwards.
+* The loader order that the shim relies on (a later import descriptor fills a slot after an earlier one) is not documented by the platform. It was checked on Windows 11 only.
+* Tested with small own programs (Free Pascal, C, Delphi; Win32 and Win64) and by hand with an installed editor and old Delphi programs (see `docs/restore/SHIM-TESTING.md`). Other programs can behave differently.
+
+## What an analyst gets from the steps `attack`, `ioc`, `document`, `shellcode`, `yara-suggest` and `NativeLens.Diff`, and what not
+
+* **ATT&CK** is a lookup from the names of the capability hints to technique numbers. The mapping is written by hand from the public matrix and not checked against a version of it; four hints have no clear technique and are not mapped. A technique in the list says that the file carries what the technique uses.
+* **Indicators** are texts that look like indicators. A text in a library or in a certificate looks the same; hosts of certificate authorities and schemas are marked `common`, but the list is short. Domains are only accepted with one of 60 top level domains, so a rare top level domain is missed; mutex names are not found (they are not recognisable as text). The hiding places that are searched are the simplest ones (one byte XOR for URLs, base64, hex, reversed, stack strings); a family with its own cipher is not read by this step (see `decrypt-strings` for the ones that are).
+* **Documents** were tested on the corpus (1050 OLE files of which 1035 hold macros, 26 OOXML files, 26 PDF files, 4 shortcuts, about 150 scripts and pages) for crashes and for plausible results, not against a ground truth, and not on files that other tools read differently. VBA that is "stomped" (the source removed, only the compiled code left) shows the compiled streams but no source. Excel 4.0 macros (XLM) are only noticed by their words, not read. PDF streams with other filters than Flate and encrypted PDF files are not read. RTF objects are noted and searched, not followed through every layer of obfuscation. A password protected document (`EncryptedPackage`) cannot be read.
+* **Shellcode** is read as bytes, nothing is emulated: no decoder is run, so a payload that decodes itself shows the decoder and not the payload. The hash tables hold about 210 function names (each in three forms); other hash functions (CRC32, djb2, custom rotations) are not known. The verdict is a score: a big file needs a high one because short patterns occur by chance in any large file.
+* **YARA suggestions** use strings only. Measured on 10 families of the wild corpus with a clean list of 68 programs (and 68 other clean programs held out): 107 of 180 other family members matched and none of 300 held out clean programs per rule; polymorphic infectors (Virut, Moiva) and packed families do not match, as expected. The numbers come from one run with a small clean set and say how the method behaves, not how good a rule is: a rule must be tested by a person against the family and a large clean set.
+* **Routine comparison** needs the reading of the code (`pseudo --ai`) of both runs. Where the reading is not possible (many packed files, files without routines) there is nothing to compare. Two variants whose routines are the same but whose data differ show up as "same", which is correct for the code and says nothing about changed strings or resources.
+
+## PE parser
+
+* **Checked against other readers, not against the Windows loader.** The values (sections, directories, imports, exports, import hash) were compared with LIEF 1.0.0 and pefile on 7 786 files and all differences are explained, see `docs/PE-PARSER-TEST.md`. Where the loader decides, NativeLens follows its documented behaviour; it was not measured because no sample is run.
+* **Limits are settings.** A table that is cut (exports over 20 000, import libraries over 512, resource entries over 4 096 ...) is named in `parser_notes`; the limits can be raised (`--pe-limit`, `scan.peLimits` of `settings.json`, Options).
+* **Damaged files.** A file whose DOS header is destroyed is read only with the option `recover-damaged-header`; files that need the loader's relocation of the image before their imports can be read (`imports_relocW7.exe`) show unreadable names.
+* **Speed.** The complete JSON summary takes about 0.9 s per file on average (the capability stage is three quarters of it); a reader that only parses is about 20 times faster.

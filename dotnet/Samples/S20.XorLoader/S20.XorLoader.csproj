@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="stage.bin" LogicalName="S20.stage.bin" />
+  </ItemGroup>
+</Project>

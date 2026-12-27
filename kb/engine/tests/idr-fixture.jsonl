@@ -1,0 +1,3 @@
+{"record":"header","schema":1,"origin":"IDR-KB-v2","profile":"D7-Win32","pointer_size":4,"semantic_validated":false}
+{"record":"routine","id":0,"unit":"Old","name":"OldRoutine","candidate_eligible":true,"code_hex":"558BEC83EC105356578B450883C0018945FC8B4DFC8BC15F5E5B8BE55DC2","mask_hex":"000000000000000000000000000000000000000000000000000000000000","code_size_raw":30}
+{"record":"end","counts":{"module":0,"constant":0,"type":0,"variable":0,"resource":0,"routine":1},"semantic_validated":false}

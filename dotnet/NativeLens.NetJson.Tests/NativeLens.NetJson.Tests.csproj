@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Automatic checks for NativeLens.NetJson: own sample files, rule logic on synthetic facts, overlay variants and a
+       robustness run with damaged files. Reads files only; nothing is started or loaded. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NativeLens.NetJson.Tests</AssemblyName>
+    <RootNamespace>NativeLens.NetJson.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NativeLens.NetJson\NativeLens.NetJson.csproj" />
+  </ItemGroup>
+
+</Project>

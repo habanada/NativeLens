@@ -1,0 +1,785 @@
+{
+  "schema_version": 1,
+  "kind": "environment_profiles",
+  "description": "Two purely virtual answer profiles and their integration contract. This data file changes no Pascal engine, activates no APIs and proves no run that was already executed. Different profiles receive separate run/scenario states; neither files nor processes nor network connections on the host are affected.",
+  "integration_status": "configuration_contract_not_engine_wiring",
+  "host_effects_performed": false,
+  "supported_architectures": [
+    "x86",
+    "x64"
+  ],
+  "api_contract_catalog": "windows-api-catalog.json",
+  "trace_report_schema": "trace-report.schema.json",
+  "immutable_execution_policy": {
+    "host_network": false,
+    "host_dns": false,
+    "host_process_start": false,
+    "host_registry_access": false,
+    "host_filesystem_access": false,
+    "host_clipboard_access": false,
+    "host_screen_capture": false,
+    "host_input_hooks": false,
+    "crypto_mode": "observe_only"
+  },
+  "state_isolation": {
+    "keys": [
+      "run_id",
+      "scenario_id",
+      "architecture"
+    ],
+    "initialize": "deep_copy_immutable_profile_seed_into_fresh_mutable_state",
+    "mutable_domains": [
+      "filesystem",
+      "registry_views",
+      "handles_and_generations",
+      "processes_and_threads",
+      "guest_modules",
+      "services",
+      "named_objects",
+      "virtual_remote_memory",
+      "network_streams",
+      "clock",
+      "last_error_by_thread",
+      "winsock_error_by_thread"
+    ],
+    "cross_run_sharing": false,
+    "cross_scenario_sharing": false,
+    "branch_fork": "copy_state_at_explicit_checkpoint_into_new_scenario_id",
+    "description": "No handle, registry value, file cursor, error state or time progress is taken over from another run/scenario. Comparable profile attempts use new scenario identities; findings must not correlate these boundaries."
+  },
+  "state_contract": {
+    "filesystem": {
+      "path_space": "virtual_Windows_only",
+      "case_sensitivity": "case_insensitive_preserving_display_spelling",
+      "relative_paths": "resolve_using_virtual_current_directory_and_explicit_roots",
+      "read_after_write": "same_object_bytes_and_current_handle_cursor",
+      "close": "release_handle_without_discarding_file_contents",
+      "copy_move": "record_source_and_destination_separately_and_update_virtual_state",
+      "missing_file": "documented_failure_unless_creation_disposition_allows_creation",
+      "host_fallback": false
+    },
+    "registry": {
+      "case_sensitivity": "case_insensitive",
+      "views": "separate_WOW64_32_and_64_views_when_selected",
+      "set_then_query": "same_type_and_stored_byte_content",
+      "delete": "subsequent_queries_reflect_virtual_deletion",
+      "default_value_name": "empty_string",
+      "string_termination": "preserve_stored_byte_length_and_terminators_no_unproved_NUL",
+      "size_queries": "per_API_byte_count_contract",
+      "host_fallback": false
+    },
+    "handles": {
+      "typed_namespaces": [
+        "file",
+        "registry",
+        "process",
+        "thread",
+        "module",
+        "snapshot",
+        "service",
+        "mutex",
+        "event",
+        "socket",
+        "internet",
+        "crypto_token"
+      ],
+      "lifetime": "validate_type_access_rights_and_generation",
+      "reuse": "never_reuse_a_live_handle_increment_generation_if_reused_after_close",
+      "correlation": "record_object_id_and_generation_not_only_handle_number",
+      "invalid_handle": "documented_failure_without_state_mutation"
+    },
+    "process_operations": {
+      "create_process": "create_virtual_process_and_thread_records_only",
+      "remote_memory": "bounded_buffers_owned_by_target_process_instance",
+      "create_remote_thread": "record_virtual_thread_object_without_host_or_guest_code_start",
+      "resume_and_APC": "record_requested_state_transition_no_native_callback_execution",
+      "host_execution": false
+    },
+    "discovery": {
+      "process_snapshots": "consistent_seed_and_created_virtual_processes_with_independent_cursors",
+      "module_snapshots": "mapped_guest_module_objects_with_architecture_correct_structures",
+      "PEB": "same_module_objects_and_guest_addresses_as_loader_APIs"
+    },
+    "clock": "single_virtual_clock_shared_by_all_timing_APIs",
+    "provenance": "record_decoded_arguments_return_status_and_state_object_identity_when_available"
+  },
+  "timing_contract": {
+    "state": "elapsed_ns_starts_at_zero_per_run_and_scenario",
+    "uptime_ns": "clock.initial_uptime_ms * 1000000 + elapsed_ns",
+    "advance": "interpreted_steps * clock.per_instruction_ns plus completed_virtual_wait_intervals",
+    "GetTickCount": "floor(uptime_ns / clock.tick_quantum_ns) * (clock.tick_quantum_ns / 1000000) modulo 4294967296",
+    "GetTickCount64": "floor(uptime_ns / clock.tick_quantum_ns) * (clock.tick_quantum_ns / 1000000)",
+    "QueryPerformanceFrequency": "clock.qpc_frequency_hz; constant for the entire virtual boot",
+    "QueryPerformanceCounter": "floor(uptime_ns * clock.qpc_frequency_hz / 1000000000); use overflow-safe integer quotient/remainder arithmetic",
+    "wall_clock": "clock.utc_start plus elapsed_ns; no dependency on host UTC or host execution duration",
+    "Sleep_finite": "advance elapsed_ns by requested milliseconds * 1000000 without host sleeping",
+    "Sleep_zero": "virtual_scheduler_yield_without_forced_elapsed_time",
+    "Sleep_INFINITE": "record_pending_wait_and_apply_explicit_interpreter_budget_or_scenario_event; never reinterpret as a completed finite sleep",
+    "wait_budget_exceeded": "explicit_budget_stop_without_claiming_successful_completion",
+    "out_parameters": "QPC and QPF write a signed 64-bit LARGE_INTEGER only to validated writable guest memory",
+    "description": "Clock values are a coherent deterministic model, no claim about real Windows scheduler precision. GetTickCount is quantised more coarsely than QPC. Both profiles use the same time contract and differ only in their stated seed values.",
+    "source_ids": [
+      "get_tick_count",
+      "query_performance_counter",
+      "query_performance_frequency",
+      "sleep"
+    ]
+  },
+  "error_and_output_contract": {
+    "return_semantics": "use_the_specific_return_contract_from_windows-api-catalog.json",
+    "missing_result": "unknown_not_zero_or_success",
+    "BOOL_predicate": "false_can_be_a_successfully_observed_predicate_value",
+    "LSTATUS": "error_or_success_in_return_value_not_implicit_GetLastError",
+    "NTSTATUS_HRESULT": "preserve_raw_status_and_evaluate_using_the_matching_status_contract",
+    "WSAStartup": "error_code_is_returned_directly",
+    "winsock_calls": "separate_winsock_error_channel_when_documented",
+    "last_error": "per_virtual_thread_preserve_unless_API_documentation_defines_a_write_on_this_path",
+    "initial_error_state": {
+      "win32": 0,
+      "winsock": 0,
+      "description": "Explicit virtual seed; never output it as the observed error value of an existing log."
+    },
+    "arguments": "log_validated_logical_arguments_or_explicitly_label_incomplete_raw_ABI_slots",
+    "write_preconditions": "validate_guest_pointer_nullability_buffer_capacity_structure_size_and_all_write_ranges",
+    "out_parameters_on_failure": "only_API_documented_writes_no_blanket_zero_fill",
+    "small_buffers": "return_API_specific_status_and_required_length_with_correct_byte_or_character_unit",
+    "actual_lengths": "requested_bytes_is_separate_from_confirmed_bytes_read_written_or_sent",
+    "unsupported_API": "record_dispatch_and_available_arguments_then_return_explicit_API_family_failure_only_if_signature_ABI_and_failure_contract_are_known; otherwise preserve_unknown",
+    "source_ids": [
+      "get_last_error",
+      "reg_query_value_ex",
+      "is_debugger_present",
+      "check_remote_debugger_present",
+      "nt_query_information_process"
+    ]
+  },
+  "budgets": {
+    "max_api_buffer_bytes": 1048576,
+    "max_virtual_file_bytes": 16777216,
+    "max_total_file_bytes": 67108864,
+    "max_registry_value_bytes": 1048576,
+    "max_live_handles": 65536,
+    "max_virtual_processes": 4096,
+    "max_guest_modules": 1024,
+    "max_network_capture_bytes": 65536,
+    "max_virtual_elapsed_ms": 604800000,
+    "description": "Proposed model limits for the later connection, no claim about current engine limits. Exceeding them must become visible as a documented model limit."
+  },
+  "profiles": [
+    {
+      "profile_id": "workstation",
+      "name": "Virtual workstation",
+      "description": "Plausible deterministic model answers without a reported debugger. The profile is a configuration for a future emulator connection and makes no statement about the real host.",
+      "execution": {
+        "host_network": false,
+        "host_dns": false,
+        "host_process_start": false,
+        "host_registry_access": false,
+        "host_filesystem_access": false,
+        "host_clipboard_access": false,
+        "host_screen_capture": false,
+        "host_input_hooks": false,
+        "crypto_mode": "observe_only"
+      },
+      "roots": {
+        "startup_user": "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "startup_common": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "user_profile": "C:\\Users\\Analyst",
+        "appdata_roaming": "C:\\Users\\Analyst\\AppData\\Roaming",
+        "appdata_local": "C:\\Users\\Analyst\\AppData\\Local",
+        "program_data": "C:\\ProgramData",
+        "temp": "C:\\Users\\Analyst\\AppData\\Local\\Temp",
+        "windows": "C:\\Windows",
+        "system32": "C:\\Windows\\System32",
+        "syswow64": "C:\\Windows\\SysWOW64",
+        "current_directory": "C:\\Analysis",
+        "program_files": "C:\\Program Files",
+        "program_files_x86": "C:\\Program Files (x86)"
+      },
+      "guest_os": {
+        "major": 10,
+        "minor": 0,
+        "build": 19045,
+        "product_name": "Windows 10 Pro",
+        "native_architecture": "amd64",
+        "ansi_code_page": 1252
+      },
+      "guest_architecture": {
+        "x86": {
+          "pointer_bits": 32,
+          "wow64": true,
+          "processor_architecture": 0,
+          "system_directory_root": "syswow64",
+          "program_files_root": "program_files_x86"
+        },
+        "x64": {
+          "pointer_bits": 64,
+          "wow64": false,
+          "processor_architecture": 9,
+          "system_directory_root": "system32",
+          "program_files_root": "program_files"
+        },
+        "native_processor_architecture": 9,
+        "description": "Native/guest architecture, pointer width, module view and WOW64 answers must agree. DLLs and PEB lists exist only inside the virtual guest address space."
+      },
+      "identity": {
+        "user_name": "Analyst",
+        "computer_name": "DESKTOP-WORK",
+        "current_pid": 1000,
+        "current_tid": 1001,
+        "current_process_instance": "seed:guest:0",
+        "description": "Explicit virtual seed identities. Never take them from this profile into an existing legacy trace when the model that it actually used is not proven."
+      },
+      "resources": {
+        "processor_count": 4,
+        "page_size": 4096,
+        "physical_memory_bytes": 8589934592,
+        "available_physical_memory_bytes": 4294967296,
+        "volume_bytes": 274877906944,
+        "available_volume_bytes": 137438953472,
+        "virtual_address_space": "derive_from_guest_mapper_and_image_flags"
+      },
+      "clock": {
+        "utc_start": "2026-01-01T12:00:00Z",
+        "initial_uptime_ms": 86400000,
+        "qpc_frequency_hz": 10000000,
+        "tick_quantum_ns": 10000000,
+        "per_instruction_ns": 100,
+        "api_query_extra_ns": 0
+      },
+      "api_responses": {
+        "IsDebuggerPresent": {
+          "return_family": "BOOLEAN_VALUE",
+          "value": "0x0",
+          "facts": {
+            "debugger_present": false
+          },
+          "description": "0 means debugger absent, not a failed API call."
+        },
+        "CheckRemoteDebuggerPresent": {
+          "precondition": "valid_virtual_process_handle_and_writable_BOOL_output",
+          "return_value": "0x1",
+          "output": "debugged_state_of_referenced_virtual_process",
+          "current_process_output": false,
+          "output_size_bytes": 4,
+          "last_error": "preserve_unless_API_contract_requires_change"
+        },
+        "NtQueryInformationProcess": {
+          "information_class": 7,
+          "return_value": "0x0",
+          "return_family": "NTSTATUS",
+          "output": "debug_port_of_referenced_virtual_process",
+          "current_process_output": {
+            "x86": "0x0",
+            "x64": "0x0"
+          },
+          "output_size": "guest_pointer_bytes",
+          "unsupported_class": "explicit_NTSTATUS_failure_without_fabricated_output"
+        },
+        "GetUserNameA/W": {
+          "output": "Analyst",
+          "length_and_encoding": "follow_API_contract_including_NUL_rules"
+        },
+        "GetComputerNameA/W": {
+          "output": "DESKTOP-WORK",
+          "length_and_encoding": "follow_API_contract_including_NUL_rules"
+        },
+        "GetSystemInfo": {
+          "output": "guest_architecture_and_resources"
+        },
+        "GetNativeSystemInfo": {
+          "output": "native_architecture_and_resources"
+        },
+        "GlobalMemoryStatus/GlobalMemoryStatusEx": {
+          "output": "resources_with_correct_structure_size_and_field_widths"
+        },
+        "Process32First/Process32Next": {
+          "output": "per_snapshot_cursor_over_virtual_processes"
+        },
+        "Module32First/Module32Next": {
+          "output": "per_snapshot_cursor_over_mapped_guest_modules"
+        },
+        "GetTickCount/GetTickCount64/QueryPerformanceCounter/QueryPerformanceFrequency/Sleep": {
+          "output": "shared_timing_contract"
+        }
+      },
+      "filesystem_seed": {
+        "directories": [
+          "C:\\Users\\Analyst\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+          "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+          "C:\\Users\\Analyst",
+          "C:\\Users\\Analyst\\AppData\\Roaming",
+          "C:\\Users\\Analyst\\AppData\\Local",
+          "C:\\ProgramData",
+          "C:\\Users\\Analyst\\AppData\\Local\\Temp",
+          "C:\\Windows",
+          "C:\\Windows\\System32",
+          "C:\\Windows\\SysWOW64",
+          "C:\\Analysis",
+          "C:\\Program Files",
+          "C:\\Program Files (x86)",
+          "C:\\Users\\Analyst\\Documents",
+          "C:\\Users\\Analyst\\Desktop"
+        ],
+        "files": [
+          {
+            "path": "C:\\Users\\Analyst\\Documents\\notes.txt",
+            "encoding": "utf-8",
+            "text": "NativeLens offline virtual fixture.\r\n"
+          }
+        ],
+        "description": "Only invented virtual contents; no reading of host paths of the same name. Startup directories are empty at first."
+      },
+      "registry_seed": {
+        "keys": [
+          "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+          "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+        ],
+        "values": [
+          {
+            "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+            "value_name": "ProductName",
+            "value_type": 1,
+            "data": "Windows 10 Pro"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ComputerName",
+            "value_name": "ComputerName",
+            "value_type": 1,
+            "data": "DESKTOP-WORK"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "USERNAME",
+            "value_type": 1,
+            "data": "Analyst"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "USERPROFILE",
+            "value_type": 1,
+            "data": "C:\\Users\\Analyst"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "APPDATA",
+            "value_type": 1,
+            "data": "C:\\Users\\Analyst\\AppData\\Roaming"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\BIOS",
+            "value_name": "SystemManufacturer",
+            "value_type": 1,
+            "data": "NativeLens"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\BIOS",
+            "value_name": "SystemProductName",
+            "value_type": 1,
+            "data": "Workstation Fixture"
+          }
+        ],
+        "description": "Seed values are materialised as virtual registry data. Run/RunOnce keys contain no autostart values at first. No real host registry is read or changed."
+      },
+      "processes": [
+        {
+          "pid": 4,
+          "parent_pid": 0,
+          "instance_id": "seed:system:0",
+          "image_name": "System",
+          "debugged": false
+        },
+        {
+          "pid": 900,
+          "parent_pid": 4,
+          "instance_id": "seed:explorer:0",
+          "image_name": "explorer.exe",
+          "image_path": "C:\\Windows\\explorer.exe",
+          "debugged": false
+        },
+        {
+          "pid": 1000,
+          "parent_pid": 900,
+          "instance_id": "seed:guest:0",
+          "image_name": "fixture.exe",
+          "image_path": "C:\\Analysis\\fixture.exe",
+          "debugged": false
+        }
+      ],
+      "modules": {
+        "initial_names": [
+          "ntdll.dll",
+          "kernel32.dll",
+          "kernelbase.dll",
+          "advapi32.dll",
+          "user32.dll"
+        ],
+        "current_image": "fixture.exe",
+        "addresses": "assigned_by_guest_mapper",
+        "headers_and_exports": "same_virtual_images_used_by_GetProcAddress_and_PEB_enumeration",
+        "description": "Snapshot, PEB, LoadLibrary and GetModuleHandle views share the same virtual module objects. Exports that do not exist produce no invented guest code."
+      },
+      "network": {
+        "host_connections": false,
+        "host_name_resolution": false,
+        "transport": "offline_fixtures_only",
+        "fixtures": [],
+        "unconfigured_name": "documented_name_resolution_failure",
+        "unconfigured_connect": "documented_connection_failure",
+        "unconfigured_read": "documented_failure_or_EOF_only_for_a_valid_virtual_stream",
+        "capture": "bounded_request_metadata_and_explicit_fixture_payload",
+        "description": "Socket and request handles are pure model objects. A test may add explicit answer fixtures; answers and confirmed byte counts are marked as virtual."
+      },
+      "services": {
+        "initial": [],
+        "start_policy": "virtual_state_transition_only",
+        "host_service_start": false
+      },
+      "named_objects": {
+        "initial": [],
+        "same_name": "same_virtual_object_with_distinct_open_handles",
+        "host_creation": false
+      },
+      "crypto": {
+        "mode": "observe_only",
+        "key_objects": "opaque_virtual_tokens_only",
+        "encrypt_decrypt": "record_metadata_then_explicit_unsupported_result_unless_an_exact_benign_output_fixture_is_declared",
+        "protected_data": "no_DPAPI_or_other_decryption",
+        "random_output": "explicit_benign_fixture_bytes_only",
+        "description": "No cryptanalysis, key derivation or computation of encrypted/decrypted data. No success without the outputs that the API contract requires and that are proven."
+      }
+    },
+    {
+      "profile_id": "analysis_visible",
+      "name": "Visible virtual analysis environment",
+      "description": "Alternative model answers with a visible debugger, a short run time and clear analysis features. Serves to examine other guest branches; no debugger is started on the host.",
+      "execution": {
+        "host_network": false,
+        "host_dns": false,
+        "host_process_start": false,
+        "host_registry_access": false,
+        "host_filesystem_access": false,
+        "host_clipboard_access": false,
+        "host_screen_capture": false,
+        "host_input_hooks": false,
+        "crypto_mode": "observe_only"
+      },
+      "roots": {
+        "startup_user": "C:\\Users\\Sandbox\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "startup_common": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "user_profile": "C:\\Users\\Sandbox",
+        "appdata_roaming": "C:\\Users\\Sandbox\\AppData\\Roaming",
+        "appdata_local": "C:\\Users\\Sandbox\\AppData\\Local",
+        "program_data": "C:\\ProgramData",
+        "temp": "C:\\Users\\Sandbox\\AppData\\Local\\Temp",
+        "windows": "C:\\Windows",
+        "system32": "C:\\Windows\\System32",
+        "syswow64": "C:\\Windows\\SysWOW64",
+        "current_directory": "C:\\Analysis",
+        "program_files": "C:\\Program Files",
+        "program_files_x86": "C:\\Program Files (x86)"
+      },
+      "guest_os": {
+        "major": 10,
+        "minor": 0,
+        "build": 19045,
+        "product_name": "Windows 10 Pro",
+        "native_architecture": "amd64",
+        "ansi_code_page": 1252
+      },
+      "guest_architecture": {
+        "x86": {
+          "pointer_bits": 32,
+          "wow64": true,
+          "processor_architecture": 0,
+          "system_directory_root": "syswow64",
+          "program_files_root": "program_files_x86"
+        },
+        "x64": {
+          "pointer_bits": 64,
+          "wow64": false,
+          "processor_architecture": 9,
+          "system_directory_root": "system32",
+          "program_files_root": "program_files"
+        },
+        "native_processor_architecture": 9,
+        "description": "Native/guest architecture, pointer width, module view and WOW64 answers must agree. DLLs and PEB lists exist only inside the virtual guest address space."
+      },
+      "identity": {
+        "user_name": "Sandbox",
+        "computer_name": "ANALYSIS-LAB",
+        "current_pid": 1000,
+        "current_tid": 1001,
+        "current_process_instance": "seed:guest:0",
+        "description": "Explicit virtual seed identities. Never take them from this profile into an existing legacy trace when the model that it actually used is not proven."
+      },
+      "resources": {
+        "processor_count": 2,
+        "page_size": 4096,
+        "physical_memory_bytes": 2147483648,
+        "available_physical_memory_bytes": 1073741824,
+        "volume_bytes": 34359738368,
+        "available_volume_bytes": 8589934592,
+        "virtual_address_space": "derive_from_guest_mapper_and_image_flags"
+      },
+      "clock": {
+        "utc_start": "2026-01-01T12:00:00Z",
+        "initial_uptime_ms": 60000,
+        "qpc_frequency_hz": 10000000,
+        "tick_quantum_ns": 10000000,
+        "per_instruction_ns": 100,
+        "api_query_extra_ns": 0
+      },
+      "api_responses": {
+        "IsDebuggerPresent": {
+          "return_family": "BOOLEAN_VALUE",
+          "value": "0x1",
+          "facts": {
+            "debugger_present": true
+          },
+          "description": "0 means debugger absent, not a failed API call."
+        },
+        "CheckRemoteDebuggerPresent": {
+          "precondition": "valid_virtual_process_handle_and_writable_BOOL_output",
+          "return_value": "0x1",
+          "output": "debugged_state_of_referenced_virtual_process",
+          "current_process_output": true,
+          "output_size_bytes": 4,
+          "last_error": "preserve_unless_API_contract_requires_change"
+        },
+        "NtQueryInformationProcess": {
+          "information_class": 7,
+          "return_value": "0x0",
+          "return_family": "NTSTATUS",
+          "output": "debug_port_of_referenced_virtual_process",
+          "current_process_output": {
+            "x86": "0xFFFFFFFF",
+            "x64": "0xFFFFFFFFFFFFFFFF"
+          },
+          "output_size": "guest_pointer_bytes",
+          "unsupported_class": "explicit_NTSTATUS_failure_without_fabricated_output"
+        },
+        "GetUserNameA/W": {
+          "output": "Sandbox",
+          "length_and_encoding": "follow_API_contract_including_NUL_rules"
+        },
+        "GetComputerNameA/W": {
+          "output": "ANALYSIS-LAB",
+          "length_and_encoding": "follow_API_contract_including_NUL_rules"
+        },
+        "GetSystemInfo": {
+          "output": "guest_architecture_and_resources"
+        },
+        "GetNativeSystemInfo": {
+          "output": "native_architecture_and_resources"
+        },
+        "GlobalMemoryStatus/GlobalMemoryStatusEx": {
+          "output": "resources_with_correct_structure_size_and_field_widths"
+        },
+        "Process32First/Process32Next": {
+          "output": "per_snapshot_cursor_over_virtual_processes"
+        },
+        "Module32First/Module32Next": {
+          "output": "per_snapshot_cursor_over_mapped_guest_modules"
+        },
+        "GetTickCount/GetTickCount64/QueryPerformanceCounter/QueryPerformanceFrequency/Sleep": {
+          "output": "shared_timing_contract"
+        }
+      },
+      "filesystem_seed": {
+        "directories": [
+          "C:\\Users\\Sandbox\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+          "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+          "C:\\Users\\Sandbox",
+          "C:\\Users\\Sandbox\\AppData\\Roaming",
+          "C:\\Users\\Sandbox\\AppData\\Local",
+          "C:\\ProgramData",
+          "C:\\Users\\Sandbox\\AppData\\Local\\Temp",
+          "C:\\Windows",
+          "C:\\Windows\\System32",
+          "C:\\Windows\\SysWOW64",
+          "C:\\Analysis",
+          "C:\\Program Files",
+          "C:\\Program Files (x86)",
+          "C:\\Users\\Sandbox\\Documents",
+          "C:\\Users\\Sandbox\\Desktop"
+        ],
+        "files": [
+          {
+            "path": "C:\\Users\\Sandbox\\Documents\\notes.txt",
+            "encoding": "utf-8",
+            "text": "NativeLens offline virtual fixture.\r\n"
+          }
+        ],
+        "description": "Only invented virtual contents; no reading of host paths of the same name. Startup directories are empty at first."
+      },
+      "registry_seed": {
+        "keys": [
+          "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+          "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+        ],
+        "values": [
+          {
+            "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+            "value_name": "ProductName",
+            "value_type": 1,
+            "data": "Windows 10 Pro"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ComputerName",
+            "value_name": "ComputerName",
+            "value_type": 1,
+            "data": "ANALYSIS-LAB"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "USERNAME",
+            "value_type": 1,
+            "data": "Sandbox"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "USERPROFILE",
+            "value_type": 1,
+            "data": "C:\\Users\\Sandbox"
+          },
+          {
+            "path": "HKEY_CURRENT_USER\\Volatile Environment",
+            "value_name": "APPDATA",
+            "value_type": 1,
+            "data": "C:\\Users\\Sandbox\\AppData\\Roaming"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\BIOS",
+            "value_name": "SystemManufacturer",
+            "value_type": 1,
+            "data": "NativeLens"
+          },
+          {
+            "path": "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\BIOS",
+            "value_name": "SystemProductName",
+            "value_type": 1,
+            "data": "Analysis Virtual Machine"
+          }
+        ],
+        "description": "Seed values are materialised as virtual registry data. Run/RunOnce keys contain no autostart values at first. No real host registry is read or changed."
+      },
+      "processes": [
+        {
+          "pid": 4,
+          "parent_pid": 0,
+          "instance_id": "seed:system:0",
+          "image_name": "System",
+          "debugged": false
+        },
+        {
+          "pid": 900,
+          "parent_pid": 4,
+          "instance_id": "seed:explorer:0",
+          "image_name": "explorer.exe",
+          "image_path": "C:\\Windows\\explorer.exe",
+          "debugged": false
+        },
+        {
+          "pid": 1000,
+          "parent_pid": 900,
+          "instance_id": "seed:guest:0",
+          "image_name": "fixture.exe",
+          "image_path": "C:\\Analysis\\fixture.exe",
+          "debugged": true
+        },
+        {
+          "pid": 2000,
+          "parent_pid": 900,
+          "instance_id": "seed:debugger:0",
+          "image_name": "x64dbg.exe",
+          "image_path": "C:\\Analysis\\Tools\\x64dbg.exe",
+          "debugged": false
+        }
+      ],
+      "modules": {
+        "initial_names": [
+          "ntdll.dll",
+          "kernel32.dll",
+          "kernelbase.dll",
+          "advapi32.dll",
+          "user32.dll"
+        ],
+        "current_image": "fixture.exe",
+        "addresses": "assigned_by_guest_mapper",
+        "headers_and_exports": "same_virtual_images_used_by_GetProcAddress_and_PEB_enumeration",
+        "description": "Snapshot, PEB, LoadLibrary and GetModuleHandle views share the same virtual module objects. Exports that do not exist produce no invented guest code."
+      },
+      "network": {
+        "host_connections": false,
+        "host_name_resolution": false,
+        "transport": "offline_fixtures_only",
+        "fixtures": [],
+        "unconfigured_name": "documented_name_resolution_failure",
+        "unconfigured_connect": "documented_connection_failure",
+        "unconfigured_read": "documented_failure_or_EOF_only_for_a_valid_virtual_stream",
+        "capture": "bounded_request_metadata_and_explicit_fixture_payload",
+        "description": "Socket and request handles are pure model objects. A test may add explicit answer fixtures; answers and confirmed byte counts are marked as virtual."
+      },
+      "services": {
+        "initial": [],
+        "start_policy": "virtual_state_transition_only",
+        "host_service_start": false
+      },
+      "named_objects": {
+        "initial": [],
+        "same_name": "same_virtual_object_with_distinct_open_handles",
+        "host_creation": false
+      },
+      "crypto": {
+        "mode": "observe_only",
+        "key_objects": "opaque_virtual_tokens_only",
+        "encrypt_decrypt": "record_metadata_then_explicit_unsupported_result_unless_an_exact_benign_output_fixture_is_declared",
+        "protected_data": "no_DPAPI_or_other_decryption",
+        "random_output": "explicit_benign_fixture_bytes_only",
+        "description": "No cryptanalysis, key derivation or computation of encrypted/decrypted data. No success without the outputs that the API contract requires and that are proven."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "get_tick_count",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount"
+    },
+    {
+      "id": "query_performance_counter",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter"
+    },
+    {
+      "id": "query_performance_frequency",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency"
+    },
+    {
+      "id": "sleep",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep"
+    },
+    {
+      "id": "get_last_error",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror"
+    },
+    {
+      "id": "is_debugger_present",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/debugapi/nf-debugapi-isdebuggerpresent"
+    },
+    {
+      "id": "check_remote_debugger_present",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent"
+    },
+    {
+      "id": "nt_query_information_process",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess"
+    },
+    {
+      "id": "reg_query_value_ex",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryvalueexw"
+    }
+  ],
+  "source_checked_on": "2026-12-23"
+}

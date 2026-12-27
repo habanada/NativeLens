@@ -1,0 +1,6 @@
+package ClickPackage;
+
+requires rtl;
+contains FixtureValue in 'FixtureValue.pas';
+
+end.

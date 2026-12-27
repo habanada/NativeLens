@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Selahattin Erkoc
+program KindTool;
+{$MODE DELPHIUNICODE}
+// Prints the kind of each file (NativeLens.PeKind). Files are read as bytes only.
+uses SysUtils, Classes, NativeLens.PeKind;
+var
+  I: Integer;
+  F: TFileStream;
+  B: TBytes;
+  K: TPeKindInfo;
+begin
+  for I := 1 to ParamCount do
+  begin
+    try
+      F := TFileStream.Create(ParamStr(I), fmOpenRead or fmShareDenyNone);
+      try
+        SetLength(B, F.Size);
+        if F.Size > 0 then F.ReadBuffer(B[0], F.Size);
+      finally
+        F.Free;
+      end;
+      K := ClassifyPe(B);
+      WriteLn(ExtractFileName(ParamStr(I)), #9, PeKindText(K), #9, K.Evidence);
+    except
+      on E: Exception do WriteLn(ExtractFileName(ParamStr(I)), #9, 'error ', E.Message);
+    end;
+  end;
+end.

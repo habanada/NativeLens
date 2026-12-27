@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The harmless 'next stage' of NativeLens.SafeLoader: one method that returns a sentence. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>NativeLens.SafeLoader.Payload</AssemblyName>
+  </PropertyGroup>
+
+</Project>

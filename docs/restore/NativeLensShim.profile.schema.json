@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nativelens.local/schemas/shim-profile-1.json",
+  "title": "NativeLens Compatibility Shim Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "description",
+    "target",
+    "runtime",
+    "rules",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "nativelens.shim.profile/1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileName",
+        "machine",
+        "sha256",
+        "imports"
+      ],
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "machine": {
+          "enum": [
+            "x86",
+            "x64"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "imports": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dll",
+              "name"
+            ],
+            "properties": {
+              "dll": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "abiExport",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "const": "NativeLensShim.dll"
+        },
+        "abiExport": {
+          "const": "NativeLensShimAbiV4"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{64}$"
+            }
+          ]
+        },
+        "version": {
+          "const": "4.1"
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "NativeLensShim rules configuration validated by TShimRules.LoadText at runtime",
+      "required": [
+        "schema",
+        "rules"
+      ],
+      "properties": {
+        "schema": {
+          "enum": [
+            "nativelens.shim/1",
+            "nativelens.shim/2",
+            "nativelens.shim.file/1"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "maxItems": 128
+        },
+        "diagnostics": {
+          "type": "object"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      }
+    }
+  }
+}

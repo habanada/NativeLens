@@ -1,0 +1,4123 @@
+{
+ "schema": "nativelens-packers/1",
+ "generated": "2026-12-19",
+ "description": "Entry-point byte patterns of packers, protectors, installers, compilers and linkers. A pattern says that the bytes at the entry point look like those of the samples it was made from; it is a hint, not proof.",
+ "format": {
+  "pattern": "hex bytes separated by spaces, ?? matches any byte",
+  "epOnly": "true: the pattern starts at the entry point",
+  "arch": "x86 or x64 (PE32 or PE32+)",
+  "kind": "packer, protector, bundler, cryptor, sfx, installer, joiner, compiler or linker",
+  "source": "where the samples came from",
+  "samples": "number of sample files that the pattern was made from",
+  "precision": "share of the files that the pattern matches that carry the same label"
+ },
+ "entries": [
+  {
+   "name": ".NET Reactor",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC B9 0F 00 00 00 6A 00 6A 00 49 75 F9 51 53 56 57 B8 ?? ?? ?? 00 E8 ?? ?? F5 FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2 55 68 ?? ?? ?? 00 64 FF 32 64 89 22 A1 34 ?? ?? 00 E8",
+   "samples": 36,
+   "fixedBytes": 50,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01c6597a9d807338577300a4c861509021b161784c7997d70e4bd44d4da2c059",
+    "03e59347177d7812a8d25c086d86d1b76ffce67c434855a6524971334f5a9f77",
+    "18d74a5ce16e65dae70b47c893e9b8d8b78af9c71341e0aeaed4fef235f66cde",
+    "1af9bf77ddd6ad2d6dc263abf4b64f9ff72b1d5a73ed54c79e5482f2841c7ccf",
+    "1b6b2d811d2cbf611caafce6f5b26a1969059f45e41f2994d72d7524944d4bb1"
+   ]
+  },
+  {
+   "name": ".NET Reactor",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 E1 5C 00 00 E9 A4 FE FF FF 8B FF 55 8B EC 83 EC 20 8B 45 08 56 57 6A 08 59 BE 58 F0 41 00 8D 7D E0 F3 A5 89 45 F8 8B 45 0C 5F 89 45 FC 5E 85 C0 74 0C F6 00 08 74 07 C7 45 F4 00 40 99 01 8D",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "29ba2ca8654967b87eb3a9939e327e8f2be8b4004a9900497d29aa95b754d24b",
+    "9425077535fe9cc7295e590a20d11cd060e0f77d92aafdb5f9f0551374aac34c",
+    "fe08fa58714949eacea141339087084788f6fad54da2fe5cdbad723db0137266"
+   ]
+  },
+  {
+   "name": "ACProtect",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC B9 07 00 00 00 6A 00 6A 00 49 75 F9 53 56 B8 F8 8F 41 00 E8 59 D3 FE FF 33 C0 55 68 B5 92 41 00 64 FF 30 64 89 20 68 00 01 00 00 68 60 C2 42 00 6A 00 E8 16 D5 FE FF 8D 45 EC BA 60 C2",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0da2f070ecd10cb034e8b793a2c506719c2a3b0968406c5b62a7297d2d1ffcc3",
+    "57b61097a318748de9b0bbc5fb7c63d099313eece2e6826b6710d118e5b1e783",
+    "7fcec14624fac923185163bd767e5c5ee7d248a63bc378c988327f463a57d188",
+    "a4782c3975775a69058869df5bc12c556eb313907e038bd3cfec0990e58dc35e",
+    "fa405af5eee150e0a40eabf4e12241f29603414bbd1db8cc62b2ffeb1ba8e9a1"
+   ]
+  },
+  {
+   "name": "Alienyze",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 81 EC 60 01 00 00 53 56 64 A1 30 00 00 00 89 85 70 FF FF FF 8B 8D 70 FF FF FF 8B 51 0C 89 55 AC 8B 45 AC 8B 48 0C 8B 51 28 89 55 CC C7 45 B0 00 00 00 00 C7 45 94 00 00 00 00 8B 45 B0",
+   "samples": 128,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "01755d66a8438c8b4249cc59d78f96767e7d757e79f8002942cbc579c4a0eb77",
+    "0bfa7edc5fb2520d2e84b393d98f44e6806f1bc98e377ca59e7fee8707afe6a4",
+    "0c81547ec87b509e1a193cb910a44b1b9a3a16bcc1f823f0f00a485c4d57a76e",
+    "0ca6c40bb4b358b2f097c24ea25cab845edc99ec386aba98821771c2ea2a7f13",
+    "0d706ddb1788c82a00b1739801f44d5fa86d15140ef5826d142262b785a4df30"
+   ]
+  },
+  {
+   "name": "Amber",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "83 EC 0C C7 05 94 53 40 00 01 00 00 00 E8 9E 02 00 00 83 C4 0C E9 A6 FC FF FF 8D B6 00 00 00 00 83 EC 0C C7 05 94 53 40 00 00 00 00 00 E8 7E 02 00 00 83 C4 0C E9 86 FC FF FF 8D B6 00 00 00 00",
+   "samples": 154,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "05ff9b806a805120542b36c537f0ec30c9239e88196b8c106181ed6d6808afd0",
+    "06d0f8666c20ffed19a84b6b7b711297db41832ffa0980be591788cccbbf2731",
+    "08d22bd4b6d8bb1cdc69c0b961c4009bcdeeb2fa34a9aba0a230312598f25ca2",
+    "09fe2c311ecae2bf504b86ac6ba0d4f9e01688c54722a1d82013369d50dd8a5c",
+    "0aa2dbb8fa6f9a36c722af4c3b4725ca37aa52f6a881ee28f02d1025c9dc5269"
+   ]
+  },
+  {
+   "name": "ASPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 03 00 00 00 E9 EB 04 5D 45 55 C3 E8 01 00 00 00 EB 5D BB ED FF FF FF 03 DD 81 EB 00 ?? ?? ?? 83 BD 88 04 00 00 00 89 9D 88 04 00 00 0F 85 CB 03 00 00 8D 85 94 04 00 00 50 FF 95 A9 0F 00",
+   "samples": 126,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "006206e886469b14ae0d62905b72df37af95a31cd492a08e5366c84ae86d257d",
+    "01c259ba5d3f7726fe77414308c5df6f2112487052b947af5dedd0d3493de251",
+    "0392af24ba370cc0a9a3ae439966c9419b65806fe533e0eb8b3e584e2a6304cb",
+    "042d934f376cf90da9339675ca92295f590b02c64808a1404be29edf5f428242",
+    "1baca766cffd3ecf64c3db04cf374b885a3e7c545cb50cdb7748426c358ff682"
+   ]
+  },
+  {
+   "name": "ASPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 03 00 00 00 E9 EB 04 5D 45 55 C3 E8 01 00 00 00 EB 5D BB ED FF FF FF 03 DD 81 EB 00 ?? ?? 00 ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? 00 00 ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? ?? 00",
+   "samples": 20,
+   "fixedBytes": 37,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01389f177aa52e6ba07ba48aae784c177db2d14aa0dedde883ef5dcbd4255280",
+    "021dd782c1aa99d4a6bd4fd57a843a2fdc7b63820ae41e6157b9baaf7ac3fa36",
+    "18e97ba6b4c6419f99833eb888528ba280f752289f1f514557670f86e85f9e81",
+    "1f0165d83df653e6a29fead92477889f0448321615069be3815431d6dbb06257",
+    "2efb797bef4c0b7444574c2ffc6218c4f10482a9ab93346ae9f3302d3f4a9e3c"
+   ]
+  },
+  {
+   "name": "ASProtect",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 03 00 00 00 E9 EB 04 5D 45 55 C3 E8 01 00 00 00 EB 5D BB ED FF FF FF 03 DD 81 EB 00 ?? ?? 00 ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? 00 00 ?? ?? ?? ?? ?? 00 ?? ?? ?? ?? ?? 00",
+   "samples": 20,
+   "fixedBytes": 37,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01389f177aa52e6ba07ba48aae784c177db2d14aa0dedde883ef5dcbd4255280",
+    "021dd782c1aa99d4a6bd4fd57a843a2fdc7b63820ae41e6157b9baaf7ac3fa36",
+    "18e97ba6b4c6419f99833eb888528ba280f752289f1f514557670f86e85f9e81",
+    "1f0165d83df653e6a29fead92477889f0448321615069be3815431d6dbb06257",
+    "2efb797bef4c0b7444574c2ffc6218c4f10482a9ab93346ae9f3302d3f4a9e3c"
+   ]
+  },
+  {
+   "name": "Bat To Exe Converter",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 AC 00 00 00 68 00 00 00 00 68 68 80 41 00 E8 5C 40 00 00 83 C4 0C 68 00 00 00 00 E8 55 40 00 00 A3 6C 80 41 00 68 00 00 00 00 68 00 10 00 00 68 00 00 00 00 E8 42 40 00 00 A3 68 80 41 00 E8",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "22387bf1bd80fb80d3b7379d37219449f06b0e445c38eca17cd7edb8891c6aaa",
+    "909a84aa2d1f36d0d0fe753c64cbccbe6d4cd269bc7cbbfd6c0e5cdc12ee6f7e",
+    "9ccdc6c56a70d9e0aeb945d8d41bffc8129067ecde7dc6ff4a058477ba1599b4",
+    "dd1a3b1d98d6569e19e33c9d1ec50f4e7449b6721071139d140c032d5c2e33dd"
+   ]
+  },
+  {
+   "name": "Borland C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "EB 10 66 62 3A 43 2B 2B 48 4F 4F 4B 90 E9 ?? ?? ?? 00 A1 ?? ?? ?? 00 C1 E0 02 A3 ?? ?? ?? 00 52 6A 00 E8 ?? ?? ?? 00 8B D0 ?? ?? ?? ?? ?? ?? E8 ?? ?? ?? 00",
+   "samples": 30,
+   "fixedBytes": 31,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00eb7e0637bf6d514ba4912c35d23b917d85faef1db98264e1eb7bce4ef92e71",
+    "0744205e820cbf668cebe146e2f703c8a3c33c40e52187dc978eef6879ffc37a",
+    "089783960138dba3c71a323fb0c29ca80d99d96c19f45919e20f7b7c09b0c530",
+    "09b81f515a36daaee81bc3bcae950152bf892702829f73812943d3c04d69304d",
+    "138c60f8df9c59cf59cbdfbf5004ceda539b0de2cd70207b79833805594a9746"
+   ]
+  },
+  {
+   "name": "Borland C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 60 41 00 8D BE 00 B0 FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 10,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "74c805d30aafeb78852cdc7f1b684dfb9af624e9bbdcf6c1b67410c0948707a7",
+    "78fcd7a8cf0290e129e2f78cde359ca0871e9654c0eb1c0b59368b2b6a7a7a03",
+    "8668a358e72484e33ec7b65961cea7fd7d3118e9c89b99bd793aed4b093572f1",
+    "8a3402d8078a5c94f6763b754f751c4a3dd8fe83147f3eb917b2c56ac5439824",
+    "90b6487e63042f704f85f98bb308d0b5285334bc0758c7f807bc11bddc7faccc"
+   ]
+  },
+  {
+   "name": "Borland Delphi",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BE 88 01 40 00 AD 8B F8 95 AD 91 F3 A5 AD B5 1C F3 AB AD 50 97 51 58 8D 54 85 5C FF 16 72 57 2C 03 73 02 B0 00 3C 07 72 02 2C 03 50 0F B6 5F FF C1 E3 03 B3 00 8D 1C 5B 8D 9C 9D 0C 10 00 00 B0",
+   "samples": 21,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1234bf27f2cb04e84ad88367d779ae4c15376e51a40a719f9e94a57631b63bf9",
+    "23acbe9624c838c862d731606454f53a2c50345101c0998321ba85584911fa96",
+    "37e1fa24e701ee309c1b0e739fac3c26372e00365cae3f4a51e94aae6d7ce5ef",
+    "3997d9ae2a3597c5b1733a8d9b2a70e2d06c9186ea0c68818d76415e48db497c",
+    "3b59326965e6004a7b144a792d685a6f07801e8e654094773d839a7a2ab02729"
+   ]
+  },
+  {
+   "name": "Borland Delphi",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 F0 53 56 B8 1C 99 11 00 E8 3A D3 F2 FF BB DC F0 11 00 8B 35 EC CB 11 00 33 C0 55 68 3D 9D 11 00 64 FF 30 64 89 20 B2 01 A1 70 8C 11 00 E8 61 A0 F2 FF A3 F8 F0 11 00 E8 AB F3 FF",
+   "samples": 10,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0a1b5ae69d2988091a1ff221c93f33fe43ff989f82579570f14f6873205b6135",
+    "161b4e3e446c1abf21cf30941811c89769b85e5843d06e4b8c1c0f9d6c7b8535",
+    "1b1969bfdf999af3ac3c9f223636bd811617f0bbaf5517bb8230b3f9143d8a10",
+    "22d82ce0596f2dcce920d6f36da6c737f78dd423e48e0af9e9415e51dc47f3f3",
+    "9217e7796484335afc85a8a3b9ef9e05a8efd878fcc4fe8a3845a503ab3631fb"
+   ]
+  },
+  {
+   "name": "Confuser",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "FF 25 00 20 45 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0d11c4b0ed5b1235e2ab8aa7ab41302acd686617a007157278eb4e58847ab2b2",
+    "35c765aad263ef95c6d95afd5754a6e2f6a4aa6c17ce0d17447c88ad95b23c9f",
+    "532cc390d6c46fbd0e472b59bf7a21aaa9b5837ed5cfcaee20a77482a6958b7f",
+    "81c92a9a346f7db12a0fef04bf0f05d30a6b0e85e73b2b61ef8cc1c8e04e77e2",
+    "e4bf9df905dca0ed8c23744d55c12b6c7c696c5ba56f512faca5999579756a42"
+   ]
+  },
+  {
+   "name": "Embarcadero Delphi",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC B9 0F 00 00 00 6A 00 6A 00 49 75 F9 51 53 56 57 B8 ?? ?? ?? 00 E8 ?? ?? F5 FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2 55 68 ?? ?? ?? 00 64 FF 32 64 89 22 A1 34 ?? ?? 00 E8",
+   "samples": 36,
+   "fixedBytes": 50,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01c6597a9d807338577300a4c861509021b161784c7997d70e4bd44d4da2c059",
+    "03e59347177d7812a8d25c086d86d1b76ffce67c434855a6524971334f5a9f77",
+    "18d74a5ce16e65dae70b47c893e9b8d8b78af9c71341e0aeaed4fef235f66cde",
+    "1af9bf77ddd6ad2d6dc263abf4b64f9ff72b1d5a73ed54c79e5482f2841c7ccf",
+    "1b6b2d811d2cbf611caafce6f5b26a1969059f45e41f2994d72d7524944d4bb1"
+   ]
+  },
+  {
+   "name": "Embarcadero Delphi",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 A4 53 56 57 33 C0 89 45 C4 89 45 C0 89 45 A4 89 45 D0 89 45 C8 89 45 CC 89 45 D4 89 45 D8 89 45 EC B8 ?? ?? ?? 00 E8 ?? ?? ?? FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2",
+   "samples": 25,
+   "fixedBytes": 55,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01dec44e70c5c84d2e790a3f2bd4e8613ba82ebd1d13bfb9e4df20ea476ca559",
+    "038fb6a3b1cbb208f05b372e085a1588a8d6701ff247b1700eae01008b7b9752",
+    "05ed057caee2d5a666d6d0bb0b3fc312a2b89e0f49e73cb84f5be08e4e760bd0",
+    "2935b3d7fe05f60261e5a0d57f78f2b12961126ba4caee260f720d2f15f35d8f",
+    "2e5d089d1ee4272d300709fbf2769ffbef8748c315d8533cb786029e2d8a9a22"
+   ]
+  },
+  {
+   "name": "Enigma Protector",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 5D 81 ED 10 00 00 00 81 ED ?? ?? 9C 00 E9 04 00 00 00 ?? ?? ?? ?? B8 ?? ?? 9C 00 03 C5 81 C0 4C 00 00 00 B9 ?? 05 00 00 BA ?? ?? ?? ?? 30 10 40 49 0F 85 F6 FF FF FF E9 04 00",
+   "samples": 14,
+   "fixedBytes": 51,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "03dda6dddeb4e73c42eed4a2e70efe864ed54ae6a7bf3a01a2fc67f99ab66e35",
+    "0e09e72d0bda9cae038b8d8ba4c973c5c7981ffd3898a8db7b6fbff1f22e9bdc",
+    "1a95326400ef6fb5872fff5c47394cb4c1ee02f6567985b0d839bf5defbae484",
+    "1a9c867746d607188498296579bbc1836d4f8fe02671cb5146b870cb96970a64",
+    "226d20f09e5670f9cfee5b729fd77d3cf16e8193f7b281dc50492ce953587c4e"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 F0 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 15,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "15b425d40ae3b340dc49b4486c5ba60d62256b080459a304968a1ff9aee01d47",
+    "195c53c7ea533e608e33b376a8d6bdbdf407afd9cc5893bc7f4d555513e6401f",
+    "1b0bd48a58855486e9f3a0a0b2c66bed0b4471e31c4c5f3dcb1eceab067335e1",
+    "38ded5cdfb6b7e85ad84cb3711701759eecd71fda12def74b3522a612dd3d308",
+    "3fd831fcabd0ec379a722cd2cb32952f4e1705286ce3026782df24d2a6b67bfd"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 E0 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? 00 00 00 ?? ?? 00 00 ?? 00 00 00 ?? 00 00 00 00 00 ?? 00 00 00 ?? 00 ?? 00",
+   "samples": 10,
+   "fixedBytes": 56,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "28ce40f6d8c21878335646140bef80443d972c9f5042c8faf73f7a019f9e9f51",
+    "2e270373f328ea55791c9efb4b5b3e65c59f8438ac4b9aa660bd8055eb00a7a3",
+    "4cfc5018d33786a989c8e96f30f2ec2f851521dff7556cfb6baf15883d361f72",
+    "7e341d8bfbb54214526666a6830235b5c7ca3b5f64615bec328a74632f3f3e2f",
+    "bc763cc4e8556ca9d0c38f615046755ec1f9812ca438d96d01c66a53ee3e0bed"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 C0 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 9,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3759db255d9e9a215c317c66a9a7f6f1871dcd1e0c80db8ecfd8cd157a0632cc",
+    "4043808f474440eb74646fd21b9031e8f08c91f3279b688948d05d386c510ce1",
+    "4b3bedede7be9b54e6b0659b6ed54bca99bb21166c59cdc65daec8e704569532",
+    "66343739efea6bc9fc8c70820f929cc78c4e9112a7b3ca6623868ae6e0120df8",
+    "8ca2e4064c45f7a198351535397b4e44b0d57e4e9ce1a6a6c0dfb15ba5ca64d3"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 00 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 8,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "09b568abd83de341ec6030287ff75e1f7bd0b6b99792daf73a0f19477c560cab",
+    "5eb7b792c6838faec1d3a851cd70dc6ef13379ce1ecf1cb6d339582413ab5675",
+    "8a3d248abeabccc66ed3891c55c2d8d2d14ab156deb2cfb66b9779635e80f073",
+    "93c1ed5f5043a8008aeca5be428a937d416209b9d7c846cab9e77d8fe20b69d0",
+    "9f7f5441427888016e00d16fd6c706eab6c6e066dbd722c0433193b6e8431bc6"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 60 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 8,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "12bfd388a26d98466a98d4e5e79c52d0f92ee0b9022cca75e1003050123ec497",
+    "17be3ce24b0b0fa2b81b7c722f8004d946b897479b02954efa5b1c1fc6cd53f7",
+    "1c9555ff2160f6ab75e1ba0d0bf9a38b7ea3037eb24d514870a4f27fef50aaa9",
+    "224319f26c1f44e86bb4b7beb4a39a684d68fe1fe940b47a1ae8e5ab56940ddd",
+    "24a9ae827ca03398adad503aa39dbbbdb277a39ec2e1c2aa935d9f73ce093647"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 00 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? ?? 00 00 00 ?? ?? 00",
+   "samples": 7,
+   "fixedBytes": 44,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3c2029d22b504b7da91238ea794b990a7db7f87669d676b22ebf04b934f1dccd",
+    "45afb5d0c75ab3a29f4a805a8658fe66f1ff424c5caeb08519895ad660403762",
+    "572991e6ab96fc8f85a67437adca1ab28f26d7f0f784ee3a5abab33ab8f47702",
+    "5abaeca49de70c1e0298aabd0f8062084a521c478a646128c4a4673bfcfb92ab",
+    "829f8bb6360e02d8bd411c02732932fe21f6bc993a71a6f9c7a298dc762c614f"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 80 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 7,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "4f4a26ba96228fec24f7d50e387ada878cea61d78e3fb613cd98537fbfc4ca17",
+    "51217e34233dcbe605a69a18a67610168728086f41e0ca1025a19f6a6ad6153a",
+    "af28e8bd293ffa5ade1851244f004196ba768e33ebfff61673c64d6913b49b49",
+    "c673309bb9592045a498b19cf521c8cb6a5592912f7cf400b5fd72e1a6feb6bc",
+    "d99a1fa4f5bacfdb6a16bc042e25f97d6850a56a5ba08215bbd5eec9866411e2"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 70 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 7,
+   "fixedBytes": 48,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "12ec6a7e97a082251a483ed37f024c61d53a43db452c1d4a4eab337a8dbc2c75",
+    "16f8306ebaa262d4c9321b2b9ab580df978c9ed640a44b0a3507036a0f3998a9",
+    "96a687e05c1f3fa43d3b0c22b4dcbed72db8b1dd0b99fcb239c729ddedd8b574",
+    "9d212c84964aed5612885e434928c8005b1733b825cc6a7373c7eaaf5a6f9b07",
+    "9e907c97678b56f39234bd2847a6bbe2d7bb30451cb018e2fa57115488160358"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 20 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 6,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0dce6350f20c357927b80fd9ef68ff37c741b72b1d2e48a1c5ec5d79f7b646e1",
+    "255761ba6d2c734153dc1c6d36b33960b67aeb6d9c3791fc5f29bc88818bdbbc",
+    "70ecab6b4764492b5633d8db1382b0eabfa622492e2968fd293f1f22ba30985f",
+    "885f8fd61e2fddf4749f2052a703a097ffad47042c91a0fd2bbf6f8b343b5680",
+    "c9db1d994cd4ad371ddba5b4afe3c6e1b1e8e5ac16976c45b441d6c2c881004e"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 A0 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 6,
+   "fixedBytes": 40,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "56ae8bd98c4684ea3ab4d603f2e631a01e494d6975ba6c91512f06f1e7eef05c",
+    "5effcba9a9020640cef471d9cef7faf94f55434b8249c081f5395dcce754f574",
+    "882cc40c5a1a0687cd5b24d3923e5861d87f7620a03e1ff23fc470e1c34ed85c",
+    "d6aa0116a49830a0ad744b70e84a746713927e63913ad722d2a02d024c1de2a0",
+    "da5e973d3fd0c6b5680fb766a3821976e629ff786ee208b6ccc37231537f7074"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 10 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "01152bf7d0214305294d49d778154eb9eb98ec357b672034ac294d1e8a7e75b1",
+    "1d7ac3cd7984d4ae8b99fe15ac4257c3e29f39a8c3ce2e66bf155b0485f37e8d",
+    "3778cdc732545c96ea76edd63285328c9fc1c75495b829415d78203b0e95edbc",
+    "58fd138c67a956f272245c32729d1ecef7199019dc0381507b34af7900537ff2",
+    "baac619c9bf398204fe39ee614b621d324307b1abdb3b2f7d71585cc57a7e4ac"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 D0 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? 00 00 00 ?? ?? 00 00 ?? ?? 00 00 ?? 00",
+   "samples": 5,
+   "fixedBytes": 58,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "22f92fd631a84ab6e6d3dd97abffdef53829548b3c6cf1e598faa0a54d78f532",
+    "323ba01c1d9364a1c1974e4257382871fc65fb845b5da420efe5b3775d46dd7d",
+    "4b8118d612df7dd6e3e7275dd8b32a72176a6ced01997306fc4a5809937f1cfb",
+    "68e419d86e9778a4d8a902aecc4e9e12dcce3e609e747bee2087791174103dd8",
+    "d4b2c011e661ded4f66a20d2d8038b0ebb6c0b104d9a7cf77d6b0ddae533eaaa"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 50 ?? 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? 00 00 00 ?? ?? 00 00 ?? 00 00 00 ?? 00",
+   "samples": 5,
+   "fixedBytes": 58,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "2369bdb613806f7fbb9e248de16922ebdda40c3585e39caace7fb294e303e749",
+    "2415c0bbf74435a7b94e614d8c5562f1c90531fec02ed5f0f6db631832adaaee",
+    "92886353df35a25a286df9e09b7557eae7d655a432e9b38371d64609aa88b244",
+    "bca67090e7f2814de48a42b41a89d3be283d4f00d44597a07fadd61017336cad",
+    "c7b94f80627a5feb5baf4efa4a789db4b48fbb25322dd0063de5fd1a98934293"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 B0 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 5,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "10affd84e0fb89eefe5617ffc73a8d781624eb0dc9c1a1418485172896e069ba",
+    "115efbe3097cd5cec100501a88aabb066af21b6294584ce16da93f3186cf3688",
+    "2fd5dd24daa881e9b638b9fe61841acd200d6361c52178b97f7f0f8a52b47d7e",
+    "cb416e2747be5f7832867328b5c76633c393b62dce8a059e3c324608a969e316",
+    "f34d777c79987913c16bb709a1f2e6de7cd893c8c20a8fa58ad006ca747515ae"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 ?? ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 5,
+   "fixedBytes": 55,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "28ecd185651dbeccba25f582728f564b35076458d6bfee978ae52281a0d4c2ed",
+    "b6837a0d15066b8f893f5b05c2117ba8288bd36c7b75e857c5b903667c494b9f",
+    "cba5af5fce71a1ea20ebcc9ea86f5e3190aaf0d5514bc9817c77a76bf2dd8e9a",
+    "dc6b303e0eb2e113a384539da87d9362949324083421610a7f73e5d87f8d8fad",
+    "e87becee8aed5fc89ec59f6195ecb07832d52b815291ee8d4bae3a2a2bec37ca"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 60 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "1c5c1627b33b479f6064769427c464932a0199788091d067783bd36b73f56fe2",
+    "6041c9282bb58bc0d677bbd0781d6210ddc828eade26fdd3bee32d867024991f",
+    "9e0c4692cffe7dabefbebe930d1345868ae0b204f834ceb8ab37b7f92b34d013",
+    "e974f3aa815330d48094ed87f849c7e7f1b742200bde811a90029bf7f204c6d7"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 90 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "60d391d9088e7c3b473f35eb0903e0de058bc9eb94819c94f4a833f703003849",
+    "abc37f66108daf48fcbb656b926ecf2f4af19a50c1f864ea2974a18e04ab54f0",
+    "c7a33b336ca5948d4ff64964302046442654d5171313663cda177053ee3cf584",
+    "e576e326d90b45b524e5e8ccffa3d0c04dece4d10646ed8fb0b3e63c7296c551"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 40 42 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "012ecb4d6f1705d4b497007348ab1667f64f2ee817d49d218fe664bef4de372e",
+    "392d8e222a3e45ea27b74dff81f4a7e247d26ea41654eafa7ce210fc6c3b7f4e",
+    "52b39075bb01e87bb09c3e5abb42b4156eb2316ef9f56ec14cbe8a7eca826be3",
+    "5f2bd24959c42cdfb384c362cd0dca9b609f256828ca1dd14f92594685589a9a"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 D0 ?? 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 4,
+   "fixedBytes": 63,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0c7d4050b7a8a2e520e6c59faa52f73b471736a79d434b767bff20d295541c7b",
+    "14ac53aeb05ff2865b5f1df94c337bd5e802d43fc650ce16562e3c3c20352396",
+    "b2a593416d6a940877e10cf6e6d43546919d1a8d67fbc3eeeb32f956c7ec058a",
+    "f4bec12d7a2f4fa357094325dd1e7e3fe57fb36a0e160778c1e50ec16134b8e6"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 F0 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 4,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "23504840f3e9c8a1e39e8ca303a7f05899748733ee24791d7d335203743b1a20",
+    "26127c9aa742ddb3a8a91b38d308257e70c720c07e70c847556a5d613a607d0f",
+    "aa32e8583ebe6c99e160da004474a39189bfac1e8da58b33592b7587a0aac16c",
+    "dfb30dd3c683651e4dfb7aede31b0245f03926400572d16c3fa4dad091e20e2c"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 A0 40 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "28f7c16f4555e8aa7938a91718bc1fedbae255e0943000b3b1229589c36c1419",
+    "a21bc9449541e84724452ae0189bc930827ca4bdeb774048ae41bbcaf4f3fe14",
+    "c00e592fc5b9811451a467b0f84da71fd20e3264208bdfe385552e43d1c6b286"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 30 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3c40a4ead8b8598c5932dfc951ec551c013f4d7ed0dd5f1bb38f74981eca9191",
+    "970c3bb103a7fb96bf1c4e2c1d2492e0b0492171dc4639867b8f9878ab3f9c2f",
+    "dd1e80ec3b769f55cbd7fa378dc493f32a43cc2836913f1ddaaa527b55767421"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 40 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "2a1b2456ba602d418f17a6024912162870ab32e4932f2b59ec2a426f26bb0d92",
+    "5f511902a614ea4ba5b6dd3f1a6d8946ca96d59f543ce8b795ebbbc409715460",
+    "654529306cb65daf93b164487cc1104b4d21c16a103cc74b5bf112c860529406"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 B0 41 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "12db2c3b8da26109948dc129b9e9cc7fba5dccd2aa0899745dba159de4e581f5",
+    "838ddc5794cf2e912e019fb48b7e00efebdbe762518aaf8c04730d66bde8dee8",
+    "dfcb31de7a796553bd3756d6dbdec77adbd3e882a7f4f120f78b8dbfd5403440"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 E0 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "d0e1c6c1673abbded1558d0658bc1b2180d0214d51ac1c8571d5a0701015d055",
+    "de0431a7666f3b8313901eda60e6f8dde090878abdd438078985ddaf7e25075f",
+    "f359409095a5a165f0c2271edded03cd2b39cfbe670b0a353edfeb234d363a20"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 20 ?? 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 63,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "9cb941508b00cbb2c8b798795256e8e4387158b4b8f9e85f5942b1726c729131",
+    "d6d5a96d2eee5d9a8c5da587e2f45f3206dc7f489e5a329131340285f409280e",
+    "f9fce0482d129dcfc8f940265a338c80d412e2130e74917c9f868e55379bc59f"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 90 ?? 00 E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "27318a14f39418dce5965fd1b27136f7818e7825d88158d2499ba07000cb13ab",
+    "9d56329b5b8bd407e260dabb32a5433ee47f812f657e946bffac1bf401604f28",
+    "fb4daddfdf278830a014247d16a8a03edec60126b03ca631c653c7f3e5f7476d"
+   ]
+  },
+  {
+   "name": "Eronana Packer",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 68 00 30 ?? ?? E8 17 FC FF FF 89 45 FC 61 FF 65 FC 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "6d101c7329632e023062a07b2a0ff627428353d3eba1e71eebfef6a9b9c1ee5a",
+    "b1c5c23d694e0778e9774819dee1ec15250c8f5a05098ac3245b8934e345a5c0",
+    "d92b72b3d2f5c0b40f5cdeec3d53a23a0d9417dbc2bbbb0960684ef8cdb86a4c"
+   ]
+  },
+  {
+   "name": "Exe32pack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "3B C0 74 02 81 83 55 3B C0 74 02 81 83 53 3B C9 74 01 BC 56 3B D2 74 02 81 85 57 E8 00 00 00 00 3B DB 74 01 BE 5D 8B D5 81 ED EC 3A 40 00 3B E4 74 02 81 87 2B 95 FD 3B 40 00 81 EA 2C 00 00 00",
+   "samples": 128,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0093e7ee9aeaf57c707e3319243293788ce79026e09e349ca847cbe182f8daa0",
+    "00e37ac82dd8823ad4bfb2343e5d8a13ec89e1e87135d377f882aac72ffee2e1",
+    "0278cff5dddd4491cd7439d8d4b3008463b14feb5e1ebc89596ec0e2dc45d69e",
+    "029bd1957afe202aabc98295204f6f7498894492c173ea13a8dff8e9de1b14ff",
+    "04853553fd75a915284cfd478662ae7435e715725ac7e72689e9e6db062565d0"
+   ]
+  },
+  {
+   "name": "eXPressor",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 81 EC 84 02 00 00 53 56 57 83 A5 A8 FD FF FF 00 F3 EB 0C 65 58 50 72 2D 76 2E 31 2E 36 2E 00 A1 00 ?? ?? ?? 05 00 ?? ?? ?? A3 04 ?? ?? ?? A1 04 ?? ?? ?? 83 78 70 00 75 14 6A 10 68 F0",
+   "samples": 127,
+   "fixedBytes": 52,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0089af88fbb0d859b27862c304b5ee3226ab6c9b9382dcaa9a3398db943a5a11",
+    "0357793798e43bafa69bdb445b4ab09048aa7a59980ce3ec4eadb280e0bc2869",
+    "0521472d176ffb7048095e8701447370011fd3b3bc92cbe4cf5d9075ebf985b6",
+    "066387239a117fb1084988ff0e6c50ece692a571b393f851203e6cd0744c1c54",
+    "06e8f8a2e734d67cc3d315927cddaaa0f54ab3964eb49880e06f50027a328d42"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE ?? ?? ?? ?? 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 77,
+   "fixedBytes": 60,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "001853da1603bf9bcc73828d96548b5615a28f1e0cc86e77250375f96341caf8",
+    "010e370ae055bca31838f4a9d6be51178300a67aacf53f8533350fb42410870e",
+    "04e916c448fcf34d50bebcadaad22c5dcd820c7faa315f78b746e512613ff41b",
+    "0814a157a503a33586a6a2c91c4a2e963cd837ff207f8f9164bb6fcab31b72d7",
+    "0d246ca25b31197a75b4b00ea274b5a3d510f87c1736c5ac45de5bd4a74c49c2"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE 1D ?? ?? 00 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 29,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0511edf99d1f741536c173b1afb3d8c57b5f74ad0819f8b5c2c3ae543a236b1f",
+    "11612abd25d2e7cef5da8a6395cf5ea681cd07a7e89d6f48ce692fa69c0742ac",
+    "16f40859449d72fecc70d567e05b02ff76a0bfc8cce66c954bf145258016e47b",
+    "199b4452a0a17ba650e3d8c50a1d087b8814ffac61e7ac1a3f65239ae10dc899",
+    "2d82db0d046b33b68fc06f658099dce95bbfcfeb206d503bbb386cc91692c28a"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE 00 ?? ?? 00 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 6,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0a12aba6e2971a39c4fcf990e331de2bbc35cb888822df9fb54ebd394c7e861d",
+    "38c4e8b672cc371d1b94a3c4609b6279f8b3402acd348cb45bf1425dda9939be",
+    "419f63295bcfe9311fd6edc6295b011cda643599f7eb1790b4dc4a4320c486c3",
+    "4ff6da85e41e41597714f9351282d81fe65ca252cd01710c1c198376f7d934af",
+    "7fd823420b6ceb1ac7939b09dd8f1df176842c3cee4e07fe417d41aea3a4c196"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE CC ?? ?? 00 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 5,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "092d1f08c3bec096aaf66e143def3bf106f0f59cfaa5da3b7ba1e59e2c1b7179",
+    "11e39412b474acb8b11836601585744b371f0129559b0c69067e75873982d5ef",
+    "24b1617cb31f801ad26dd13e608aa75b953484a82992f4d95bc7b93ebdc7ba0e",
+    "529556ca60413418fd631c72a1c2b5eccea45effdf120dfb9d2804feb9ae2261",
+    "6804131ba5e63d69a6ff12e2c683187b6cf9645d55aa2e949163c5bc035654f9"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE 35 ?? ?? ?? 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 5,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "397f66b53815a3128934e473ec5085bf5546a630f0db040b1a73a534b43a5f30",
+    "6b0daae2fcce9c056b609ae1dad8870264c351e4f5e8df4dd6765b5d65e7b15d",
+    "7bddf34f97881c3baf392a6ac77c9331d6adb35f6b5b68efd2ab3b1807298eaa",
+    "89d92c1bca878d1b1261c6bd46f077af68595dfdce17648b7c88ac8f734d0407",
+    "fcbc841a1c28aa940987d71bfe3ebd524f81fb8014d0f8240791258e6a07e95e"
+   ]
+  },
+  {
+   "name": "FSG",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BB D0 01 40 00 BF 00 10 40 00 BE 46 ?? ?? 00 53 E8 0A 00 00 00 02 D2 75 05 8A 16 46 12 D2 C3 FC B2 80 A4 6A 02 5B FF 14 24 73 F7 33 C9 FF 14 24 73 18 33 C0 FF 14 24 73 21 B3 02 41 B0 10 FF 14",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "02b315cec0babb7e6fa8cda627b0e09c6dc58bb97d0879cd12fc2979de78982d",
+    "37809738be919a72f03089359778f0e3a98dc451939365dcda4954494793b7ca",
+    "d297356491588f24f7aa3e0a7b1e3d5fb1c549c9d4e4dc8437fe95fc9106f83c"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E9 5B C7 FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 89 ?? 24",
+   "samples": 130,
+   "fixedBytes": 35,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01c644aa76c644e78f559f2b4b8d1580c2334d821c79e0de222da56d5a96ecaa",
+    "01ec79ca328f90e03dd0c9ab0c115bacc279fa5eccea4cc03e4676dc9da78399",
+    "02e7dd113c4911413701be3d9748f994e6b4b2b626efad9b9f89b2de065c2b31",
+    "038cc0421ef5641c0565b39f51a4ce2bb768fa8190da3971c785e292c2f704d2",
+    "0667e459fd54a7467f91ef82d5ed580f80e8887e344035abeb748b8c68298802"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E9 FB CC FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 55 48 89 E5 9C FC 48 81 EC E0 00 00 00 48 89 3C 24 48 89 74 24 08 48 89 6C 24 10 48 89 5C 24 18",
+   "samples": 44,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01f9395f8f47b1c5f4a6da5327e757ce7807221545d420af8f232123d4adddce",
+    "0b3c09f4cc67e07536c9c77900edf5905e81d1747931c5983e84ce233f35c164",
+    "10a41c31e8477506d38a026c926bdbb0f26f398fc39bba406fbcb34b76fd5e5b",
+    "11ffa0ea105f2295dfaf87eea41b3cff66479bb2ed31773e6afb1149252bbfd1",
+    "126fa591c7271aecfb8d08885e8dd1db92f498955caf6a68bfa3367d08cd68ca"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E9 DB C6 FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 55 48 89 E5 9C FC 48 81 EC E0 00 00 00 48 89 3C 24 48 89 74 24 08 48 89 6C 24 10 48 89 5C 24 18",
+   "samples": 23,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "09183c07bf99667be170cd9759d7ea7fd14ac9b132336633e7ff51da02d28535",
+    "1282ab7689c6a7a13e15c1084823ab538e3837e237f51c1395f6b8d1f008a5d3",
+    "29d56f4fdde8efbb4486e338f08c65e2e3dabd0d7a13a722d4d9c7b6784eb596",
+    "3508e6cb5ce9a6f5e78e5a636ee358fe47b6496f9af948fcce0cd7bf296d9690",
+    "3a2c182aaaa8c5b1962f93a76f16ac293b436cb31b4cfded54b7b1eb4877dbda"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E9 1B C7 FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 55 48 89 E5 9C FC 48 81 EC E0 00 00 00 48 89 3C 24 48 89 74 24 08 48 89 6C 24 10 48 89 5C 24 18",
+   "samples": 22,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0c56b48e64f6d897a0abcc1492872d0ade53b9ab870ee632452301ba2992a526",
+    "0c5b257b8072cdcfa9fb6fff648f5fd5c656d98196d4aeae7d3a9c637e783b58",
+    "1c1b5e2375790f50acef5164b1025712b288fa50a3ee6266fe76d282aec2f2d8",
+    "22d4777f8a1da4131b37cbc3d5eb60dbae2a1c3db2d658d17a91ef67d3378622",
+    "30cfc02c5fd44b50a2741aa658f518727cddcd909942cb7c8d93c0c723571144"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E9 FB C6 FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 89 ?? 24",
+   "samples": 20,
+   "fixedBytes": 35,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0fb93dbb9525004f9e5b1ee4bcd6b6638700bee576413e955c8c96292fa964ee",
+    "507436d5132cefeea7e35e3481c5726f00a90e041a6bbb55cfcf50b51e2b3b73",
+    "5f1b647f5d9598f507f55d25c6a1ddb09736b8ad2a2655c3088055121f981341",
+    "609aa250c4b5ac9457f41f9dcfe63f983886fa7cd120e188538ebe247244ade1",
+    "61fcf11e431a34c80d90e8af7f1d6b11eed82397ad21cc986648af0ffeb7e4d3"
+   ]
+  },
+  {
+   "name": "Go",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 9B DC FF FF CC CC CC CC CC CC CC CC CC CC CC 83 EC 28 89 5C 24 1C 89 6C 24 10 89 74 24 14 89 7C 24 18 89 04 24 89 4C 24 04 E8 21 B0 FD FF 8B 44 24 08 8B 7C 24 18 8B 74 24 14 8B 6C 24 10 8B",
+   "samples": 583,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "000043e54a1e76b09d109363e5677ac88896df0363c90063f1174ac5bcf7aa8c",
+    "006b3f54ee8564fd2ab7ca7a46d588a97e2ef8a8ee70fca9a28644be5d2c838b",
+    "00e04e5bacc346e6e36065509d1d6e938589223708e26d78d9155d5f5a5cea1a",
+    "01c8d2c0b9897733f1e5191d9c6c5b8d88deaf4501d7842fc14cfaa46dabe3b1",
+    "021e04edfe50d0172ec0a56fcb7ef854b26e7f7deb574f24c6e9e660cdbbd70a"
+   ]
+  },
+  {
+   "name": "Inno Setup Module",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC B9 0F 00 00 00 6A 00 6A 00 49 75 F9 51 53 56 57 B8 ?? ?? 4A 00 E8 ?? ?? F5 FF 33 C0 55 68 ?? ?? 4B 00 64 FF 30 64 89 20 33 D2 55 68 ?? ?? 4B 00 64 FF 32 64 89 22 A1 34 ?? 4B 00 E8",
+   "samples": 35,
+   "fixedBytes": 54,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01c6597a9d807338577300a4c861509021b161784c7997d70e4bd44d4da2c059",
+    "03e59347177d7812a8d25c086d86d1b76ffce67c434855a6524971334f5a9f77",
+    "18d74a5ce16e65dae70b47c893e9b8d8b78af9c71341e0aeaed4fef235f66cde",
+    "1af9bf77ddd6ad2d6dc263abf4b64f9ff72b1d5a73ed54c79e5482f2841c7ccf",
+    "1d38d8bfd45a9e930fe52b85eac56e05271d712cd6ba4096c7c57d0ce99350cc"
+   ]
+  },
+  {
+   "name": "Inno Setup Module",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 A4 53 56 57 33 C0 89 45 C4 89 45 C0 89 45 A4 89 45 D0 89 45 C8 89 45 CC 89 45 D4 89 45 D8 89 45 EC B8 ?? ?? ?? 00 E8 ?? ?? ?? FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2",
+   "samples": 25,
+   "fixedBytes": 55,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01dec44e70c5c84d2e790a3f2bd4e8613ba82ebd1d13bfb9e4df20ea476ca559",
+    "038fb6a3b1cbb208f05b372e085a1588a8d6701ff247b1700eae01008b7b9752",
+    "05ed057caee2d5a666d6d0bb0b3fc312a2b89e0f49e73cb84f5be08e4e760bd0",
+    "2935b3d7fe05f60261e5a0d57f78f2b12961126ba4caee260f720d2f15f35d8f",
+    "2e5d089d1ee4272d300709fbf2769ffbef8748c315d8533cb786029e2d8a9a22"
+   ]
+  },
+  {
+   "name": "Inno Setup Module",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 C4 53 56 57 33 C0 89 45 F0 89 45 DC E8 ?? ?? FF FF E8 ?? ?? FF FF E8 ?? ?? FF FF E8 ?? ?? FF FF E8 ?? ?? FF FF E8 ?? ?? FF FF E8 ?? ?? FF FF 33 C0 55 68 ?? ?? 40 00 64 FF 30 64",
+   "samples": 9,
+   "fixedBytes": 48,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "02a1632c603af3dbf9b82fb44f098c68b7288d7a3018b62e83cc2324399de9d5",
+    "03b0824033fbdc5ffcdada5fd82496c1b5ba559146c7a4d8e07f437f8e21602e",
+    "053822e6d81283896427e710483ee86e7ccc6046cf9c2e3af49aea50f2071a3d",
+    "05e53c04434a8ee537dad54ea7a98dbb37d6531bc506113694d01337be67448d",
+    "098b305777d7a7b4ec93b332fc35258dc7c55dac91f36a5deb18c71e5e899df1"
+   ]
+  },
+  {
+   "name": "JDPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 5D 8B D5 81 ED C6 2B 40 00 2B 95 61 34 40 00 81 EA 06 00 00 00 89 95 65 34 40 00 83 BD 69 34 40 00 00 0F 85 BC 03 00 00 C7 85 69 34 40 00 01 00 00 00 B9 88 07 00 00 8D B5 18",
+   "samples": 127,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "017714625c5838c27fb14a6a0e5877a2b1a73aa5c79b5552bc5273c695364d1f",
+    "0415353a29720c61a4e52ab600da8de51cd630de8ffbe573d2ac0173af34cf17",
+    "0455a0b00fd50a5af840679b9cce12c1c03f26cf382e3778751d99084c2bbb1f",
+    "05c86fe46aea44b3dc2c79c0727a683004d551c95ae0c5602c131acdaf27ae26",
+    "0a57c1b88cd876facc1a42566550cee33940b405a816f1e83ee100720e591188"
+   ]
+  },
+  {
+   "name": "kkrunchy",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BD C7 E0 43 00 C7 45 00 2C 01 3E 00 B8 39 77 3F 00 89 45 04 89 45 54 50 C7 45 10 04 B6 03 00 FF 4D 0C FF 45 14 FF 45 58 C6 45 1C 08 B8 00 08 00 00 8D 7D 30 AB AB AB AB BB 00 00 D8 00 BF 13 EA",
+   "samples": 21,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0c63fe084d35d4b3c53f63a122fde8e438016d347e08682aa7b64621a3f6dafd",
+    "0f43c475504de0532088e96232e9aeea409d6b40da1315bb47f47bca95fdca97",
+    "1f0d5c1a0b0c1a7f78e33f1e5ec6cd36a07e4a85199366f9085041ae666cbb65",
+    "274d49aad1340aa233e5221eca534e7e21ec3a771fef7d4fbe92913f12f6a03a",
+    "390bd0e2cdc7a76b5ce939ff20804ef9f2608b1273e53e0f28e12e99479a0117"
+   ]
+  },
+  {
+   "name": "MEW",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 ?? ?? ?? ?? 0C ?? ?? ?? 00 00 00 00 00 00 00 00 ?? ?? ?? ?? 0C",
+   "samples": 125,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "036cf1967da6f1ce27f7aa35d34df4626d9966a768af0b08e1b8da2f3046e9e6",
+    "03b39653ea7fe4f86aa72d35e29ede965c17356d0f5d7e48137c90ff33d5bee0",
+    "065e44e08ce6c15ab8cd60e2f628f0c7b7a04ca85110167623b0cad7e511c96d",
+    "076935ff9b4c13608b1157139fb563538ed2e2ec7ac1d14da86507b13be99d63",
+    "07f530787064931f2f5c7b3723d6927189f0cb9432064a19115bf17bea10bb46"
+   ]
+  },
+  {
+   "name": "Microsoft Cabinet",
+   "kind": "sfx",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 5B 07 00 00 48 83 C4 28 E9 06 00 00 00 CC CC CC CC CC CC 48 89 5C 24 08 48 89 7C 24 10 41 56 48 81 EC B0 00 00 00 83 64 24 20 00 48 8D 4C 24 40 FF 15 ?? ?? 00 00 90 65 48 8B 04",
+   "samples": 12,
+   "fixedBytes": 62,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "095aaaa3cd9bb371eb912452ea29d6d12e907fcd4a7cdcefff1e44675c3bb4f6",
+    "09d980d295bc92df536ea2e2d6b37fb8eda7b1ea87a05bd97415c8d6dbe40bd2",
+    "49d1be42dd6a6008ec6511feb35b68025c64feeb03273196c92c479707a9331c",
+    "4e116f88a16214a69fbab5696d9e5700da10cf757fdca3bfd649461e82e5c1f5",
+    "6245b55a44e72245eca0ddd75fb6295656df911879c54890f3b9382fdfd22913"
+   ]
+  },
+  {
+   "name": "Microsoft Cabinet",
+   "kind": "sfx",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 F0 06 00 00 E9 00 00 00 00 6A 58 68 B8 72 40 00 E8 92 07 00 00 33 DB 89 5D E0 8D 45 98 50 FF 15 84 A1 40 00 89 5D FC 64 A1 18 00 00 00 8B 70 04 8B FB BA AC 88 40 00 8B CE 33 C0 F0 0F B1 0A",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "4a9f58e519f0572ec29ee74e7c0941ea4da300670233503e3d94b9ab550d310f",
+    "770e7f0f286139409effbec10d065e5dae3ba07ac0c8d0f5362f8e355faee4ab",
+    "dd25cd47e84741d9a471f7146b6bdd901d84515db471fba3fa5aca42f3d517d1"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 62 2B 00 00 E8 6C 20 00 00 FA 1B 50 00 30 2B 50 00 63 2C 50 00 97 2E 50 00 50 2F 50 00 C8 2F 50 00 4F 31 50 00 CB 39 50 00 AB 3A 50 00 FF FF FF FF A4 50 50 00 D6 40 50 00 FF FF FF FF 00 00",
+   "samples": 5843,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00086901ecda37b0052c5407d047051c79d323ddceae3db654de2b2c071df291",
+    "000a998294961fc389a520ea2088cee63c6f88d4f92c49f8ba14598d74011d58",
+    "0018a962af21a2a2b3e745bcffff106aa657cd9672e0f0a97d82cadc2253fc70",
+    "002f00d8b14ef22ee7c0674ed6661469c2c72e3e8e48ef9ac26fd8106e1077b8",
+    "00335369a0654e6fc9f2bd58ff72991f1baf5a5ba18db7c6e78c62fd40ad876a"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 87 2B 00 00 E8 6C 20 00 00 F6 1B 50 00 27 2C 50 00 2D 2D 50 00 91 2F 50 00 CC 30 50 00 BD 31 50 00 F6 32 50 00 64 3A 50 00 1C 3B 50 00 5E 1D 50 00 FF FF FF FF A4 50 50 00 DA 40 50 00 FF FF",
+   "samples": 4588,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "001aa930197a3005d5fd29990b72c76efc20c70b89d6658e3e0c1900e7795210",
+    "00231ba393413489bb58d79b2366055d70bebe3735c2f9342806ffcedaf5659f",
+    "006b11888e257693f2eceeed0578fcb2077d07c3921ab34142b57fb12a0f988e",
+    "006f3ec5e37ee61d199c921fb1d60e0607841c7f73eb9599a67933224d9f5539",
+    "0073f90f68d108349e728e7c4d1c2240c2ceb06f2ccae9444e156b13a1ab86d6"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 A0 50 00 60 8D A8 00 60 FF FF 68 1A 77 55 AB 6A 40 68 00 30 00 00 68 66 24 00 00 6A 00 FF 90 14 01 00 00 89 44 24 1C BB 4E 03 00 00 8D B5 9B 34 00 00 8B F8 50 E8 0A 00 00 00 74 07 8B 44",
+   "samples": 1778,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0017ee19cde95147ce1fb4f2ee19ddd427df99ae1413d4f0b874caf19b74aabb",
+    "002ef2b47f97e58bfdb03a78c6682eb2cc025d803f27d3118129bdc6ffa96062",
+    "0033d4cf1e265fcce3c4ca51e1a7689b947a17379b15702ccf9c696d1dccb318",
+    "0050d3169834aabdfd4a39d062220eb0c2f022531c63a5647a75b4ab78dc10f5",
+    "0070aeb9f9a826429e2f6a37b00137ba62aca16dc504e03515a31c4bb9c8ee4b"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "FF 25 00 20 40 00 00 00 00 00 00 00",
+   "samples": 1149,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00318700fdcaaec780be04e2902af39ef9864e977db257eec6c8d3792d7aa085",
+    "00624c44ce65aaf489e58afa497a636ef3ffa5dfa1bee06b7e388349862ce379",
+    "006c01ecec6a14ad6038b988764b9cebc4f75cdccd4ccedc5b962bdd3cc994bd",
+    "006f386e351c4831487c86649a03329e62c3cdcd4a468b55bcf3f140b56deb8a",
+    "007496b08a75c10d024eaa0fb68783f9a012e8f707edbd804d3268e68496d3e6"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 50 00 8D BE 00 80 FF FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 EF 75 09 8B 1E 83 EE FC",
+   "samples": 705,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "004f378f7c72403e50c451c2ca975cfaf19cdd331e37d0b959096629d92f06a7",
+    "0095d47ffb89f268a75c58f87621799fcc746d262fe9a29c943bc895080943a5",
+    "00f25367c364c99b4cfe3c3371d224ff9ffd745e3348e5efd02eb92f2aacb501",
+    "03171345929d735a5547635c60945002c9c08f84e749c54fdb58a0bb723c07e8",
+    "031725a36fb05a6eac764cc7061b78886c4ac2af049f124bbd9aa5638547027d"
+   ]
+  },
+  {
+   "name": "Microsoft Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 9B 22 00 00 E8 6C 20 00 00 36 11 40 00 8E 24 40 00 76 28 40 00 FF FF FF FF A4 50 40 00 1B 4A 40 00 FF FF FF FF 00 00 00 00 3E 05 00 00 99 02 00 00 1F 01 00 00 FF FF FF FF 31 01 00 00 CC 00",
+   "samples": 678,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0038976cc3fb0b2d19fc2d1f1e180b497e9318f75b38341983f4ee900f71d992",
+    "008fed82a3d2afe89458a12083f05f684f73cb2d82a7eafe0462a6ec67181624",
+    "014d2454c8ee4d49b13801636c1cdbf36bc61beca344a3e28efa0273276966d3",
+    "019cdf169033537643233ce24ae0e212a1cfa8770fece3d70061602f0cba6d2b",
+    "01e866462adba7213d2ca9ee7ed8b60fbd85de17c55a19027055a4a35d7fe8aa"
+   ]
+  },
+  {
+   "name": "Microsoft Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 C0 43 00 8D BE 00 50 FC FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 16,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "099cbf9f1d83f5ea59b132b13ee53c5df1a78468c1192531d4bba8361cafd37b",
+    "4d26de323be15ac2abf143c3f144f09f9ec89334b8c255864b26bed43cbbce6d",
+    "52445d2b9668866b1fe7bea5a848dfea1c4313c93734b80344b110e7193cfddd",
+    "7b01c54583e03d45aa5ad9f05881470d5fe845c212cf672e1353184feac87c94",
+    "8588b9b413de2a444606a91d1e70d8248771a7f4d72de6b9361f8fe377a0112c"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 62 2B 00 00 E8 6C 20 00 00 FA 1B 50 00 30 2B 50 00 63 2C 50 00 97 2E 50 00 50 2F 50 00 C8 2F 50 00 4F 31 50 00 CB 39 50 00 AB 3A 50 00 FF FF FF FF A4 50 50 00 D6 40 50 00 FF FF FF FF 00 00",
+   "samples": 5843,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00086901ecda37b0052c5407d047051c79d323ddceae3db654de2b2c071df291",
+    "000a998294961fc389a520ea2088cee63c6f88d4f92c49f8ba14598d74011d58",
+    "0018a962af21a2a2b3e745bcffff106aa657cd9672e0f0a97d82cadc2253fc70",
+    "002f00d8b14ef22ee7c0674ed6661469c2c72e3e8e48ef9ac26fd8106e1077b8",
+    "00335369a0654e6fc9f2bd58ff72991f1baf5a5ba18db7c6e78c62fd40ad876a"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 87 2B 00 00 E8 6C 20 00 00 F6 1B 50 00 27 2C 50 00 2D 2D 50 00 91 2F 50 00 CC 30 50 00 BD 31 50 00 F6 32 50 00 64 3A 50 00 1C 3B 50 00 5E 1D 50 00 FF FF FF FF A4 50 50 00 DA 40 50 00 FF FF",
+   "samples": 4588,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "001aa930197a3005d5fd29990b72c76efc20c70b89d6658e3e0c1900e7795210",
+    "00231ba393413489bb58d79b2366055d70bebe3735c2f9342806ffcedaf5659f",
+    "006b11888e257693f2eceeed0578fcb2077d07c3921ab34142b57fb12a0f988e",
+    "006f3ec5e37ee61d199c921fb1d60e0607841c7f73eb9599a67933224d9f5539",
+    "0073f90f68d108349e728e7c4d1c2240c2ceb06f2ccae9444e156b13a1ab86d6"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 A0 50 00 60 8D A8 00 60 FF FF 68 1A 77 55 AB 6A 40 68 00 30 00 00 68 66 24 00 00 6A 00 FF 90 14 01 00 00 89 44 24 1C BB 4E 03 00 00 8D B5 9B 34 00 00 8B F8 50 E8 0A 00 00 00 74 07 8B 44",
+   "samples": 1778,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0017ee19cde95147ce1fb4f2ee19ddd427df99ae1413d4f0b874caf19b74aabb",
+    "002ef2b47f97e58bfdb03a78c6682eb2cc025d803f27d3118129bdc6ffa96062",
+    "0033d4cf1e265fcce3c4ca51e1a7689b947a17379b15702ccf9c696d1dccb318",
+    "0050d3169834aabdfd4a39d062220eb0c2f022531c63a5647a75b4ab78dc10f5",
+    "0070aeb9f9a826429e2f6a37b00137ba62aca16dc504e03515a31c4bb9c8ee4b"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 50 00 8D BE 00 80 FF FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 EF 75 09 8B 1E 83 EE FC",
+   "samples": 705,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "004f378f7c72403e50c451c2ca975cfaf19cdd331e37d0b959096629d92f06a7",
+    "0095d47ffb89f268a75c58f87621799fcc746d262fe9a29c943bc895080943a5",
+    "00f25367c364c99b4cfe3c3371d224ff9ffd745e3348e5efd02eb92f2aacb501",
+    "03171345929d735a5547635c60945002c9c08f84e749c54fdb58a0bb723c07e8",
+    "031725a36fb05a6eac764cc7061b78886c4ac2af049f124bbd9aa5638547027d"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 9B 22 00 00 E8 6C 20 00 00 36 11 40 00 8E 24 40 00 76 28 40 00 FF FF FF FF A4 50 40 00 1B 4A 40 00 FF FF FF FF 00 00 00 00 3E 05 00 00 99 02 00 00 1F 01 00 00 FF FF FF FF 31 01 00 00 CC 00",
+   "samples": 678,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0038976cc3fb0b2d19fc2d1f1e180b497e9318f75b38341983f4ee900f71d992",
+    "008fed82a3d2afe89458a12083f05f684f73cb2d82a7eafe0462a6ec67181624",
+    "014d2454c8ee4d49b13801636c1cdbf36bc61beca344a3e28efa0273276966d3",
+    "019cdf169033537643233ce24ae0e212a1cfa8770fece3d70061602f0cba6d2b",
+    "01e866462adba7213d2ca9ee7ed8b60fbd85de17c55a19027055a4a35d7fe8aa"
+   ]
+  },
+  {
+   "name": "Microsoft Visual C/C++",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 50 00 8D BE 00 70 FF FF 57",
+   "samples": 505,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0027244a30f9530ce27388e9fe34aca1870fa9b8892415885b012c435f2d1b65",
+    "00bd3f43f0fd4e19e32bbb2f369d28c7223dfba4e654e9dd696b1cd3792a8055",
+    "0101b91f1600f5f1b5838df62c77bbd600773083f245b32ef2701cd5619d443c",
+    "0112a62ed8669479a2541b26e968e3db5a60d0e77e046b94ed810774851dad95",
+    "012bed38aa41032819a83e962865355ecb665737926eef5864f05b6fa2c637f2"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 8B 05 79 3C 07 00 C7 00 00 00 00 00 E9 8E FE FF FF 66 66 2E 0F 1F 84 00 00 00 00 00 0F 1F 00 48 89 CA 48 8D 0D 96 BC 07 00 E9 F1 B5 05 00 90 48 8D 0D 09 00 00 00 E9 E4 FF FF FF 0F 1F 40 00",
+   "samples": 884,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00082a5dc7c35b39bcbd5ed039dc8cc6dd8e4f67651fcfcd3455b812264c864d",
+    "0010f85eb7a98c5959f1e699dd65337c820ca4bb8e0759836124935d13a46a21",
+    "0066e95b738e0acf563c208981ab59327c332025fb94d438f6ac4ce8feffe92d",
+    "00b9a5e5ca6ead0d585a7f6d2d50086ab7f7008ff53e5a911aac6f1fc3455e94",
+    "00ce88a4e1b668745e5cb36fc2c0e93dfee17b337ce7f021c78b1eeeebacad2d"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 40 41 00 8D BE EB CF FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 1450,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "002c429ffa08da4bc4858ab9b0105347c97c09d02c1eae9db5554be0df9743ea",
+    "003c39454b2e0e2ac5ab91f33581e1e6244868b78010ce0a8ab5f43dfd9f15ab",
+    "0064274d6723ccbd44a78744a2d44f1eb76981839a6f1ab9008b6fd5464300d7",
+    "00a9a385672ab5c567c5eb4b93199bfd4202c5014ecfd041a59e713962d6ca8f",
+    "00ed0fba997be3c630c73b4d38fdd8517e29940d520809942def63b328773f16"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 89 E5 83 EC 14 6A 01 FF 15 D0 52 42 00 E8 DD FE FF FF 8D B6 00 00 00 00 8D BC 27 00 00 00 00 55 89 E5 53 83 EC 04 8B 45 08 8B 00 8B 00 3D 91 00 00 C0 77 3B 3D 8D 00 00 C0 72 4B BB 01 00 00",
+   "samples": 141,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "010aabcdaf8e58e6e6df9fc09d6eb10aab6eb71552d83e7ce8be1804b4d28253",
+    "016ab5c1057dece185f35b309dfd08b84f912288d60f22ceaccfc2af72d40a4e",
+    "01b93ee0d260af7c95abcd9b877eda67c9fbff6d66947642dd1307651a6bcf57",
+    "01f695dfb3aa0ae37fa8cde691147a9eb2302c0f1dae2ba61f3f83d41f4799ac",
+    "02a65d3ddbc5d134c5c9ebf655e84670fcb57efd6212066d64af6e3a0462ae46"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 90 89 FD FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 28,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "175480b3c63aab03c0413adf374312ece94f703ac033e0afdc526a710fa7d831",
+    "18ca57b25a85b6a1da39b52199b4ed5df54dcf2123f0754bdd7d28733139b3ee",
+    "3a66d5f37d9616e18c0f676277776e420d24a28741c619612d455a39f1aa877a",
+    "429a4c40fdcc67eb6be3ee2efe061773406e03baaa1c45cbc8b1c00e38d44c93",
+    "4616100f3ac086554d53bebf8fca7b0ee165f1cf9b126e267dd90d5f294c70cb"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "80 7C 24 08 01 0F 85 B9 01 00 00 60 BE 15 A0 00 10 8D BE EB 6F FF FF 57 EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE",
+   "samples": 27,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0836070a1bbfbdf201cdc0ba0a872c77973113e37838ef5999b17b4d7462cda7",
+    "0f8c7826062bcc769ce866c82c9149466340c0ab2d3a4e93595e42a7f3ed110e",
+    "142f42cad60af871e2f17a5182ec2fc962c437df3f2746ca0bafcf2b268ad2d1",
+    "1cd4e8df513a5545e57dbbdc742fe42df3454f13987a2b2d663ad9a5fecd72fe",
+    "20116ba041328c02c77c960b9434d6fff9351adb830477eba11d80a9a937ba32"
+   ]
+  },
+  {
+   "name": "MinGW",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "9C 66 89 0C 24 66 89 2C 24 C6 04 24 1F C7 04 24 F6 54 89 96 E8 3B 4B FE FF E8 3A 7F FF FF E9 35 AC FF FF FF 34 24 E8 78 55 FE FF 95 E6 1E D1 AD 34 F0 2A D5 10 CD 54 13 EC 26 26 59 6D 40 77 08",
+   "samples": 25,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "07d8e72071774d548a626de330ff05e449741ccf458fa8ca5a13e058b772edd1",
+    "0b990b109d16665b59505815fa650cfa6d28a1eb84d87f018125e0a95d3e238f",
+    "0f404bd83555b609e648aa8f921a9d32531f37f606b132329e8db61924457148",
+    "1ea7ac17dec963e80fe3fbb6505755db3c2bad7179f105b7f95131d02eeea8ea",
+    "455f7569bc11bf00d18d93fcb8f936d7f146e4661d92d6e4b72e00816d02bc10"
+   ]
+  },
+  {
+   "name": "Molebox",
+   "kind": "bundler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 00 00 00 00 60 E8 4F 00 00 00",
+   "samples": 117,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0183caa7aa0f6e5dd172581d43178f8f83f817edb39b5969796f96205f08e015",
+    "0415d80afe45cdd5fe5b363b81aa3ae7f5dc5c1aef3f35a5cbee172c4d065a5b",
+    "042f8379d028f1439cc207fc06dcda57a10b583496c1d43429a36655c0e5f6d0",
+    "047f30597f490c1f6649a45778e287f6b3d7fb72fedd89a42f1ebb2c448507f5",
+    "05fe879f1cbbbb59c94e90aa4f374a37312be29aaa4adcdf2b75f7847cefc837"
+   ]
+  },
+  {
+   "name": "Molebox",
+   "kind": "bundler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 00 00 00 00 60 E8 4F 00 00 00 7E",
+   "samples": 3,
+   "fixedBytes": 12,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "156923af33fd331f189a91441c7e7c0109166d96f5d7c059b5ee430c9348784c",
+    "157e402674222f0b4b4743711519acd4058ab24da762c8fd771e0de4876df7f9",
+    "452d0da8aec94d51bff2f7385ea20f92e65ecb212ea72de4182a234246871809"
+   ]
+  },
+  {
+   "name": "Molebox",
+   "kind": "bundler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 00 00 00 00 60 E8 4F 00 00 00 A6",
+   "samples": 3,
+   "fixedBytes": 12,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "8edb0626b9b09727737e15f250c279829c0ab0b8da5649fe361d4283abd17588",
+    "d95515fce43da7452791019c9f092f29755877ccaf7ff1ba7fc7661d540d1061",
+    "e9db7c7970119aaa0df60ff2a8d39721d5154f7e34268640a14e986435892214"
+   ]
+  },
+  {
+   "name": "Molebox",
+   "kind": "bundler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 00 00 00 00 60 E8 4F 00 00 00 96",
+   "samples": 3,
+   "fixedBytes": 12,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0dab2ae0ccd837c1f15965a24bacacbf272e612a6da3417db853777813e97c80",
+    "89d65f337c9273a6f8ea21e598c318f1cb3d76ec7853f2ba12d0aecff852ea18",
+    "a57b91bdd1809270c0fbea1a79c70ae80c4cbc439e5f972fa9ea6d96e8474041"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "57 56 53 51 52 41 50 48 8D 05 4F 03 00 00 48 8B 30 48 03 F0 48 2B C0 48 8B FE 66 AD C1 E0 0C 48 8B C8 50 AD 2B C8 48 03 F1 8B C8 57 44 8B C1 FF C9 8A 44 39 06 88 04 31 75 F5 48 8B CF 48 8B D6",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "2a5ef4ab58bb495ad629906d257af2b716d7374b95daa3d5a9fc570d0cb33e99",
+    "7bc95665ee25aba09515eac57118599b961d52240d3f7b7681431bf44111966a",
+    "b3efc346134110e92f2e3cbb079a87455cab4e800fc6a8f6e785a361e2346a40"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "57 56 53 51 52 41 50 48 8D 05 DE 0A 00 00 48 8B 30 48 03 F0 48 2B C0 48 8B FE 66 AD C1 E0 0C 48 8B C8 50 AD 2B C8 48 03 F1 8B C8 57 44 8B C1 FF C9 8A 44 39 06 88 04 31 75 F5 41 51 55 2B C0 AC",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "781dad7768f4ffc981662b10ae48d52cce651af9ffc0c1eacaa58226aad9c369",
+    "7f00381224597f0cf25e9647ecfd3619d1e26eb5ceca64e413ef867e2d7e09f2",
+    "c249deba59e2eb8a2209ae14b21e11f67e384f066cc733b358118841069326e7"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 58 05 5A 0B 00 00 8B 30 03 F0 2B C0 8B FE 66 AD C1 E0 0C 8B C8 50 AD 2B C8 03 F1 8B C8 57 51 49 8A 44 39 06 88 04 31 75 F6 2B C0 AC 8B C8 80 E1 F0 24 0F C1 E1 0C 8A E8 AC 0B",
+   "samples": 119,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "011e8a9923a154ddcbb9df2c53cf8caf5c2115377d21d41fc3e69ee149a05010",
+    "01cf40a044ce0d898e3b7fb8c41fba3068c70c680e4332244dea2564185b0c21",
+    "02e0343b9b847e09bf72aa5d21f82d866cdddb6b6aaef7103e3d325718ca33cd",
+    "03c92e6762214edc74a0d6a247da39e4fcb758668563aac4758bf5d52bcc29f5",
+    "04729e378325a1b74bc358820e2e5dc5846c54db7428c002c0571115df884481"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A FF 68 11 46 40 00 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 81 EC 30 06 00 00 53 55 56 57 B9 40 00 00 00 33 C0 8D BC 24 3D 01 00 00 C6 84 24 3C 01 00 00 00 F3 AB 66 AB AA 8D 84 24 3C 01 00",
+   "samples": 46,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0845312a97b5e5789f9fb0c363cb1c2a44ff915437a04e91133642c2bdcc3f12",
+    "1a0fc1ffd2059041063237f4556157ef776f37c19e4314d5ad5ee666b5fe7386",
+    "1f8b892b51282002c1de519960e4dd481b6afb1df96a557ae7f949f004b96b0c",
+    "22247e29f12e28d117934d5fb44ab3cf7282230de3f703611da52e91b1824540",
+    "245ef01e709f889f2b65d2898802e99e7caaaddb28011b6b598568aa6391204f"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 58 05 9F 02 00 00 8B 30 03 F0 2B C0 8B FE 66 AD C1 E0 0C 8B C8 50 AD 2B C8 03 F1 8B C8 57 51 49 8A 44 39 06 88 04 31 75 F6 8B D6 8B CF E8 5C 00 00 00 5E 5A 2B C0 89 04 32 B4",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3065d321e371d02eb5c6f0f56f7fc60e5ec969110cc22685c09d2d3395b5a9ae",
+    "4aacd18752a9be9344cac3f19a9c9cec586fd4982260e100a6733443d8708a49",
+    "7325dbe16f86cb641ddd17cb791c45babc6f5af96020927168b01ae78257db16",
+    "ac50516290c31f239ca78a53e4d2aa98e45f579e1fa3d594f0f568cd2df410d3",
+    "d2a2fe415caf7eb47f5215643de461cf56e1f26acd1ed26ea212c29ee128d230"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 6A FF 68 28 23 50 00 68 F0 1E 50 00 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 83 C4 98 53 56 57 89 65 E8 C7 45 FC 00 00 00 00 6A 02 FF 15 58 20 50 00 83 C4 04 C7 05 24 34 50 00 FF FF",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "8fc2a92a6f41f485d4178e55ab7f14253825174369f5da8d0f409e0081bb9ea7",
+    "be21615dcc619fe74297f3f53f94d48991425f6d5e92e73cfd35f7ae948a94fe",
+    "d9c2ca324774ba18b1a0e3f574e68bcc532182e8a51d5b2e7b6b335b0121dbc5",
+    "e68cb4dc7af45a35e28e35020bc430383bd11a128777da8ca8561ad7339b1591",
+    "f0b50f0af555d5745f64ec126873904547ea6cec21842bc45203569c0a95afe7"
+   ]
+  },
+  {
+   "name": "MPRESS",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 12 47 00 00 E9 16 FE FF FF 55 54 5D 81 EC 28 03 00 00 A3 48 3F 43 00 89 0D 44 3F 43 00 89 15 40 3F 43 00 89 1D 3C 3F 43 00 89 35 38 3F 43 00 89 3D 34 3F 43 00 66 8C 15 60 3F 43 00 66 8C 0D",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "49b92b6f65ab5776ee2c4990d2a4a623de1c0101cc671061acb194384e7b45f2",
+    "6eac8f1735419cdab16f81d4cd6121fc2e69369c0e0bc4966b74e801a7b18190",
+    "ed8dece7df69328aeb0b2289065eb4fb2b064f58f7099293b40c8d94c93d725d",
+    "fe860f197372c50758c073305480a6883cf2a5204bd60949cadf56a18feb23c3"
+   ]
+  },
+  {
+   "name": "Neolite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 A6 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 ?? ?? ?? 00 ?? ?? ?? ?? 4E 65 6F 4C 69 74 65 20 45 78 65 63 75 74 61 62 6C 65 20 46 69 6C 65 20 43 6F 6D 70 72 65 73 73 6F 72 0D",
+   "samples": 118,
+   "fixedBytes": 45,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0111491ad289462779f6038c7df8fdc1e995342d74e7b065d19d0ebcac9a89a5",
+    "02b6ef593c46f74fa6f7f3e808dbc3ab3be9612c568fc27ca1034d419c4b1d9e",
+    "04f5e015f6c05e8419dbbf69c36a6f867a9bcd1052a5956708a50e312d7158fb",
+    "0aaa7c36ba1dbdcb2dbe6348fa8861ec271645b035ee6f0ef415cc1a8884a15c",
+    "0c10168d04abe7769211189f26ff854329fb32c34d61cdcaf1b2c5029743c1ba"
+   ]
+  },
+  {
+   "name": "NSPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 29,
+   "fixedBytes": 12,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "03fe9d66d1e20519d2e25099bb95e89ef20e3ade54e7c3aed29738a280a191b0",
+    "09f6229e00a6d17b476f23f7ca07797ed5e2483bd8574ac432ac19b4ceac8832",
+    "1d604eccb97286fb47bee0d815e118fc1e8a7b6f9143ae79afbf1ff8b5667cad",
+    "2716bf790d7190fc6c08442e192983e5776d7baa579d4bae9c54b4384d9ef3b5",
+    "2ea59460fe34892fd1b9f3bf5b3a3d66aeabbc9eb63a19e798011a79e7887a2c"
+   ]
+  },
+  {
+   "name": "NSPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "00 00 00 60 00 00 ?? ?? ?? ?? ?? 00 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 ?? ?? ?? 00 ?? ?? 00 00 00 00 00 ?? ?? ?? ?? ?? 00 00 00 ?? ?? 00 00 ?? ?? ?? ?? 00 ?? ?? 00 00 ?? 00 00 00 00 00 00 00",
+   "samples": 3,
+   "fixedBytes": 33,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "19a6fb9c12614bfe5969c8851fff0322cad71acc0d036d2c7bdf7b54ca76f8ea",
+    "a297a92a0e12208dd8250b65bb99624332dc6c90e1013836ca539632369487e4",
+    "c393c3536510e055f79dc0e55e5001bf545de285d882530bc9b44d5a6dc461e7"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "41 57 41 56 41 55 41 54 55 57 56 53 48 81 EC 38 04 00 00 B9 01 80 00 00 FF 15 ?? ?? ?? 00 48 8D 4C 24 5C C7 44 24 5C 1C 01 00 00 FF 15 ?? ?? ?? 00 48 8B ?? ?? ?? 00 00 8B 44 24 68 8B 54 24 60",
+   "samples": 8,
+   "fixedBytes": 55,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "4c808be4012afbbf575d86c101e44345590f3e80f486ff92679cd06f6c09f89e",
+    "4fc04b64ff9fe77be60ebf30dec9bf876ccc5eff4e344f8f23cddaeeb4485957",
+    "597d0e31a37e02d565b19389fd8fdd475ddd291270d445162d628bf348a7a3f9",
+    "77c5dea3bd182bfbc48180f1672d669f04fc5df5271e9d327f5a831a33c6c3d9",
+    "bcaa60dcc3369c42e9defb51c96939a1fb6ad9020faf1bf21b42c737c7cfb4eb"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "81 EC F8 03 00 00 55 56 57 6A 20 5F 33 ED 68 01 80 00 00 89 6C 24 20 C7 44 24 18 ?? A2 40 00 89 6C 24 14 FF 15 ?? 80 40 00 8B 35 ?? 80 40 00 8D 44 24 34 50 89 6C 24 4C 89 AC 24 4C 01 00 00 89",
+   "samples": 26,
+   "fixedBytes": 61,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00cbf6925ed0b4d6c1632ab51f5cc0a82fb0299a7be131911fa8877fa8541e4f",
+    "15de4adc811d2db34e50a2147c76722e991a347a847b28abe41a8d52a6bfef9c",
+    "16c31ad3c6f484a172280b83c15d81e5062cf504444d13af7af3e31ab7a96bae",
+    "1fd4b7ca731ba501395eb9f93cfdea81a1d1b96c3b3850e654d34ac8a981c446",
+    "322e33b688c2b589f5b28fff6ce53a302dcd0d26c8df2bcc4f4831805f1ea9dd"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "81 EC D4 02 00 00 53 56 57 6A 20 5F 33 DB 68 01 80 00 00 89 5C 24 14 C7 44 24 10 ?? A2 40 00 89 5C 24 1C FF 15 ?? 80 40 00 FF 15 ?? 80 40 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 74",
+   "samples": 23,
+   "fixedBytes": 45,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "021ecc7db491245a744d036978de5a20916eeb67299c50f1f456ea21e622d7f5",
+    "0693e042dd629efb54a385e8fee6cd00c7a54543d31bceb3f790365a72e55448",
+    "088999945f71cb731f4fa4d6e73591ecdf1829306a6dca66be75947fc0c8d00b",
+    "0999e53214bad0fa345666c9c92bef0b9370a6cbe38ff53a254baa2d96e2456a",
+    "0ad3692ca0569bf8fb367a1ec887aeff01215926a7bc08b4cf4e6bb26dca8365"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "81 EC 80 01 00 00 53 55 56 33 DB 57 89 5C 24 18 C7 44 24 10 ?? ?? 40 00 33 F6 C6 44 24 14 20 FF 15 30 ?? 40 00",
+   "samples": 20,
+   "fixedBytes": 34,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0870bb76d3368ad5a1be99a5b9836d998146e06b483ca760b4c6af87728c03ac",
+    "3078a65d45306fe59612af43f1ec75acad287ca21762b6a156f0a577eee7e0d8",
+    "42559e53d1e0de5087dbd17d4150b1395b92b266d62acc2b6ba91b3c57f17989",
+    "59dea828a145b8f93b00f4dbd5db2586fa81126c8ae19f41d2ad863321f2d611",
+    "5a585c44dd513297a91f9a0ff962ebfbab27a1d2768d3026cead512a70935ea1"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "81 EC D4 02 00 00 53 55 56 57 6A 20 33 ED 5E 89 6C 24 18 C7 44 24 10 ?? ?? 40 00 89 6C 24 14 FF 15 30 ?? 40 00 68 01 80 00 00 FF 15 ?? ?? 40 00 55 FF 15 ?? ?? 40 00 6A 08 A3 ?? ?? 47 00 E8",
+   "samples": 6,
+   "fixedBytes": 54,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "2b236b0c36b74b0cfbfccc76924624643d60c74720679b4aaa3799009b781c84",
+    "3b48983d2484eb49f2d537a1a86cd8758d48dc557d99c1dff28d90ff45567083",
+    "7623799dc5b101e55edb08459ff09232d41579776b1110ae119c52580ed09c41",
+    "765876972fb0414529745b6f9443a77987c7cfc46f8c293c1ee0c6997291c548",
+    "a7ac2182537b7940a0e7901df782bec0bf47d6b3f99b6587684039d76b5c58fe"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "81 EC 84 01 00 00 53 56 57 33 DB 68 01 80 00 00 89 5C 24 18 C7 44 24 10 30 A1 40 00 89 5C 24 20 C6 44 24 14 20 FF 15 A8 80 40 00 FF 15 A4 80 40 00 25 FF FF FF BF 66 3D 06 00 A3 ?? ?? ?? 00 74",
+   "samples": 4,
+   "fixedBytes": 61,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "021fc7bfa60f4045b2af9c421bb47a637260b51714b127d195c5e9c565e2dedc",
+    "0724bc0b4abf5e1ae32a9fb01f6a9e18b6d5f086f8b19c3d41cd172fbf57e6bc",
+    "089b9b9483a3aebe3eb6e319db81187fe9b17772a7187dceec30b348d07907ea",
+    "0e4c5cf2d1d60e4931c7af6021073006379935d688f5f55ad21fb29844d75a5a"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 89 E5 57 56 53 81 EC AC 01 00 00 FF 15 74 ?? ?? 00 C7 04 24 01 80 00 00 FF 15 58 ?? ?? 00 53 C7 04 24 00 00 00 00 FF 15 98 ?? ?? 00 56 A3 ?? ?? ?? 00 C7 04 24 08 00 00 00 E8 ?? 3B 00 00 A3",
+   "samples": 3,
+   "fixedBytes": 54,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "5650074fba1146df053024a062a0b536a32d5ef6a825b52809f703a8e74bbec8",
+    "a6ff042b493af1842e6c4c873773ce9c689bb2b1c78591149d8ee87f39746972",
+    "baaa219c65ab06913df6fbf4d69fb2450e7ab667afcdc67c3e0ce7909d1e7291"
+   ]
+  },
+  {
+   "name": "Nullsoft Scriptable Install System",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 81 EC F4 03 00 00 53 56 57 6A 20 5F 33 DB 68 01 80 00 00 89 5D EC C7 45 FC ?? A2 40 00 89 5D F0 FF 15 ?? 80 40 00 8B 35 ?? 80 40 00 8D 85 C0 FE FF FF 50 89 9D D4 FE FF FF 89 5D D4 89",
+   "samples": 3,
+   "fixedBytes": 61,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "4aae156271039997062de8029d54ab346696d29e92dbd52ddd54a0f800801ec1",
+    "b0860714c103ef1ba4287b84dee4158574f2c3244ae89f3824e9f80434db6114",
+    "fe07db1cc3004697b1cf051231ac555683f7f05ae0c72ef1bcbb4e32c087b4ca"
+   ]
+  },
+  {
+   "name": "Oreans CodeVirtualizer",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 7B DB 08 00 23 4C E2 EC CD 55 8B EC 83 25 A0 0F 43 00 00 83 EC 28 83 0D 40 00 43 00 01 6A 0A FF 15 78 31 42 00 85 C0 0F 84 05 03 00 00 53 56 57 33 C0 8D 7D D8 33 C9 53 0F A2 8B F3 5B 90 89",
+   "samples": 15,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0a560de2694dc5edf8e6c77efaf987022c393e4d31b58e0442fa8593bc1c05ae",
+    "268664b8874b2a30a7787507197d9958d6892313068991c7a4a90d6507d1ad55",
+    "31382fed69d5253f16dff701d8f2de378d0368c600d95f3956fcde6523781a33",
+    "4cc75e15d041b460192ec2179421d73657e4cbfc149cec382bd995f968b3674b",
+    "555bd057c6ccd14358f26d7725d16ec28f275ea417c3daaf4f5438d9da923b6c"
+   ]
+  },
+  {
+   "name": "Packman",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 5B 8D 5B C6 01 1B 8B 13 8D 73 14 6A 08 59 01 16 AD 49 75 FA 8B E8 C6 06 E9 8B 43 0C 89 46 01",
+   "samples": 124,
+   "fixedBytes": 37,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "010cb673a02b929bb0ce012598ff1cab8d08b6ec97e62cab422c5320248df0b9",
+    "01e22a69080bbd372a2f676ff6d033a41c56d9dd6d8067daec999d2c567dcaeb",
+    "04feb8384ae3685efebad1b8b5bf700100dd74a9e4775019319f8c8eb9b6c832",
+    "067ecd8d677f26e547581e77ef3c2d843dd426a8f90e40de1094325d6c7bbcf2",
+    "08ea906d5411a48e621477a3b438ba2d529b01d454d591220b5763a5e97b655d"
+   ]
+  },
+  {
+   "name": "Packman",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 5B 8D 5B C6 01 1B 8B 13 8D 73 14 6A 08 59 01 16 AD 49 75 FA 8B E8 C6 06 E9 8B 43 0C 89 46 01 6A 04 68 00 10 00 00 FF 73 08 51 FF 55 08 8B",
+   "samples": 3,
+   "fixedBytes": 52,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "097cd2971fae22bd568cfaf3450f67384783b98b6f4973e6a24c43a9511f5833",
+    "61c111722952ca3561a339f17a28c853a30f8ec8025519027fa0b84a4c3c4cfa",
+    "be74e23d94cbbb1f16da67389cdf38a842b51ac8dbc08dfcd8b7e92f6886fac4"
+   ]
+  },
+  {
+   "name": "PECompact",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 ?? ?? ?? ?? 50 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 33 C0 89 08 50 45 43 6F 6D 70 61 63 74 32 00",
+   "samples": 129,
+   "fixedBytes": 31,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0427d1c5898ab37e15261ff4d8c03459a536d706b04b2aee49b5620a75a3541a",
+    "04bd5032ee0a497b9e9acfd4ab31da713ebd988c2f09161cb8d0f31f41fc3dc6",
+    "064e4cbb848e9deaa8999c041af0f5c261ca89767ec4d958f5b801ee937d96f7",
+    "07a8826a9173b71e2f7b760930078323e12ebbf5c5419bbf7f51b259bbd4a4da",
+    "08cf4114e22eb38c45125e8a566ca111c51936ebbf4874639a1a927ac960df7b"
+   ]
+  },
+  {
+   "name": "PECompact",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 8C 24 C7 01 50 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 33 C0 89 08 50 45 43 6F 6D 70 61 63 74 32 00",
+   "samples": 3,
+   "fixedBytes": 35,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "7a0b56bc2253ce40d2b04d48916ed239e5b9fc322d2a4628a681ac2b7f5b2cb0",
+    "8af3048d23ce6f0e2a6aac0972eaf42986dbb0964d0f198f8094d174a7d919e9",
+    "e71149d889cc558e6328ea7ce3498cd858c26ab282cda9410ccc51f6275f7da6"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 88 0E 44 00 E8 D6 0D 00 00 BF 94 00 00 00 8B C7 E8 62 F9 FF FF 89 65 E8 8B F4 89 3E 56 FF 15 C8 D2 43 00 8B 4E 10 89 0D 60 E6 44 00 8B 46 04 A3 6C E6 44 00 8B 56 08 89 15 70 E6 44 00",
+   "samples": 8,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "005c685a848d1f78b1f443dab476a631694f1a6ea0cd1fd69cdd40b41dd4cde0",
+    "0152ba8ccecf03266585134e9f1394afa4c3687031445179c4e500d3ea7bae72",
+    "095b7d21027be3689649479be0367cac5953c0b263753d4bb39ee69d0399ae6a",
+    "0d98364b3df3b4dd7747acd2984c546472a7781909c18e6e543259ab30dd28e5",
+    "10aa98082f9d33e9109a39eb0517f04caee15ef866eb17eace13a56b032be148"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 90 B1 41 00 E8 A8 0E 00 00 BF 94 00 00 00 8B C7 E8 70 FE FF FF 89 65 E8 8B F4 89 3E 56 FF 15 30 92 41 00 8B 4E 10 89 0D A4 40 42 00 8B 46 04 A3 B0 40 42 00 8B 56 08 89 15 B4 40 42 00",
+   "samples": 6,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "05bb8cfa43d4e860270cd9b72bcc12a0ec1277c2b8667feddde1042a45c7461e",
+    "06f0a03baf197af7a743ef8e22b339ed78c32d22cd8a63eac63e89be091e42f6",
+    "09d9f0e1e8025f75c923bcc2dd1d13e0e8b4f7cbdfbe19f70ea27bfd1d67f0fe",
+    "0a0c3161d521e659556abac9c25c2b67b55e6d9c9f5a18967b9a2543e10cd222",
+    "0a2f4eb90065446c9a0a35ae63aa2c18536cea27a8eed0f59a9d86df287bfdc0"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 A0 A8 42 00 E8 EE 14 00 00 BF 94 00 00 00 8B C7 E8 2E FC FF FF 89 65 E8 8B F4 89 3E 56 FF 15 A8 72 42 00 8B 4E 10 89 0D 34 8F 43 00 8B 46 04 A3 40 8F 43 00 8B 56 08 89 15 44 8F 43 00",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1eb48d0fe686ec0fbb238dea000928a1ec0188042da9660a8cb1babafd7696e3",
+    "70b80874d55e4b41907cff3c648de386d5bfde56e4251ed09314f581f70524b1",
+    "7401cd7471276f3b387de1fdd713b67520774a73959c7ae0f4b64268f188904f",
+    "8d041d41742967e6efca6be877ff10bb207d313cbf8e5434a98765310d3848c6",
+    "913f4a0f46a460e8050f59fb17bdaff92a8cdc18639762b00512a37a5295e213"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 28 B4 40 00 E8 65 15 00 00 BF 94 00 00 00 8B C7 E8 BD 16 00 00 89 65 E8 8B F4 89 3E 56 FF 15 B8 B0 40 00 8B 4E 10 89 0D 74 DC 40 00 8B 46 04 A3 80 DC 40 00 8B 56 08 89 15 84 DC 40 00",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00fbb8780d3bb8bda10308884b31472e5d976bde687909db1108e008f8c6666d",
+    "019fd8d0ee4aacf3393fecbec0e8773a64d19ee9e781c61342144361f73ef65a",
+    "08bf0d1855caebec1eeab3f2a895d27f6cb3451a17d22bcb02b17991bb900545",
+    "1030b084b560eda775325a4adb31eee6d7130ef1a68d5fc852684c6827ed7e61",
+    "12cd7d2d56e1b4747299ed3d4678aac78ec99352d13fbd603e775b68f42b66a0"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 F8 A3 41 00 E8 6F 26 00 00 BF 94 00 00 00 8B C7 E8 C3 27 00 00 89 65 E8 8B F4 89 3E 56 FF 15 88 24 42 00 8B 4E 10 89 0D 48 04 42 00 8B 46 04 A3 54 04 42 00 8B 56 08 89 15 58 04 42 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00eed520e63edd0fd906c99ee01c558188c33ad1e87f40083249180abcc78691",
+    "054203940f138240e8108fed498937b25bb60b07a8e6eded0e1daf455861a3be",
+    "0c15135506510904d8c1b3b8db77723128c45899552aa1d0ce4438d5b16d81b5",
+    "0fc9ba1f545963fbd9c7bc9c13b5e5e3a2e03277610518cb5fff49c779cb375c"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 F8 AA 47 00 E8 A5 0E 00 00 BF 94 00 00 00 8B C7 E8 D1 F3 FF FF 89 65 E8 8B F4 89 3E 56 FF 15 A8 22 49 00 8B 4E 10 89 0D 2C E8 48 00 8B 46 04 A3 38 E8 48 00 8B 56 08 89 15 3C E8 48 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "07f6b9877cab682f0bceb908a15367ef077e453902da6c612c67bacd8d78f47a",
+    "0d72b1dcdd15a1cda803526f1f86c3de07d378c74a5ec18a3a7dc7aa4012266e",
+    "1014f9dcdd7f74f739130c701a7f38ec3772887fb3e2f4c7f3868d730ad1eb26",
+    "14171f91163692e747dc1289d929c09cb7272fe5bfda6395f101939360a0294f"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 18 73 48 00 E8 08 10 00 00 BF 94 00 00 00 8B C7 E8 78 F4 FF FF 89 65 E8 8B F4 89 3E 56 FF 15 8C 32 4A 00 8B 4E 10 89 0D 20 02 4A 00 8B 46 04 A3 2C 02 4A 00 8B 56 08 89 15 30 02 4A 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "061c9014c78f9bf7da05882de0aaf0a23cde2f1a05121d21c457e24815235ba0",
+    "09c43c902de2b44c93bde8cd642fe5db1d9e49071a0a8576dde415d7a31b5ac3",
+    "0f1c13e90c2dd17c9ae2b70e5605273dbe25d689aeebf56d5c981d6b88991318",
+    "1152ee7c4217a133da9d334972658854c11168acd518316226d6ca4f9193cf10"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 70 DF 42 00 E8 AE 0E 00 00 BF 94 00 00 00 8B C7 E8 46 FF FF FF 89 65 E8 8B F4 89 3E 56 FF 15 5C B2 42 00 8B 4E 10 89 0D 14 7D 43 00 8B 46 04 A3 20 7D 43 00 8B 56 08 89 15 24 7D 43 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0156818b02d689104c04899c5a5c86028702395ace8d44ff6893801d314e9c5f",
+    "03d39efb76aa4180e480cdd2728d811484f33f9539c7b6749cf460d37e3f6fca",
+    "045e06b166179c736eeca493d1b56e4fe708c94bec315a750ed33c2530cdbcf2",
+    "0a79d880fdfd0e9b51e3d1b853b6c6bc81ca5f60594d333f3bc1bbace68c6cb3"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 00 3E 44 00 E8 AA 0E 00 00 BF 94 00 00 00 8B C7 E8 AE FA FF FF 89 65 E8 8B F4 89 3E 56 FF 15 44 E3 43 00 8B 4E 10 89 0D AC 23 45 00 8B 46 04 A3 B8 23 45 00 8B 56 08 89 15 BC 23 45 00",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "03d2a13309920b35c46484ecf84d5dc1d31b5435a632d4426eac07f40c7d3b93",
+    "0e74cd31b011a578582b6d6dc786926ee23c0bb1757cc31704dfd574d174857e",
+    "10c6bb00ca2c660a1719602f0cd565dfc516863002a987fa57f964cb11f34164",
+    "14cbff470bb653499e564174d22bd4363cbf44a13b318aef2defa401280a6b45"
+   ]
+  },
+  {
+   "name": "PELock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "6A 60 68 60 5D 43 00 E8 5B F3 FF FF BF 94 00 00 00 8B C7 E8 77 F0 FF FF 89 65 E8 8B F4 89 3E 56 FF 15 EC 12 43 00 8B 4E 10 89 0D 04 22 44 00 8B 46 04 A3 10 22 44 00 8B 56 08 89 15 14 22 44 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00169b6190452b7f9727059dc80e2599552edf3a5f043fe81ae159361238f7a3",
+    "01eec32279bfefe51075789fcc5af25dc0064300690c384c3f0d0df5660fb3a5",
+    "14e9bceb2b9160340115f848a2539167a5aceb47f0e10980c42534541796f025"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 A0 50 00 60 8D A8 00 60 FF FF 68 1A 77 55 AB 6A 40 68 00 30 00 00 68 66 24 00 00 6A 00 FF 90 14 01 00 00 89 44 24 1C BB 4E 03 00 00 8D B5 9B 34 00 00 8B F8 50 E8 0A 00 00 00 74 07 8B 44",
+   "samples": 1778,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0017ee19cde95147ce1fb4f2ee19ddd427df99ae1413d4f0b874caf19b74aabb",
+    "002ef2b47f97e58bfdb03a78c6682eb2cc025d803f27d3118129bdc6ffa96062",
+    "0033d4cf1e265fcce3c4ca51e1a7689b947a17379b15702ccf9c696d1dccb318",
+    "0050d3169834aabdfd4a39d062220eb0c2f022531c63a5647a75b4ab78dc10f5",
+    "0070aeb9f9a826429e2f6a37b00137ba62aca16dc504e03515a31c4bb9c8ee4b"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 B0 41 00 6A 00 68 ?? ?? ?? 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 4,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3bc2d4121fd3cdded68e4c8d2687e0428aa8fb72348a40431b6a17aae2665f23",
+    "3dc902c3353fa21e684c455438f257940a0210723cf7063c8cdd1e5f886507a5",
+    "6d51ec2e3695134b44aeefed63516bc8cf8d8b19046af75d2e01b3acec59e254",
+    "d10199c0abebd351ce9283c61fdb057088a85043688729be1a35221b9c3bb966"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 60 41 00 6A 00 68 ?? ?? ?? 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 4,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "05053baaf0a5b4f35343b0f16468a9af5a717b6100d2b015ec3c4a998a56c976",
+    "705f3caa9b102fd08157b50a41c7568873be89d98e47621abbf04e14e7c13d3d",
+    "e2255ef48a18b5fe27336bdd2ff185b884bfb6d6d87e8384c1de994dce6981e1",
+    "fb3e55bd059f78a139b5768b48f922ed2f28fd3e9a94686a12dc590e5a022a3f"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 80 42 00 60 8D A8 00 80 FD FF 68 BA AF 63 D6 6A 40 68 00 30 00 00 68 45 B5 00 00 6A 00 FF 90 EA 00 00 00 89 44 24 1C BB 39 03 00 00 8D B5 D2 C6 00 00 8B F8 50 E8 0A 00 00 00 74 07 8B 44",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "110fd24f8b5be837137b074536d0f9b7c0dcf6b6f2ca1eb996bfbc1bbb1a09dc",
+    "2b136c77963a98d53a6fd8d529711265798f82a48c620491946686de7842d637",
+    "77d8205b6fbf5e1ace67f4a54380a97deebeaabca510610d074d6ce4600887b7",
+    "e504885c56c6ba6a298092c1d058a594960b96133bef4cc8599640679ccf95d1"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 90 41 00 6A 00 68 ?? ?? 41 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0a238d44176d5c0b3b5832f9885b60a7fe73825d8a0045410cc44198f83819c5",
+    "a52206976e9155430ab3a8c718a5338b3a6d3da7f2831f3e8c14174a5a1f02b1",
+    "a7cf583053933bc3584e47fe138795284b7f33dfdae68a852c0be54ea6883d21"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 80 41 00 6A 00 68 ?? ?? ?? 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 3,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "3759dc42bde7d2add4a0bbf392fa1bcc15675db51a2fd2945ce1f37ec4dd7a80",
+    "595837bcf97cfd476a254773f0463dcdc21624b1dab5b1396f7f48bd3f23f391",
+    "b2179e39f4a9201a0cf56d8695da19226cab1c433b8fd2bfe40b5a58295a75a2"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 40 41 00 6A 00 68 ?? ?? 40 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "5939cbb8df9b7721624871854f24b94baaeff00395c3dd1998ec5b88501a23b5",
+    "ec3fd5de0a7ed78099c9f6aca90a457f4313d63612f4b1233ec21cacfefbfd4f",
+    "f8afcebe831bf690488c6e213e9a924571f542468e9c23b607b0ca289d237457"
+   ]
+  },
+  {
+   "name": "Petite",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "B8 00 30 41 00 6A 00 68 ?? ?? 40 00 64 FF 35 00 00 00 00 64 89 25 00 00 00 00 66 9C 60 50 8B D8 03 00 68 70 BC 00 00 6A 00 FF 50 1C 8B CC 8D A0 70 BC 00 00 89 61 2E 68 00 00 40 00 51 8B 7C 24",
+   "samples": 3,
+   "fixedBytes": 62,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0b7de3466a98672ddd557512cc32843de66452c093112c9969360c4b4be011cb",
+    "50d5e92335fa6dd713b849342b9d145ae131deb1de6c77c575cbff60f585a6d6",
+    "5344ca0e010c17976853039a167d2427b79fe04bdcced3d755b8ccc8ee91654a"
+   ]
+  },
+  {
+   "name": "pkg",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 1B 04 00 00 48 83 C4 28 E9 72 FE FF FF CC CC 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 49 8B 59 38 48 8B F2 4D 8B F0 48 8B E9 49 8B D1 48 8B CE",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "17830555b3dd1bcc421dc33acb0ea85489037355fef71ffb47d5df713c8df2f3",
+    "1cd89b1ab80b874ee687c15bf0f4bf3e6e242a0b1c59110d5d3780cb00914602",
+    "44b0d0daa6a52a853a1a0d8b82a7633c5131e986b3b5e984ae57033352ea77c6",
+    "6cbfe036e8d8bea4b900739ae628ba64150ccea2b6acb8980dbb9af7e8792184",
+    "77040e91b88fbd56c168fd5624d56e506d071caf06420ccc006adb4df444b9fb"
+   ]
+  },
+  {
+   "name": "PyInstaller",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 57 02 00 00 48 83 C4 28 E9 ?? ?? FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28 E8 ?? ?? 00 00 85 C0 74 21 65 48 8B 04 25 30 00 00 00 48 8B 48 08 EB 05 48 3B C8 74",
+   "samples": 15,
+   "fixedBytes": 60,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "22b499d36570878f5e193a1930ebc57b611e51b32ce3378a72748daee9e46bcc",
+    "28004fe11873346ad3792bd441f6cfee85b8243a34f1b5e5f8ce8609f95abaf0",
+    "2cf12e3514b0c48900dcae2000a8e10e28880cc8c7cbbb20d456aa899e864738",
+    "4413bb2e0f7689922d256eedb53be130ab69fefe068a2a27a991c3c6595b9e50",
+    "63c4d41b7f2aef9ff2ea16451ed2e5a1c16f0997651f2d023621e9e7ad014a92"
+   ]
+  },
+  {
+   "name": "PyInstaller",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 67 02 00 00 48 83 C4 28 E9 7A FE FF FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28 E8 DF 07 00 00 85 C0 74 21 65 48 8B 04 25 30 00 00 00 48 8B 48 08 EB 05 48 3B C8 74",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "8b5eba6961642074384f1fbaa1f936cfbc3a5426df129ca85354243bfde048bb",
+    "a0c47eea0a07d4ac0ac2c68515494f648f002ae6b4eaee6bcf1b2f553dbf390b",
+    "ed69b232a3ac92a5e5f43757119af730f5d814305122a456132dad36a1d6a5fd",
+    "fd32ae87b1c15cfc7b8ee0bf5f2d7106c2024211ae6d248e7a819369481a323d"
+   ]
+  },
+  {
+   "name": "RLPack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 8B 2C 24 83 C4 04 83 7C 24 28 01 75 0C 8B 44 24 24 89 85 ?? ?? 00 00 EB 0C 8B 85 ?? ?? 00 00 89 85 ?? ?? 00 00 E8 ?? 01 00 00 8D B5 ?? ?? 00 00 8D 9D ?? 04 00 00 33 FF",
+   "samples": 124,
+   "fixedBytes": 52,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "005478f686c446eb00746dfaedb5c171f9d730bfe116743db44c36e14f0a2c6c",
+    "011515e7ee2fa5dc111716d157efc7cd9bc22b5c5ed93c1f970579d30e0b7670",
+    "033522d8ed67a2e7d3b7bd611c9b14e61a1c51981aa066ef410ddf95bd796d4f",
+    "03ed818f0e7671ea515d7e71016c905094e3a95ce08a94f81f1a5b19cca8ee75",
+    "086887b5fef5ac0b8e418cffb84e7fe58e44f2e801e7f7f08c7a80ca0690ef7a"
+   ]
+  },
+  {
+   "name": "Smart Install Maker",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 F0 B8 88 53 42 00 E8 24 F2 FD FF B8 C8 54 42 00 E8 2A 1C FE FF 8B 15 40 88 42 00 89 02 8B 15 40 88 42 00 8B 12 A1 48 88 42 00 E8 E4 D3 FF FF 8B 15 40 88 42 00 8B 12 A1 DC 87 42",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "49ae7de05466420454b232d3c43b498883c432c39b4f29a35e6286bf26344811",
+    "62315bf5db1b5322b897f9203f356025608ae7c6f96fa25c76bc140212cb5cbd",
+    "cf342c9ddb0febd3bb4bc132d6a8fce3efa98f5ab481dfcc5202e0187e57481b"
+   ]
+  },
+  {
+   "name": "Tarma InstallMate",
+   "kind": "installer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 81 EC 2C 06 00 00 53 56 33 DB 57 66 89 9D DC FB FF FF 89 5D F4 89 5D FC FF 15 74 30 40 00 A3 08 44 40 00 FF 15 70 30 40 00 8B F8 8D 45 EC 50 FF 15 6C 30 40 00 FF 15 68 30 40 00 8B F0",
+   "samples": 8,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "66dbe2ffc749976681d6fab0f362185995eead60906b0b25e82bb0a30de9321f",
+    "790e3ff4d8c119f82b86de6fe9e942860321045d6aec6d8401dbaac3c82a3aa8",
+    "93d33a934226bb6a54258e5689463d2cf5df72f5230d8bdf2f3897967f57a033",
+    "9cc7f3c043b518c9e20111acd1aa19e61d6ac208d348fd0e4262b915434e43c5",
+    "a18f3c05a5c72f4d7bdb82e95026787b70c8a6c0e855b5cbb6f196da56dc43c2"
+   ]
+  },
+  {
+   "name": "tElock",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E9 25 E4 FF FF 00 00 00 ?? ?? ?? ?? 1E ?? ?? ?? 00 00 00 00 00 00 00 00 3E ?? ?? ?? 2E ?? ?? ?? 26 ?? ?? ?? 00 00 00 00 00 00 00 00 4B ?? ?? ?? 36 ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00",
+   "samples": 127,
+   "fixedBytes": 42,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0178e0fc227fbe695ee269ba7e492360e42aeaec139e907ce44aed0f1ba1ccb3",
+    "01db77724a3548729925fc1b23f016e0cb4188a01b375b36d01816ca55496b01",
+    "04d17aa76edfde9a73ec8130932f775ea6b75e42dde11ead8b7b7b955566e659",
+    "05cb7c006b46001ab2df6d7622800ce6bbb20b1024a158b46854c55fa4b9c8da",
+    "06d13198fc6e18f270aff70033358bbf3dd9b1340dbf47d1b0f5181c9cf649a3"
+   ]
+  },
+  {
+   "name": "Themida",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "E8 82 01 00 00 41 52 49 89 E2 41 52 49 8B 72 10 49 8B 7A 20 FC B2 80 8A 06 48 FF C6 88 07 48 FF C7 BB 02 00 00 00 00 D2 75 07 8A 16 48 FF C6 10 D2 73 E4 00 D2 75 07 8A 16 48 FF C6 10 D2 73 5E",
+   "samples": 12,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "12c68e0b49e17cc15a35f5326aafaa7b9869850ba5394b1eaf3539c62790af71",
+    "320a8ba6be9b398f8bbe4c89246c93378b2421e195470c7d1be609001833f75e",
+    "3e6c1a057313b81056f0c32084a82e127034c871a0cac1dba2bd2836263a0071",
+    "713819fb0ef68a31777156dcb718fa2d49b5d5bc69c8d41dd4a9fda0b83c2ed1",
+    "749009376b352dfd21f7289f549c0ed3ff515f813eb1eaf2e604ba75be02c9c2"
+   ]
+  },
+  {
+   "name": "Themida",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 4B 01 00 00 53 89 E3 53 8B 73 08 8B 7B 10 FC B2 80 8A 06 46 88 07 47 BB 02 00 00 00 00 D2 75 05 8A 16 46 10 D2 73 EA 00 D2 75 05 8A 16 46 10 D2 73 51 31 C0 00 D2 75 05 8A 16 46 10 D2 0F 83",
+   "samples": 126,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "013e2a501b13a31eb93f0581b046a079876fca63a1ea2ac3381edeff88e48c3c",
+    "036d36318ae2e431b1637aff74e0c095dc15ac4635ef69af9223412fcbe451e3",
+    "05c164006723140fe7c3f5ee7b59f01207983163a4b35c13e844613829c6f390",
+    "06786a887947c9c3edcc1216a426daa37c5777718b6a7dd3b71f28e1967b8545",
+    "0689c789133c6e59e0208fb8522b69cf6195c679f4ff15445e3e13a4bcce4cd6"
+   ]
+  },
+  {
+   "name": "Turbo Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC B9 0F 00 00 00 6A 00 6A 00 49 75 F9 51 53 56 57 B8 ?? ?? ?? 00 E8 ?? ?? F5 FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2 55 68 ?? ?? ?? 00 64 FF 32 64 89 22 A1 34 ?? ?? 00 E8",
+   "samples": 36,
+   "fixedBytes": 50,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01c6597a9d807338577300a4c861509021b161784c7997d70e4bd44d4da2c059",
+    "03e59347177d7812a8d25c086d86d1b76ffce67c434855a6524971334f5a9f77",
+    "18d74a5ce16e65dae70b47c893e9b8d8b78af9c71341e0aeaed4fef235f66cde",
+    "1af9bf77ddd6ad2d6dc263abf4b64f9ff72b1d5a73ed54c79e5482f2841c7ccf",
+    "1b6b2d811d2cbf611caafce6f5b26a1969059f45e41f2994d72d7524944d4bb1"
+   ]
+  },
+  {
+   "name": "Turbo Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "EB 10 66 62 3A 43 2B 2B 48 4F 4F 4B 90 E9 ?? ?? ?? 00 A1 ?? ?? ?? 00 C1 E0 02 A3 ?? ?? ?? 00 52 6A 00 E8 ?? ?? ?? 00 8B D0 ?? ?? ?? ?? ?? ?? E8 ?? ?? ?? 00",
+   "samples": 30,
+   "fixedBytes": 31,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00eb7e0637bf6d514ba4912c35d23b917d85faef1db98264e1eb7bce4ef92e71",
+    "0744205e820cbf668cebe146e2f703c8a3c33c40e52187dc978eef6879ffc37a",
+    "089783960138dba3c71a323fb0c29ca80d99d96c19f45919e20f7b7c09b0c530",
+    "09b81f515a36daaee81bc3bcae950152bf892702829f73812943d3c04d69304d",
+    "138c60f8df9c59cf59cbdfbf5004ceda539b0de2cd70207b79833805594a9746"
+   ]
+  },
+  {
+   "name": "Turbo Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 83 C4 A4 53 56 57 33 C0 89 45 C4 89 45 C0 89 45 A4 89 45 D0 89 45 C8 89 45 CC 89 45 D4 89 45 D8 89 45 EC B8 ?? ?? ?? 00 E8 ?? ?? ?? FF 33 C0 55 68 ?? ?? ?? 00 64 FF 30 64 89 20 33 D2",
+   "samples": 25,
+   "fixedBytes": 55,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01dec44e70c5c84d2e790a3f2bd4e8613ba82ebd1d13bfb9e4df20ea476ca559",
+    "038fb6a3b1cbb208f05b372e085a1588a8d6701ff247b1700eae01008b7b9752",
+    "05ed057caee2d5a666d6d0bb0b3fc312a2b89e0f49e73cb84f5be08e4e760bd0",
+    "2935b3d7fe05f60261e5a0d57f78f2b12961126ba4caee260f720d2f15f35d8f",
+    "2e5d089d1ee4272d300709fbf2769ffbef8748c315d8533cb786029e2d8a9a22"
+   ]
+  },
+  {
+   "name": "Turbo Linker",
+   "kind": "linker",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 60 41 00 8D BE 00 B0 FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 10,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "74c805d30aafeb78852cdc7f1b684dfb9af624e9bbdcf6c1b67410c0948707a7",
+    "78fcd7a8cf0290e129e2f78cde359ca0871e9654c0eb1c0b59368b2b6a7a7a03",
+    "8668a358e72484e33ec7b65961cea7fd7d3118e9c89b99bd793aed4b093572f1",
+    "8a3402d8078a5c94f6763b754f751c4a3dd8fe83147f3eb917b2c56ac5439824",
+    "90b6487e63042f704f85f98bb308d0b5285334bc0758c7f807bc11bddc7faccc"
+   ]
+  },
+  {
+   "name": "Upack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "0B 01 4C 6F 61 64 4C 69 62 72 61 72 79 41 00 00 18 10 00 00 10 00 00 00 00 ?? ?? 00 00 00 ?? ?? 00 10 00 00 00 02 00 00 04 00 00 00 00 00 39 00 04 00 00 00 00 00 00 00 00 ?? ?? 00 00 02 00 00",
+   "samples": 65,
+   "fixedBytes": 58,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0144d61a08b847ab2b1d35f8fa919b979fcdd88dc1110d037880476a5efcb6b1",
+    "025e3fff4df20ec8c8d890326af5ccf9535cabc0abd3a504b3786b1469228347",
+    "059f02959a55557de98358e807fb0b3dc8144a56a802ba287ccbd1a77b14a104",
+    "0773cbffc50c0fad4260e424e32af0628eb63bafc92ee670b298dd446cf5c4b7",
+    "0870696b70c13cc63f51ba57948d39a1d46cbff86dfc0dc1459f427dc25f4878"
+   ]
+  },
+  {
+   "name": "Upack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 09 00 00 00 ?? ?? ?? 00 E9 06 02 00 00 33 C9 5E 87 0E E3 F4 2B F1 8B DE AD 2B D8 AD 03 C3 50 97 AD 91 F3 A5 5E AD 56 91 01 1E AD E2 FB AD 8D 6E 10 01 5D 00 8D 7D 1C B5 1C F3 AB 5E AD 53",
+   "samples": 61,
+   "fixedBytes": 61,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "086d4bb333de5e3bd1c5d8c6f758c1feb2d3ff61b3848949ca28cfcdca182400",
+    "093b37d7eb30e08d1ca8c5b0fb0c32b2d7d98ccb96402029f5b265774fcf9672",
+    "0b03289959bcccc3a1b8ad4880a478438d94a7dddea5fb69d5bf21346b575dab",
+    "0d9554e6927360ecd0ac117de9d5bc13e86bc0b6114c5729cbbaace0bfaa9723",
+    "10345bdcace0e7d03c7d75569ea38129bf92b0e9408883bcca61640804db6786"
+   ]
+  },
+  {
+   "name": "Upack",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "BE 88 01 40 00 AD 8B F8 95 AD 91 F3 A5 AD B5 1C F3 AB AD 50 97 51 58 8D 54 85 5C FF 16 72 57 2C 03 73 02 B0 00 3C 07 72 02 2C 03 50 0F B6 5F FF C1 E3 03 B3 00 8D 1C 5B 8D 9C 9D 0C 10 00 00 B0",
+   "samples": 21,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1234bf27f2cb04e84ad88367d779ae4c15376e51a40a719f9e94a57631b63bf9",
+    "23acbe9624c838c862d731606454f53a2c50345101c0998321ba85584911fa96",
+    "37e1fa24e701ee309c1b0e739fac3c26372e00365cae3f4a51e94aae6d7ce5ef",
+    "3997d9ae2a3597c5b1733a8d9b2a70e2d06c9186ea0c68818d76415e48db497c",
+    "3b59326965e6004a7b144a792d685a6f07801e8e654094773d839a7a2ab02729"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "53 56 57 55 48 8D 35 05 D1 F7 FF 48 8D BE 00 50 C9 FF 57 31 DB 31 C9 48 83 CD FF E8 50 00 00 00 01 DB 74 02 F3 C3 8B 1E 48 83 EE FC 11 DB 8A 16 F3 C3 48 8D 04 2F 83 F9 05 8A 10 76 21 48 83 FD",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "10cab0f38fc5505956a5233cecbef635e5bcbc555c18343b61f34e49965c8032",
+    "1a810b2df475dc1b15034ea1a156a4b5b975c9793214e25e5f6d60b178c44931",
+    "7660e0816f146197f85ab7e5deabf8dc45a05dcbff2c84ce81f48e3648345988",
+    "a1173fdb57a6ba9c09465aa55f956f20860f6ce59dd3dfda581c346ab84226ff"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "53 56 57 55 48 8D 35 CA 62 FA FF 48 8D BE DB 0F DC FF 57 31 DB 31 C9 48 83 CD FF E8 50 00 00 00 01 DB 74 02 F3 C3 8B 1E 48 83 EE FC 11 DB 8A 16 F3 C3 48 8D 04 2F 83 F9 05 8A 10 76 21 48 83 FD",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "08d03a5ca6fdddddfc982bb4ecbf0d977eb8f50e7e19342b0cf3c41ef0069a3e",
+    "4b525f710b59464a67ea50c171c358afbe2b4afd22d1388af4aefcb8358d76ca",
+    "c7dbec8d4b58e10355ccb773d5d859b0297ce55bd47a100eb9a117d531c3a2e3"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 40 41 00 8D BE EB CF FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 1450,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "002c429ffa08da4bc4858ab9b0105347c97c09d02c1eae9db5554be0df9743ea",
+    "003c39454b2e0e2ac5ab91f33581e1e6244868b78010ce0a8ab5f43dfd9f15ab",
+    "0064274d6723ccbd44a78744a2d44f1eb76981839a6f1ab9008b6fd5464300d7",
+    "00a9a385672ab5c567c5eb4b93199bfd4202c5014ecfd041a59e713962d6ca8f",
+    "00ed0fba997be3c630c73b4d38fdd8517e29940d520809942def63b328773f16"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 50 00 8D BE 00 80 FF FF 57",
+   "samples": 706,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "004f378f7c72403e50c451c2ca975cfaf19cdd331e37d0b959096629d92f06a7",
+    "0095d47ffb89f268a75c58f87621799fcc746d262fe9a29c943bc895080943a5",
+    "00f25367c364c99b4cfe3c3371d224ff9ffd745e3348e5efd02eb92f2aacb501",
+    "03171345929d735a5547635c60945002c9c08f84e749c54fdb58a0bb723c07e8",
+    "031725a36fb05a6eac764cc7061b78886c4ac2af049f124bbd9aa5638547027d"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 70 CE 00 8D BE EB 9F 71 FF 57 89 E5 8D 9C 24 80 C1 FF FF 31 C0 50 39 DC 75 FB 46 46 53 68 ?? ?? C5 00 57 83 C3 04 53 68 ?? ?? 36 00 56 83 C3 04 53 50 C7 03 03 00 02 00 55 57 BF 00 00",
+   "samples": 556,
+   "fixedBytes": 60,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "000076142dcaf566818b67f8f399f61f9313d8eb9b8cbd3cfa1a14977a621cf0",
+    "008570228c51d2fb2dc8c70687e029af32c78e6b532d198e28ab23db43aa68b6",
+    "014e2e634bfdfc4ca6600898ad3d3ade92fcea86c9018c50bd057ef9baf8582a",
+    "01b4818ebcd9a88c60ba75abd4667e3016cbef37243a7574eb1cbb4b31ec2845",
+    "02a42fa633a1eec747716616d3cceff4fad4ab9c7f34af069893f11e0bd2f79b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 50 00 8D BE 00 70 FF FF 57",
+   "samples": 505,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0027244a30f9530ce27388e9fe34aca1870fa9b8892415885b012c435f2d1b65",
+    "00bd3f43f0fd4e19e32bbb2f369d28c7223dfba4e654e9dd696b1cd3792a8055",
+    "0101b91f1600f5f1b5838df62c77bbd600773083f245b32ef2701cd5619d443c",
+    "0112a62ed8669479a2541b26e968e3db5a60d0e77e046b94ed810774851dad95",
+    "012bed38aa41032819a83e962865355ecb665737926eef5864f05b6fa2c637f2"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 E8 00 00 00 00 58 83 E8 3D 50 8D B8 00 F0 FC FF 57 8D B0 E8 01 00 00 83 CD FF 31 DB 90 90 90 90 01 DB 75 07 8B 1E 83 EE FC 11 DB 73 0B 8A 06 46 88 07 47 EB EB 90 90 90 B8 01 00 00 00 01 DB",
+   "samples": 65,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01eff9a5db64919eb79cf91240aa7bf9d9736de43c03d4eef322780f0e8ac768",
+    "05e74e1d3c099f345a1105da0c8e8d18df378a8565617351aa20c7cbd754cdfc",
+    "09d7f6552aa7e32993813af7311dfc5055bbd59c155c5681b1bebd847850b555",
+    "0ac8ff68ce9dbabfcca70303403aa90b475af02cbe0186bdfc1bcc3611412bbf",
+    "0b1217865270738dc6a05e4de5418765a74ad387e6c95576aa8ca7751b4faff2"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 70 40 00 8D BE 00 A0 FF FF 57",
+   "samples": 60,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "03f2aa2000a7b360b4e1d87ec3a640a7be595be905b1f8ad4c6d4a842781807c",
+    "087c0b2f6f578f5a38b63dd6dc579a547c56c898c1c426695180f12acae127aa",
+    "1a6570ecf31f0d32e57a4fab87ffe5b02c58e410732a585275f405f27d2ada39",
+    "1b690727cd87de6492480c1486e71fdb8e6aa8436c54761b7c6a2168aea18843",
+    "1d30c51f31ba21bc2a1d40d5bcafb94ecf6e09effd8cb1103894781ef8394e28"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "80 7C 24 08 01 0F 85 B9 01 00 00 60 BE ?? ?? ?? 10 8D BE ?? ?? ?? FF 57 ?? ?? ?? ?? ?? 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE",
+   "samples": 53,
+   "fixedBytes": 53,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0836070a1bbfbdf201cdc0ba0a872c77973113e37838ef5999b17b4d7462cda7",
+    "0f8c7826062bcc769ce866c82c9149466340c0ab2d3a4e93595e42a7f3ed110e",
+    "142f42cad60af871e2f17a5182ec2fc962c437df3f2746ca0bafcf2b268ad2d1",
+    "1816841d3dfd2c09866b3a1b2cd7f5428c003169deba8299175c36c7fad481e0",
+    "1b2b14a788f22be146b11c2ce4d232c76a7975c32c3f316406cea29d27009db4"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 B0 42 00 8D BE 00 60 FD FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 45,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0ab7d1d5fb9b95313c5a699786a8e04855f7b54d355bbdb3d248ae025b4442a2",
+    "0acc8274da801458e2f9fa44564c096a9c0b717dd5ff34a771a91ecb4e90cd40",
+    "1c8cc32f6e1dc0ab8f3cd527ea2822aec7ae2eebad081ee93d9d102735f8d112",
+    "1f19f91dbc6ae1eaa4c987dd0220ebf298b61be9c0d2e2d636b373910d79ca09",
+    "2aefcfb713bcbc27a60e29e1a1baed6a5ddb14e5f01ccf2d1917e6eb3949d632"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "EB 03 FE C3 8B EB 00 BA D0 79 40 00 52 C3 BA D0 79 40 00 B8 60 BE 15 70 89 02 83 C2 03 B8 70 40 00 8D 89 02 83 C2 FD FF E2 F3 BE 75 E7 D6 82 25 83 20 F7 CF ED 0D 83 24 0B DC DF 30 BE 3D 89 5A",
+   "samples": 26,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0d41bc4d77d7a6c3a7b089f7100e89204f51f980e68464976ff98d5928ae9c84",
+    "0e4736f95f21196fec418efae9da77761310d72667532673c3aa1232a33d2ee7",
+    "24e642bdf0c567416434bb7f46ca5e72eb7cbd6efdc62d57324998abb67eef1b",
+    "291feb36ef3e40529bc7b533e82b6d444be8f85a5e416f1b05482011886b960b",
+    "3e84ca8879ebd5b24299c29f6d4477c2abf2cdccf6f37a580471483f6794bc03"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "F9 72 07 1F 33 71 B7 98 C9 EB 60 EB 03 3A 95 D2 E8 06 00 00 00 49 F9 2E B2 ED 59 5B 72 07 75 95 7D E3 83 9A 24 81 C3 C7 FF FF FF EB 07 1A 2B AD F1 F7 E2 DD 83 3B 00 F9 EB 09 30 CC 2E 1A 0B 4A",
+   "samples": 21,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "2245f430fc2ab67b9187c96c42ef272e3361a1d6add401c18ec8e0e8473e1042",
+    "291cf177b17ba2dae62558417f9bb522a155c713e0343ce5350128e506316322",
+    "2e256a66acfb3a8432a14c7c6a5731352326468c506f5ee20d27de7590f0be44",
+    "45faf20c336a183606fd847eed4244639f400456ca4e15ac1ec93a6e6aad60e7",
+    "46774c66d0782c0cbb4d9d021495ec5fa811a2706a6d3ac61cbb783b918ed6f5"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 F0 40 00 8D BE 00 20 FF FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 19,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "03c2a6751895fc187607b39e042981b988ba72db60c00372f552fcee63a66fe6",
+    "18714e8a5ecc5eb40b5bc029e643bc349d4062d468c00915d3a5471c3a200541",
+    "27f94fb3a427cfbdf6c97b2f344e90de8f60a3e78c2e9f83a0ce2d9eba1ee639",
+    "3ed5d7e1d8f08bb55f5e3fa75aadf113d5d5908e5e8ffe2c1bedcc2224117374",
+    "4868b0d98fdc3f8d0bb5d9014da2323cb34093000c97ea1197942a740804c59f"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 C0 43 00 8D BE 00 50 FC FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 16,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "099cbf9f1d83f5ea59b132b13ee53c5df1a78468c1192531d4bba8361cafd37b",
+    "4d26de323be15ac2abf143c3f144f09f9ec89334b8c255864b26bed43cbbce6d",
+    "52445d2b9668866b1fe7bea5a848dfea1c4313c93734b80344b110e7193cfddd",
+    "7b01c54583e03d45aa5ad9f05881470d5fe845c212cf672e1353184feac87c94",
+    "8588b9b413de2a444606a91d1e70d8248771a7f4d72de6b9361f8fe377a0112c"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 80 CE 00 8D BE EB 8F 71 FF 57 89 E5 8D 9C 24 80 C1 FF FF 31 C0 50 39 DC 75 FB 46 46 53 68 ?? ?? C5 00 57 83 C3 04 53 68 ?? ?? 36 00 56 83 C3 04 53 50 C7 03 03 00 02 00 55 57 BF 00 00",
+   "samples": 16,
+   "fixedBytes": 60,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0c8d889bba69756ab0b1d8daedecda4eee20f8dff4d0f69eeecae459f555435a",
+    "0f0782cea01c7b6a441590c915cbc2bd926a57d47284851f14078de271f49bcf",
+    "1525fd7702fa7704e63e0b455b2d56ac7cad543dc911d4044202cdf798b65c23",
+    "1802fa6cef6799deb57fbb42cb634047f255f310458b6a63716bb9cbeb3ae8ff",
+    "2f393bd2c6801381eb8a2c78996ceef0355d4bc51d666769ab56ed3ffdef512b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 70 47 00 8D BE 00 A0 F8 FF",
+   "samples": 12,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "304e6545aa1319ac93f9bee37f764575d6064baa69148c433533449e99ccd590",
+    "307f745851fbed4211a752755781533442116256b6a413d3e3cecf6082b51e2d",
+    "3935335aeb85105c6203c915d07caf9097232cf0ca959cd6e6cb900770c02fae",
+    "3de9cf944e5b514c0b39bfe3c34fcb47801c2c7ae0f6bbf79bbb3a849f4d086c",
+    "491301a0df76ff0f8aa63cbdd971897d7788b0f6aa3a4b8a5e468027df293644"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 60 CE 00 8D BE EB AF 71 FF 57 89 E5 8D 9C 24 80 C1 FF FF 31 C0 50 39 DC 75 FB 46 46 53 68 ?? 03 C5 00 57 83 C3 04 53 68 ?? ?? 36 00 56 83 C3 04 53 50 C7 03 03 00 02 00 55 57 BF 00 00",
+   "samples": 11,
+   "fixedBytes": 61,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0a0b3d7c1be53671707153d5c0d24f966fe5952892836f0fd02c5fbf3eff660f",
+    "18f5626d1eaeeb2974cd1b40e61906dde066fc60f0388e61aae1305e9143712c",
+    "1c32ac56e8f9d490e49305adc30bdcb8343ad2d18b9ff8100940ae6d6e129038",
+    "21aa6f23743de09ac67dac0bd7767244e674760b5d82d22d744147222ad6cf28",
+    "2610a90206fc62d150006f26f527b36e06b634805f33bd6b7e0dd4c0864c3c16"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 80 41 00 8D BE 00 90 FE FF 57",
+   "samples": 10,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "008173f54adc2e78f4b3bbed0fdee9c2b775640d797e82855647f9783090bf29",
+    "10f7e2a8902b2e615732b04bc07f072fa15bf24c4ed845c67681225ca3a3d13c",
+    "152303a50905bcf1cd78cf03790436dc412b7023e9aa4e9d390abebab68d4f1b",
+    "25e9c0401616c9c60c2aa7230b1bfdaf3738c28e531c96924dacf10b577a2df6",
+    "2bb74f9945d5e8880d09d6c1dfe7d6cfecc6d3cb11f50f06eb3f959e2aa310a2"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 60 41 00 8D BE 00 B0 FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 10,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "74c805d30aafeb78852cdc7f1b684dfb9af624e9bbdcf6c1b67410c0948707a7",
+    "78fcd7a8cf0290e129e2f78cde359ca0871e9654c0eb1c0b59368b2b6a7a7a03",
+    "8668a358e72484e33ec7b65961cea7fd7d3118e9c89b99bd793aed4b093572f1",
+    "8a3402d8078a5c94f6763b754f751c4a3dd8fe83147f3eb917b2c56ac5439824",
+    "90b6487e63042f704f85f98bb308d0b5285334bc0758c7f807bc11bddc7faccc"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 AF 00 8D BE 00 80 90 FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 0B 75 28 8B 1E 83 EE FC",
+   "samples": 9,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01f09998e8b38ec1d8e39cd31529aca8545cb35e18863634725d7895f228e873",
+    "3fcb31d32cb8d7875b42ddca8e322b66bb0a303a3371fe50848f88c6bba3505b",
+    "a33d1c85b3df7e35f0330d36ee38aad69574fde8cf041d9c769038f8f09a888b",
+    "a8f2f4b5ef89f8112122facb106d0ca5465d7f1b26d530d07b0f4ad6b5519dc1",
+    "c1a73df493347bebe94d0821fa185260e8095e14e7c0fe83201bd33d0cccfbcb"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 80 ?? 00 8D BE 00 90 ?? FF 57",
+   "samples": 8,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "13506cb85c1cbe783a15547783cf398ecb13e5a79e57150165cac85a9e3aa4bd",
+    "7649aba38e44b290721aede14b1e05c42352ee5f9016e9d578364272cf5da7c1",
+    "7718ba68d0482e8b0f3799c0ae54d5d6cc5f355c79c08843fdd6b1cf0bd2fd89",
+    "89acca83411a1001841619786b8f381e7766208f341f714e2c946fd584747e1a",
+    "90c571b539c85471116871e9c7bf58b4e7cb30ca10eab2dd429488ea0952d7d0"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 10 42 00 8D BE 00 00 FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 8,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "039cff2f50bdd6f14b962fb041c6732ab1fff2ab9ff1cc001d42d3ce98717722",
+    "109be9113b981f1c5011fd57fac4c5b486caa933fbfeea9696ba9e4a16820870",
+    "120b4facce588d7a19d60cd9d81bfbcbfe3befe16433e45cb2d64c5024751f66",
+    "63cf48d1f67ecdff6d6d6a7196b1f7e527f494790315f98ba6bf32d178a501b5",
+    "9796cafc0231e59d2fda030156a982a22ec5984a9846ce7bc264eef94c99c137"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 70 45 00 8D BE EB 9F FA FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 8,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "375a400c1ddfc4b08682cb57246cb69554e25c33dd0961050e68169dd4f60b0b",
+    "516f39c5c3485abbf3bafdb5345d2bb7c77f95deb1f2dec08e826f83ed9aabce",
+    "8073904d434e134372a5f1df76ffda2534f46a5f8230576aab9b859a9837cb2c",
+    "9c8a7c4b82e6396ddbaae4b1211d14aeffff08638a5dc4b63efff779d79f5dc3",
+    "a616914f99e90df3eefaff052d70870859ba538e38f2665992972a5924ae9820"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 B0 41 00 8D BE 00 60 FE FF 57 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00",
+   "samples": 8,
+   "fixedBytes": 15,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "442b3bdab32f8cac30d34e0f4adab8ee2824427c8dceaeed70744c6f27207d17",
+    "6e855af127c7da144ffdbcfe09423d9dd3d4642f5e0a589000eca81f3ee1eb7d",
+    "8062e1e649cca853619912509d389a18e0402d0bf43a65ecb41db99c04b3e289",
+    "b4f4bde5bc8a609fc24d0fbf12aa1b61f051ba9241698183065cc8c6eae7459b",
+    "bc5fa6f1d77282a20fca5bc7932b0775afce73b84179730ffa7dd3c09c00470d"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 00 ?? 00 8D BE 00 10 ?? FF",
+   "samples": 7,
+   "fixedBytes": 10,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "136e5967d61e6760e597afeb1287e8d756ce61dfe7b6dbe4be7151cbed4f630e",
+    "1f75edebe763d0862c68a737d2566ecef3faac453e937e84ebb365dc84c2d6a4",
+    "295e6813ef6b1a7488dc4ab1f51836b098d777265d649b920545afd3f9740bab",
+    "3b73a572bcbad7ea240a06dc8f6149357e1faad68bcd30920796e8c5080162ba",
+    "6936e17fa2e04cb030e0fb75c4f6a4800099c0479cca5b0244dae148c21b0160"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 41 00 8D BE 00 80 FE FF 57",
+   "samples": 6,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "111eef594fd2d9ab0038bd795ff8cb622225a859626ec4deaf3df6a492d1cd7b",
+    "14860046a942176d6bcf9f48e8cfa370c729e5d56a1ae76f1d31aa5d5a77a651",
+    "5c965834bf833a435c262a4f13dee3aaacfee7c36fe3dc88c0673aad2a748b86",
+    "62c117fb6dca6dbabc261c75873f5f6d577c1c9a02c1264cb31ec4dcfc1413d8",
+    "cd77a0dda952b64c6927603bd43561d35abc376cb3d758a242e512bd7a0d8724"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 E0 41 00 8D BE 00 30 FE FF 57",
+   "samples": 6,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "325b7425904896c8dedba677b887cdda4c97ab927be37ca1be5dd181b8e0c7c5",
+    "3d6099f02b96ae0146711ed55056b9d369dfc22776049dce83559fdada54fb43",
+    "9300a5b2b7fc339fe7f693f97fb73512ffeb5b5ffc851de64883f0b58bec9d79",
+    "d59c14262dfba820689fc37608294326cd7293868cd6a5479b44d5e025abb91f",
+    "d9c8a4b199b90eef87ac896bbd562ca002551722ca73571080638cc99d80881f"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 B0 41 00 8D BE 00 60 FE FF 57",
+   "samples": 5,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "1a8d13b6895a1d64111d0162a1be4353d79de5a7fb3a9a0311224adbb6a8fe7f",
+    "54c319b476f597a6f7d464bb1d6f154a780ccb455a726517799f8bd53fa514d8",
+    "732d3f18c4bc29aafa17fb264c73a578c9d0329c06118910b34f677538f0e8e2",
+    "9962e8537058d98adea28bfea32bdec17f914dae331d32d48322e1a2daba7bcc",
+    "d8438c45c7f9e9e45a34a155e2fc07e673f5a7fa02e8609710338945dd6d314b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 10 41 00 8D BE 00 00 FF FF 57",
+   "samples": 5,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "084475d5310cf25308cf55301eb28236d42283eaeb56f54c57ffdfbc8bfee9af",
+    "510f69d58956b41fd9e320ea96ba5d0dfb83d80ba45b73ae9100b8623622dbd2",
+    "94fd6215ef16a04be5b8ad84f3a4d440ed1ca8302663e81e5e60315c8ba6f5ef",
+    "b9d27dfe415fdf20b27f6f2f0dca6cd26dd979e7567b8ca77f43dc4f2021f918",
+    "e3a9e8cb0bef17d1b7ada101ccd0ca393de9beeb57baffd24ce015abd8ee8de3"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 ?? 00 8D BE 00 70 ?? FF 57",
+   "samples": 5,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "1b540241a05bf0b252df2c3003fe8476d2429dc861570cc128678cbf6d192c22",
+    "d1d04d4a486ab630b9acefa3e5c2b55f27d2222e72091d56b6c0bc8c95a8665c",
+    "d9e2a321a2fbbf0cbc1a902204ff073cb8a2abbd43d80a343e0cc3871f46567d",
+    "e60eda95e0efad497ca940d80719ae6bd6ec6006c962c3546e29287825afb635",
+    "efbd994afe64a1237ad7cee06334ec0e3e1161a6983340f5876383b29a3420db"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 70 ?? 00 8D BE 00 A0 ?? FF",
+   "samples": 5,
+   "fixedBytes": 10,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "4d05a56c0a54bd733c1db88865123711daed9beeb9d6b6dac03075ce271c5977",
+    "5bd1241a4d876929cebe3bd39424f0f75c7e471300df869d31f3bab33da75f74",
+    "79cf6a54779d8d9b004126b96fb728b74e166ffdbc6458987de43a10d60169de",
+    "d2c8d4ebeda7a6d894e0ea9967c91f1ffa8d92a8c60f11dabcb3194fbed6b810",
+    "d7c3c6155e61d9bf7136b2ff817441426d45dc5f21a48bc50759539f4aed103b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 50 ?? 00 8D BE 00 C0 ?? FF 57",
+   "samples": 5,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "19d0f3d5b522b9f85fec682b2f3e24e97b755e46fc8ec1586871bcfe614bd2f3",
+    "c938c65ebfff1a3527a3380561743f5c4b89f6fa9d662d8d852418a30f18efa4",
+    "cef6a77beb972b6d81211d46072a4f727d95aa6327e0d622b012cd1c76c7f44b",
+    "d3b40c56924e4eafbd10c3393e29258f905872f7cb50fcbf6e1b711bceb1832b",
+    "e698bfb1933c9ad3187d39d4ffefe2ed414d1da8e7829ed5bb4becc6fa80aefa"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 20 ?? 00 8D BE 00 F0 ?? FF 57",
+   "samples": 5,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "4d2997986694ab43444e28097e2cceaea7bc18f96c2cd304fced9af18a1c0c80",
+    "9d10130db7fdc8ce4aa92886913ee198130ce674d889a2cb8ef3ae193c301cdd",
+    "aa5276055a963f4c338894f8302d3ec998d0ed76763beaea653a02051be74e3f",
+    "b078016f501d43306fd3be2541aabcfb0298c5b98033946fb55159a83db0dc48",
+    "dcf97275a01bf61d809800f86e32a3bba926fc3277663bbd19f16f5e8743ded2"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 10 ?? 00 8D BE 00 00 ?? FF",
+   "samples": 5,
+   "fixedBytes": 10,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "265ecbff9eef93c047468a506129f45b02006916a3ec96dc7f271f905f173eb6",
+    "63634c32b9b4f28b600de543b5d703a7b6b8c838c78cbf2a4f7dee2ed51df8ae",
+    "6674baeafef65afb8d1eced73ee963b399765180df03d3fd934bd6d3797ca41d",
+    "b0e4cc037b0963e67f26a707a25d370f9f19f08ffbdc1967df03df28f9ab545d",
+    "e985b8dedd60811780f7c444b339d51c111461f55f72efe2a89a79d0b37c6d4e"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 60 ?? ?? 8D BE 00 B0 ?? FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 ?? 75 ?? 8B 1E 83 EE FC",
+   "samples": 5,
+   "fixedBytes": 59,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "2070cec2621375f8505a1f7d114354a682095e54a976b0ad201fcf782a03b4ab",
+    "4f7d4ea07a30a75325463b12a4010591b5c0c23f5ba9ef2166f17d861c4c5017",
+    "951d2ccbddf9bf594b2e6a2eee166e605c14ff7424f7eafd9dfb726901dcfbe1",
+    "b3305e1e9307a26da95d45a02e44799864eaebff0ddf3169ea17683625888d8f",
+    "e375dae0511d02dfacf03700d18bffe77c3879eb8b112988cf14d6448c333710"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 90 41 00 8D BE 00 80 FE FF C7 87 08 C7 01 00 B4 84 08 09 57 83 CD FF EB 0E 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0370a533b279f8e7a4b20ed91d55941de1bd6bd6fc33cf22c4af917e7b4797f1",
+    "08624368815bf7d77c6c6b957e8ebb2272293914f102052df404823e2f1b5de2",
+    "6686c4f20e89ec114618d5ecd5f8ab0e6ac9f2e19799af3f065376b7d44c0659",
+    "7cc94621a3badca281f250960a005b91bbf5714c5c812a92594cf40a7af5c6f9",
+    "af890da28191ed81d6b69a2a47e5f8cc8e630349a3309f14f0b7811f688c92fd"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 40 42 00 8D BE 00 D0 FD FF",
+   "samples": 5,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "2adb289933f3adfb1d9def2f1c66172eacf874723207ba8bbde3dad031496cb3",
+    "54616acafe94197740d5670d2ccdb6f31eafc7dd5a8aabb15375243a2e4e38d3",
+    "8880b1d5df66febe790d4b1682d4dcec7614369702056dc21dd3c6c8e6d6a6d8",
+    "e87ec6bd308c46392e3c0ae04f47ef05a085baadd7727899977b4287fc823ff1",
+    "f04cd340af2945b1af47cd9a06e758b75621aea6b63d33b40bdb5a32d124c497"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 41 00 8D BE 00 70 FE FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 EF 75 09 8B 1E 83 EE FC",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "00da800878e50a6eef8ccb36062dad8055e56b5828e8070ca4cbbd613861ab6f",
+    "39baa5ee6b790170bc69f13586dd15246cc34f50727a12e441330c46edbef8e4",
+    "642120ad053dbbdd348c8dc118dcc13e061eee6682dfd0849664bc6601146b6e",
+    "ac4d3ac555343404e4a06d0a413f0d5f912af67f380ba2efb072015f35bdcdda",
+    "e86925c8737784ca64d9173330760b8730451331035ff220f3bf553054b16648"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 00 41 00 8D BE 00 10 FF FF 57",
+   "samples": 4,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "83c4b80aaf6f63771e600519f65607ac1d3121225030eb2eeda3b5005a59c473",
+    "8b25872584dc95d1623bc51bc69b0314bb7a816d4407e6eea7f1e11d9577394a",
+    "d0e96358418b2723914ae43ab8067626d619fe8c148fbf81b4108a63932893ad",
+    "fc250dd5c10e459b8933598155c5fcf595af5ff2a678879f8398c722057ddc7d"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 30 ?? 00 8D BE 00 E0 ?? FF 57",
+   "samples": 4,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0dfa8925ce9512d963aced01b61c75eea011c8d2a7ec283af874b1c1ccd9489b",
+    "4ef65547b991d632c9e495baf02be6fc1dd21e688c2669ac365825e6f21635f8",
+    "d7861575bad24724f0c853bf795866e0bdac0792295542a635d55e08e76e4567",
+    "f376318e13ea24ee55d0312a3556c02bdad34cd02f321d35b052a52fb068ce19"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 E0 49 00 8D BE 00 30 F6 FF",
+   "samples": 4,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0646e8330019e9072e577c18806b5d372f5aa950f917205177187d4cf924f8e6",
+    "142f4cf4d3bfdb166dc985b290dfcd16f64518afd24dd63701e2428633179dee",
+    "db05dfbda9a115639808c08e429161f2554ab0fda8531fdc2e90e9fcf0bf67f5",
+    "e0c84872ab95818daf300bf39e8cb4d3122bb915583dcac0cbcd2e48022c45a6"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 00 47 00 8D BE 00 10 F9 FF 57",
+   "samples": 4,
+   "fixedBytes": 13,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "40e33b1f07f726b564a42cafca266ec3e539294a039a428e5627d281bff61b1c",
+    "b69a35638171776522ea21275107de03cd8cb353bab6ff584d7c43eee6b99b63",
+    "ccb0aaee70161a3a7d6a47d1c9290dd84768b24918d528b605220f40e362d907",
+    "d9f2ab4f88231d31af494adefb74cf18256cb6ca49844995380606591ddc8c65"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 F4 76 40 00 E8 F0 FF FF FF 00 00 00 00 00 00 30 00 00 00 40 00 00 00 38 00 00 00 18 D7 B8 1F 46 8D 6D 4C B2 CD DC FE 2F F7 51 6B 00 00 00 00 00 00 01 00 00 00 6E 64 20 53 65 74 B9 A4 B3 CC",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1e3312bd253af990f40ddc8d857b7042db2aea6e721d2dbac17562d32a423a3b",
+    "4f88cabf464d17e39c6ca9360f015ceb3f3051a79f94a3a7b00b1378958bbb09",
+    "ce8715cb07b34c3c66918b23d6f86dde4b9edd39b4cfd51fa4f8ce450fbced86",
+    "fc980a124dcdfe43c05fa28c819be9e36fede8e199d1964ef3010dc1ac27efcf"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 30 41 00 8D BE 00 E0 FE FF 57 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00",
+   "samples": 4,
+   "fixedBytes": 15,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "160b466b4b6f020cb4f77da581ee981fdaf6439fef38a83fbcd4e25f99219abc",
+    "19440d2263f4705ca92614fd9cf2c8d7a84141662a34e7d353cf0e0964c063a6",
+    "9e7564cc76d7310df518823cd12746a7b40e0533c85ead6edc7855813bd4a30b",
+    "e159609ed57040acf2151bbaea1a36da014f5126a2daab2124363c0775d6b25b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 AF 00 8D BE 00 70 90 FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 0B 75 28 8B 1E 83 EE FC",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0e62ace894f471eaede51c9912da65cff3b675a50a2f44ca7fa1b958c4f27e32",
+    "21cef33bc29a13b737a06114be160add1cd51d1db8ffabf5b2164f69a4a92a25",
+    "8fc58cede15df49c79a4fb389c6983add495ecf0bb318f43a0d058ccbac56366",
+    "bfc1ce7e9e7a8abd587ffa24c3c4e2559728cdf2ad2bdefe2ca319d580efbd5d"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 40 41 00 8D BE 00 D0 FE FF 57",
+   "samples": 3,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "4ded27d2ce0b20db98ce7974f7a264749ad2aeee435dba66a138eb81e265b25d",
+    "7baf52f7125c0ac0641aec4b16ffea5d24b1c458e83da44b32cef6f668bc78d4",
+    "c81b38c399f1b08473413de4f647e3493eae0d595cdca5e6a31c3aefe3a90b70"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 D0 42 00 8D BE 00 40 FD FF 57",
+   "samples": 3,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "24327f557dfaa8de29016bed0675b1239b605123e8915114ca862ad6c406db24",
+    "6e0b5dbe5c0c1772414672707cbb23d63e370ae0d1d3d925a3c7936dc15687b8",
+    "fc61968e888488f1bbfb8fed05a9c46ae72d0b21f55e1da90b5563173f4dbb50"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 40 46 00 8D BE 00 D0 F9 FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 0B 75 28 8B 1E 83 EE FC",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "373a262b1c65afe8d0119e229215277939470f6633fc6a16913f0caedaed2fc7",
+    "8e0ea3933e03d726c754eab6577bb8bada68dd029810b2e34ecf3c898a7a9829",
+    "cf0d9bb1efa483e2acefbbcaddca3d89af08490f723e5670337257833370bc98"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 40 42 00 8D BE 00 D0 FD FF 57",
+   "samples": 3,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "424092ddd2bfecab1c4731d4932799155fb2ad7bf6d12470c3262e10f519af34",
+    "7a0a919fb24a626c22ad38dd5ae232eb6e6c53bd2c0c6f2ed9d73e9f8672a394",
+    "ee370cfdcf1b652fa334864599fc5487a750f7b1c3a241c621282c4b9e392b7f"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 50 41 00 8D BE 00 C0 FE FF 57",
+   "samples": 3,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "11be07f871f2b7bac1b4259bb76491a91c0aab3fd7414626ae8f91cb5d536a06",
+    "4f27a91559a167f4d41fdd77f261999616cc519ab159231447c766e89f45d881",
+    "9d0856ef9b1fbd3697c0ecc256909bed8647e01de6bb41878051790085b78a9d"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 C0 41 00 8D BE 00 50 FE FF 57",
+   "samples": 3,
+   "fixedBytes": 13,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "32d789e9c59adab3197f827095fba91bd0a3871ca7120ff458988ff1fda4a2d3",
+    "7a6b235475f541a674cb896f2d622190f73a1a35ac146ca35cbe5a3411c7afa9",
+    "d5e6fe407ae9ebac79c903f9e2b217ce02394d3e2fdc3773b709372a948b119c"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 E0 40 00 8D BE 00 30 FF FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 EF 75 09 8B 1E 83 EE FC",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "19b191c4f4361e4191dd5c50173dcf2de17358ebc76616f1f9be5af8c825247f",
+    "a48e4281b15d322ea6354f0cff7bb031dae9f59de96de4c9d93f754ea5d093be",
+    "e81962ed291f6d62a5f0c54737b46a3cfca36ae4960b8bd926910b38790c250e"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 30 41 00 8D BE 00 E0 FE FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "2cfd91e46ea16674f8c5dd983d15986c4623712718799c1f2a5c381051abd55a",
+    "83ff4cbe861cea815c2b30e49dbc30cf66a981995e3a69efbcbcbf8f41b37faf",
+    "e35b805c3101fec44e163bc5f7905fdbd9904de67bd12e04970a926c01b99e1e"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 B0 ?? 00 8D BE 00 60 ?? FF",
+   "samples": 3,
+   "fixedBytes": 10,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "22e4802fe5a103cdb885e7591ee16be62bae4e8e24a4ab2ef71cc3925f226395",
+    "ac329f34b0f8350f635fb5818227eefed9e94204937b802c7fd0963ec8b4b99e",
+    "cd34c5fe6436184939926032822fa112068ce77614c026e4089fd6d46a7a9f0b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 E0 ?? 00 8D BE 00 30 ?? FF 57",
+   "samples": 3,
+   "fixedBytes": 11,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0cdbc6236839c96a6758e0b15fd159fb56d0121a5ba2603e0b199f67352659f7",
+    "251907ff5d41f7e1881a76f9df0f52f38828ce06fb250905a43fd460b288af67",
+    "e38106c6173c571c14f452680fd44a58b788e5caf30dbf41d3f4bf03a56fcc05"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 D0 ?? 00 8D BE 00 40 ?? FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 ?? 75 ?? 8B 1E 83 EE FC",
+   "samples": 3,
+   "fixedBytes": 60,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "12eaf75b8a182f8746b49695387e78c677634d8471068f345e09607c7305d28f",
+    "182b0f105059acf73f1c4412910f565d06504c91313cae2ce20aa551824375ca",
+    "e20190386ab6607968608da14793974b0745c94432d5eaf40270ecc282d9ba21"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "90 61 BE 00 D0 40 00 8D BE 00 40 FF FF 57 89 E5 8D 9C 24 80 C1 FF FF 31 C0 50 39 DC 75 FB 46 46 53 68 BA 86 02 00 57 83 C3 04 53 68 E6 DF 01 00 56 83 C3 04 53 50 C7 03 03 00 02 00 90 90 90 90",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "2df568145675373faf0d11c35884be3e380e56f14e22f776907e63fad09656d2",
+    "499a4b5fbe1ebdeb0d235bbeddc61c0d7049862786dc93e025f8b70e4853f93b",
+    "ae22dca9eb28c0f3de2c5bbb666bff8a2df95c2cd6375b17946aa0926ccb4544"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 20 4A 00 8D BE 00 F0 F5 FF C7 87 F4 ?? ?? 00 ?? ?? ?? ?? 57 83 CD FF EB 0E 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE",
+   "samples": 3,
+   "fixedBytes": 58,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "05024bebd1cbfc2f9316ae8712246d9dbc323c02ce18fde126b68e34a8f2e9bc",
+    "05220d3a30693021f0740dcb86561588dc2d921a668af15414b58cfeab4e04a2",
+    "ae3e406993246a6f0c6902e937a873d565189b73761dd385a2cdce83e1fc36cf"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 B0 40 00 8D BE EB 5F FF FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "26a65e98826d0debb449b74947c7924f18201610cdf7c9fd6bf641058b870c27",
+    "50982f7885e94dd691734177275725c340f30b3c9828e2cd91e63f137f438e0b",
+    "790b431c35dc39dc32413f7b4d3774142acfa2b6e49d1036fa72f6b7a62b589b"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 60 48 00 8D BE 00 B0 F7 FF",
+   "samples": 3,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "36da9753bb9231fd5ee5c5c020902469eb6f5b01c62497dcfa96329b2e14287a",
+    "71e66ad8199635aa74d970d7ddb770a206947db70984fe937150bd6e3d70f0e5",
+    "b6c074f40cd45cef723c8da7129923402ad56398bd05eeb9f9a50d9991278b85"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 A0 40 00 8D BE 00 70 FF FF 57 83 CD FF EB 10 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "5a75a08456f7a05b5cf256c5127ea63f7e17cefaa129b53bb699fb3be3679db3",
+    "acee47295a8c0acf2355e3020113d794909cf4eb13f407be17a7e0713e9fa26c",
+    "ce905fb1eeae7f2fdc4de8aa233f235f79221953a3972f91098085f7f1642c59"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 50 47 00 8D BE 00 C0 F8 FF",
+   "samples": 3,
+   "fixedBytes": 12,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "146856560590ec6f2434f34fe94b4dd5de0d7ed700cdaccc15663db1fbc8c4aa",
+    "554ba683b110357b2a5805bfa8be67e94b1f58b7029f393c8c2d52d2fa21e3d0",
+    "f14719fe6920cfed4990356735ce75e364fa2e83d7f88d69d4f18ee345f857fa"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 15 E0 42 00 8D BE EB 2F FD FF 8D 87 48 80 03 00 FF 30 C7 00 D8 58 D8 8D 50 57 83 CD FF EB 11 90 90 90 90 90 90 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1406bd4f5333649c0b8acebd9f42f64f99f8dde4edc08f8e2591ac93ba626441",
+    "301d7cd1cdef67aa3a776f77136a40edc0cb240c3906df68a8bee6bbcacd76d1",
+    "6a7078ee64600f131a4e8f9bbcdcfa73e12886e775fc9feb854d76852c302448"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 10 47 00 8D BE 00 00 F9 FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 0B 75 28 8B 1E 83 EE FC",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1126e257d7b7bf37e600045dba952cffd31b4d3329846dae125ff4c960514151",
+    "768cdb9caff209b703e64fd72753a5f7533b0cf82b82a4ff3e9deb7f2f0a8586",
+    "91568556bd691a0b1956ee265100c34af0231cb5ec37b55888e8901bb9dfadbb"
+   ]
+  },
+  {
+   "name": "UPX",
+   "kind": "packer",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "60 BE 00 20 47 00 8D BE 00 F0 F8 FF 57 EB 0B 90 8A 06 46 88 07 47 01 DB 75 07 8B 1E 83 EE FC 11 DB 72 ED B8 01 00 00 00 01 DB 75 07 8B 1E 83 EE FC 11 DB 11 C0 01 DB 73 0B 75 28 8B 1E 83 EE FC",
+   "samples": 3,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "3f1dde6f1ace3e5c4114ec7dd7d83fc81ee4c35d9f420e85aa18b17bbe4ced59",
+    "6a025a5a39be11a4304f2f2dd3ba3cc3869fdccff7033e201c03ec6c52469ebb",
+    "83ff9a2e0f142e53e40f56ccf72c60d8e91e40d986054baf457d1ee2b1391342"
+   ]
+  },
+  {
+   "name": "VB.NET",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "FF 25 00 20 40 00 41 00 42 00 43 00 44 00 45 00 46 00 47 00 48 00 49 00 4A 00 4B 00 4C 00 4D 00 4E 00 4F 00 50 00 51 00 52 00 53 00 54 00 55 00 56 00 57 00 58 00 59 00 5A 00 61 00 62 00 63 00",
+   "samples": 12,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "034b8adea4ddcae055c94f0d0af361bb2e5dbe02047db9371fe0d2c189adcdef",
+    "076ff4f8a53779fff8c12e4447c1f57a7ef651768a84da9d87d9cce62ef30407",
+    "0901de39960b39d06ff200004196c1a13d534eb6eb25273c9ee630b29dec10cc",
+    "0bec6071e5185a2b3ffc0656e33da316380c56c12e807da02c28f4acad4a2fce",
+    "0bf86ccb0239ad32d394e11c0d94337d0771bff7b37a4cfdfb52b37d0fd42865"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 14 26 40 00 E8 F0 FF FF FF 00 00 00 00 00 00 30 00 00 00 40 00 00 00 00 00 00 00 4E B4 3D E7 45 28 A1 4A BE D0 E1 02 FE 51 DB 24 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 43 4D 44 56",
+   "samples": 455,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "003c1dec14527461603884a0ab0b7549c6cf459b55b7b1dd6a60335f088c420c",
+    "017d6edf97038feb68ddd3c3458dcab8e0bc1314b99273d107434ad9495bb3b7",
+    "025bf530c8ca27652a0e76ead8e2c5643c821d921183b00e7c69130eaeb99299",
+    "03a7cbf0b8511de82f56c28b65b7c5de6a3ba8ea544d24f9c07f0605b2f60bde",
+    "061c53dfa115ce2e23890e3de7a2fb0b698c75e7d71d6aee816a7e96bdf01e74"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 E4 91 42 00 E8 EE FF FF FF 00 00 00 00 00 00 30 00 00 00 38 00 00 00 00 00 00 00 A6 E2 7E FB 9B 6F 53 4D A2 8A D5 4A FF 58 0B 16 00 00 00 00 00 00 01 00 00 00 00 00 48 00 FD 07 56 62 31 00",
+   "samples": 32,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "006930fec09d5f38ae0c6a6871c3f420f1db07238f979a4a2ebe00334970f0ee",
+    "03316035d8aad742e7faa899f65a525897334b7e808f1b72f4dfc66767e76113",
+    "07418af361680b9dc4e9a44f78ba2242744fb2efc905bd70b214d10e664dcb5e",
+    "131e5430b699fabae85e48950c1ffe738b2b76a3392dbf9640def2d27c296565",
+    "19114256ee386bfa5e98a0eac64356807ae8463cd6c0191ad46c8d71a5a6c4c3"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 7C 22 40 00 E8 F0 FF FF FF 00 00 00 00 00 00 30 00 00 00 60 00 00 00 40 00 00 00 19 0F E7 FC 81 ED BF 46 AA C5 77 61 1A FE 7D 74 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 50 72 6F 6A",
+   "samples": 31,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "022490ca651da1bb972e9be557e66dc79db0907a566f69b13bd770c49312cef2",
+    "08f848ca7035f41955c93e0cb6adbe87da9638b5771ac96458dd63381d5f0238",
+    "0ec69fffba4d20a092b3f66f96d9b636f7ae5921914aa284c934540a08119296",
+    "124774f68bc95890453c41224fc1b05eb0b8de2c305eaa1fa0bfe71fa7ffdeca",
+    "13c893183d8be89e9608ed225a34bb87dbaef65b9b5e81050c7f78c8bb99ee05"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 DC 3A 40 00 E8 EE FF FF FF 00 00 48 00 00 00 30 00 00 00 40 00 00 00 00 00 00 00 57 08 7A C5 86 1A F4 47 A8 FB 94 FD 7A FD 93 F4 00 00 00 00 00 00 01 00 00 00 66 CF 11 B7 0C 00 50 72 6F 6A",
+   "samples": 17,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "05d51a8e293575278a5404f36cf19b36dd98e9e13f4322dce48663ab4f7c75ee",
+    "0b83bcd1cc5be7e12f6213c6b7e8f0c6405c876eebc709716d26dc667042c2a1",
+    "0e00fe4be711fafe55e29783cc98a6f14b34f3018fc6c8aa48b62a579a04316e",
+    "1323c95a7089fa8a9b39faf074baff2a97a427a8d8db124f40b1ac2af2e84bff",
+    "1c89cf89cbf25b47dd9a841473951ab032e88f696e32f84b00cff4482a2eea23"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 C0 91 42 00 E8 F0 FF FF FF CD 00 00 00 00 00 30 00 00 00 38 00 00 00 00 00 00 00 8D E0 67 24 A0 97 95 47 9C E9 94 7E CC 65 3B C4 00 00 00 00 00 00 01 00 00 00 00 00 88 D8 35 00 56 01 31 00",
+   "samples": 13,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "100a0b7be1f5fa58fea6b7c28b2ce18a5f179664be7f41e3c672d7ae394223b2",
+    "1b546adeb0fbde241b85701bd096f7d1542bd1daf2a9ce2101d4eb6fdc04397a",
+    "37f5cefc1157e4fbd0ce035d87da2e35a5dff7ea9572c690ef674efaf781b7cd",
+    "4f601e851a08c87dee60f01f4b50b381bbefcccf0674c7194eea328f19dc0863",
+    "7d9fbb22578cdd43e6c089b66cbe4eb704a6380a4b53b24ebb2493e177bf0d32"
+   ]
+  },
+  {
+   "name": "Visual Basic",
+   "kind": "compiler",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "68 B8 32 40 00 E8 F0 FF FF FF 00 00 48 00 00 00 30 00 00 00 40 00 00 00 38 00 00 00 DF D2 79 6B 6C 7D 11 45 BB 69 A1 89 DF 9A 6A C2 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 56 69 73 74",
+   "samples": 12,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0046bd7fcac157a26760233005eb69becf1b5bdcf864da87c2009518d9d84f23",
+    "0076ddaac89c4adec2d75ecf27ca7fa814797961e792539cc9153184d7e07b53",
+    "00fe92531b7d72deac41ce269e3346a4dfb76f1381d8204dbce1bc5b716b24f5",
+    "031686b7dba272ea9338049bf9687911db11a954c9cb34799437c6d8a4b292b9",
+    "043e9c0e34b2bc276a58e6a9891b654eb776693daccb845c1cb2256c3ae51a1a"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "55 48 89 E5 48 83 EC 20 48 8B 05 91 ?? 19 00 C7 00 00 00 00 00 E8 66 FD FF FF 90 90 48 83 C4 20 5D C3 66 66 2E 0F 1F 84 00 00 00 00 00 0F 1F 00 55 48 89 E5 48 83 EC 20 E8 ?? ?? 13 00 48 83 F8",
+   "samples": 19,
+   "fixedBytes": 61,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "033a8b8348f130381e6eaa842e7710a5abd2b64fb1b367a42566645e7abcff55",
+    "0fcebbdd5cf711270707f7c15081c410909cf4a2971d4765bfafd3f2a9ee5925",
+    "15c11169c01711cbbbf44a78518d302f476051bb3342581780ed56cfcc64dba9",
+    "178e3df349f467280b6dc13a1ed3e329a54ea2d5e9bf1555b2f2797c07dbc115",
+    "3d345263cd37e94cadfdde02e030cb5ac47f4dd2063abd97188f2cd5caf54911"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "55 48 89 E5 48 83 EC 20 48 8B 05 C1 ?? ?? 00 C7 00 01 00 00 00 E8 96 FD FF FF 90 90 48 83 C4 20 5D C3 66 66 2E 0F 1F 84 00 00 00 00 00 0F 1F 00 55 48 89 E5 48 83 EC 20 48 8B 05 91 ?? ?? 00 C7",
+   "samples": 14,
+   "fixedBytes": 60,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "02f4f05b9697d1cbef49f3fd7ab92f99abd0e64f595eb533e286cadb635d95b3",
+    "0f9edac8d410a072446bb0e0215a7903a9e48f1461638dbacfaafab617aa767b",
+    "2192c93a115a2e207bb1357ad2a1221a7c9f2c09772aa4ff37840fc60356774e",
+    "21cd4c92d96f53590d8fec24796cdb7c24e47cac65dbaf003032d09ea4941464",
+    "357a218a761ff87a30e5ac590cb36b51bf1fae5ee7d0a408b84523c576924f50"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "9C 50 48 C7 C0 BB 8E E2 22 48 35 BB 8E E2 22 58 9D E9 EA DF FF FF AC BA 02 95 28 99 94 4A 78 92 1C 0B 72 74 EF 4A E9 35 91 34 D2 C7 AA D7 67 DC E0 C5 E0 BB 2E C6 D5 B8 FC 9C 12 C3 AA 2F AF AD",
+   "samples": 7,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01f6c028c823c452f349d7d5144d3586bba353d54d6f19383b4b5edc518671fd",
+    "136683e8a1d630ba4e14bb2d2beb09a4d962571b65660364f4bacc2154bf1c94",
+    "559d407c3f063817941361827035b10f1719b31c8d6bb38dffb28a05e13ad3d1",
+    "8e35dc937a44704730bbd054411470b396fab897276d837b330205c53dba4374",
+    "a03af53b81c519031d6b779ef17d30d5e00b74db677a674c9a8eebc36e3ac17a"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "9C 50 53 48 89 C0 48 89 DB 5B 58 9D E9 27 63 D4 FF 90 51 79 31 47 38 42 30 44 33 43 32 45 34 46 35 41 36 42 37 43 38 44 39 45 30 46 31 41 32 42 33 43 21 7D 92 E5 1B F5 7B CB 74 F5 08 EC 37 A2",
+   "samples": 6,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "3b5b4f1c22da7db0fc264e31e05c095fdd864248d307bc1498f0b3925ebeed13",
+    "70de97b479d64a3306f58b7a7172a5d73d6772e34132592a11efbfcf1b401bb5",
+    "8f03709869cdde70d5e4824885a54724038ec17fc924279ecf948e8952bd19d4",
+    "95acb02c1e00c8fd6c08dd62c15f5805ad5a53e601550f32887cc233d256a443",
+    "e0582b7b363ae1476816c0677fb3bab4bd4e1df32d357b95be251ef49f559e75"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 48 8B 05 C5 ED 1F 00 C7 00 00 00 00 00 E8 9A FC FF FF 90 90 48 83 C4 28 C3 0F 1F 00 48 83 EC 28 E8 B7 1C 1C 00 48 85 C0 0F 94 C0 0F B6 C0 F7 D8 48 83 C4 28 C3 90 90 90 90 90 90 90",
+   "samples": 6,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "0ae4447d755593ee1931170d4187a07a29bf0690179acc39b7400a4c65cd07c5",
+    "14b711bd51096796ac6b38c30e3cced197831092956a4c6ff8d1f5ebb4432212",
+    "ca02f60942a43d8f8b973baa3231df1f8c26328750baa2ed8d4cf07335084ebb",
+    "ec4ba1d570601eaa1474ab7cfffafcff218a717e44e8d2d22ed0573676b0463e",
+    "ffca6aa96572743200f9f0040a3e435766f6d7c15d6a4c72045a0cbb4db72eb4"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "55 48 89 E5 48 83 EC 20 48 8B 05 81 14 1A 00 C7 00 01 00 00 00 E8 96 FD FF FF 90 90 48 83 C4 20 5D C3 66 66 2E 0F 1F 84 00 00 00 00 00 0F 1F 00 55 48 89 E5 48 83 EC 20 48 8B 05 51 14 1A 00 C7",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "1079cad20df98e55834ccd8fd7abc946d5474e5e8bfcad3e7353101388799afc",
+    "246b7a7cea309ef442480956fb8f1ae7b3f9941667546980e7e65a4e879abf35",
+    "45362c5ee4d472f8a517520f9bce5202ec83f2251d3fbee75b6e34c06d94f71a",
+    "a6bb25f742c9f7722d9f05e98994aa94600560bef6d1513410be96474717fdc8"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "9C 66 89 0C 24 66 89 2C 24 C6 04 24 1F C7 04 24 F6 54 89 96 E8 3B 4B FE FF E8 3A 7F FF FF E9 35 AC FF FF FF 34 24 E8 78 55 FE FF 95 E6 1E D1 AD 34 F0 2A D5 10 CD 54 13 EC 26 26 59 6D 40 77 08",
+   "samples": 25,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "07d8e72071774d548a626de330ff05e449741ccf458fa8ca5a13e058b772edd1",
+    "0b990b109d16665b59505815fa650cfa6d28a1eb84d87f018125e0a95d3e238f",
+    "0f404bd83555b609e648aa8f921a9d32531f37f606b132329e8db61924457148",
+    "1ea7ac17dec963e80fe3fbb6505755db3c2bad7179f105b7f95131d02eeea8ea",
+    "455f7569bc11bf00d18d93fcb8f936d7f146e4661d92d6e4b72e00816d02bc10"
+   ]
+  },
+  {
+   "name": "VMProtect",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "9C 9C C7 44 24 04 EB B0 B1 7B C6 04 24 B9 9C 60 C7 44 24 24 C7 75 8A 0F FF 34 24 68 EA E3 CC B7 68 99 9F 26 16 8D 64 24 30 E9 75 63 00 00 60 9F 58 89 74 24 18 8D 86 AF 64 6E 47 89 7C 24 14 E9",
+   "samples": 4,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "189e0498088f5802decb63a462b4f622b59e28392ca6e5811b129c8d7f4a4d69",
+    "36dff6a06acb86398f7d28d4380503b92faf74e95a470c1c86f90874e85be089",
+    "5775d4f26201899d502d674ee4b5c4314e77c3f6f48389c59aade1720c0b857b",
+    "87c8cb6b44af4f7a5f83179b9c9e2fafeb8110e35b51d045eb14bbde5bc4eed4"
+   ]
+  },
+  {
+   "name": "WinRAR",
+   "kind": "sfx",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 CB 05 00 00 48 83 C4 28 E9 7A FE FF FF CC CC 48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 10 33 C0 33 C9 0F A2 81 F1 6E 74 65 6C 81 F2 69 6E 65 49 0B D1 8B E8 B8 01",
+   "samples": 6,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "34b78a64d76e3d03455fa25dda4292eea59dea145f0c3f2c2addcb7380ff988b",
+    "6e1d093b8ba3c65621874ead0f611ef6f7ad60d150510fe274f6426fcf3998b7",
+    "82af3ea370987b1a2634d3d3e39d5ef4c744b10ea6b354d1f4791606826aebd3",
+    "8f309a34a73ea2947ea6bfa186933439a1c385be8ad8452ead87dfb31781f63e",
+    "9d2519c26fc99039bf0d22af806baac93048dedbd557a275cb19478e886d63ff"
+   ]
+  },
+  {
+   "name": "WinRAR",
+   "kind": "sfx",
+   "arch": "x64",
+   "epOnly": true,
+   "pattern": "48 83 EC 28 E8 E3 04 00 00 48 83 C4 28 E9 7A FE FF FF CC CC 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 4D 8B 51 38 48 8B F2 4D 8B F0 48 8B E9 49 8B D1 48 8B CE",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "03575d5232dd841c5c94238c6666ea30272e0826c466dba22a4c2445188dba58",
+    "123e49136ab868879c1bfec4505bd9d43ff0fe54d65e7fdc0241538a4394d4bb",
+    "2503ccdee2ee3875253988170dd2e69601775a9feb68bf6a84c7cc3067fa9d31",
+    "2625b0603a45446b2bfbd99adf4c36af97ee7d8d46961add7c03331645f69e2d",
+    "c586a78f44ab54a9a7e16a87256dab876124f71c98edeccb6f24f0befc5e39b6"
+   ]
+  },
+  {
+   "name": "WinRAR",
+   "kind": "sfx",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 5A 04 00 00 E9 8E FE FF FF 3B 0D ?? ?? 43 00 F2 75 02 F2 C3 F2 E9 ?? 05 00 00 83 61 04 00 8B C1 83 61 08 00 C7 41 04 ?? ?? 43 00 C7 01 ?? ?? 43 00 C3 55 8B EC 56 FF 75 08 8B F1 E8 ?? ?? FF",
+   "samples": 7,
+   "fixedBytes": 55,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "01d06f60795cc63acabaa25c87909e436a7160a172e59c22f341ebad725998b2",
+    "0418e3df48284da14ab4d183c6d5d6ec3f37e3bd2b7be5439840d8409e620c32",
+    "052b9d39fc2e8571f1b8319a832d3ab9ee066b19c037900d3e1ab29f5616621d",
+    "0dea8bae5ab19f84a596f05732d91b60a1fa93cae6dfbbc1166d127c3e2834a0",
+    "10bd3e2c0e8caf01756c71de42d8656875a64daae61ec1b8175a84fb064c94e4"
+   ]
+  },
+  {
+   "name": "WinRAR",
+   "kind": "sfx",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 74 04 00 00 E9 88 FE FF FF 3B 0D 68 E6 43 00 F2 75 02 F2 C3 F2 E9 F8 05 00 00 CC CC CC CC CC 55 8B EC 56 FF 75 08 8B F1 E8 92 2D FF FF C7 06 80 55 43 00 8B C6 5E 5D C2 04 00 83 61 04 00 8B",
+   "samples": 5,
+   "fixedBytes": 64,
+   "source": "corpus-die",
+   "precision": 1.0,
+   "examples": [
+    "10ff3c82edf92620726c77b368918b64f0744c2cf3cb422279d43cb539fa5cec",
+    "28b73ce836e196ccd13ceea6427928204e5c4f4da4e30d22a86b062eef4d72f9",
+    "8b67c5a17d70755e35ef3f2ea8c949c1d57d324cd91289102598d1547bcffed7",
+    "a8eb68ed1d443959b4e0b4d66886ce01192d989b0c9016a32d9ab705cb4e8269",
+    "b028b2b4a6a39c51841a13e12f483b901339995a3ba40f46c63b4055d7a781a9"
+   ]
+  },
+  {
+   "name": "Yoda's Crypter",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "55 8B EC 53 56 57 60 E8 00 00 00 00 5D 81 ED 6C 28 40 00 B9 5D 34 40 00 81 E9 C6 28 40 00 8B D5 81 C2 C6 28 40 00 8D 3A 8B F7 33 C0 EB 04 90 EB 01 C2 AC",
+   "samples": 126,
+   "fixedBytes": 51,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "038b06b62daafac33242e2a794367d2f9525c92d6a532fbce6250704fc532f52",
+    "0396ce37a755e10a24404f8754b76405d0eed1f751485cbb5b5285ce9085c254",
+    "0b762292c94d27ce2a871ac1d2eee43412db7d388557ccdf6684b549e9e9c3a0",
+    "0d4b8e479eab6014157cff317ef219a10759f4fdc6c74571e58dbeccfb4c120a",
+    "0d64f94d1a5b2427850ffb5ed2902acdb9d853e0338521443ad1601af9c3db58"
+   ]
+  },
+  {
+   "name": "Yoda's Protector",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 03 00 00 00 EB 01 C2 BB 55 00 00 00 E8 03 00 00 00 EB 01 ?? E8 8F 00 00 00 E8 03 00 00 00 EB 01 ?? E8 82 00 00 00 E8 03 00 00 00 EB 01 ?? E8 B8 00 00 00 E8 03 00 00 00 EB 01 ?? E8 AB 00 00",
+   "samples": 46,
+   "fixedBytes": 60,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "0c4e753b4282746ed042eab84367e1c4643c17a0e4a76aa6bd6256313cfb8503",
+    "0cfc993da04675da2d77299033334781d4af51eaedbf012662119f3f5c98ff93",
+    "0efe5473e15995c62c3cf1102e655a9294bc2128b01c4a1469670d5b56ee98c6",
+    "1c01179bc0b218eedef045319040a324c363d91aa2820b040582599d2f25b79a",
+    "1ee03aba3c4730d356fc59bd65f284ccfc1f6f21a65bb3b19fcf34074d3b3b29"
+   ]
+  },
+  {
+   "name": "Yoda's Protector",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 03 00 00 00 EB 01 E9 BB 55 00 00 00 E8 03 00 00 00 EB 01 ?? E8 8F 00 00 00 E8 03 00 00 00 EB 01 ?? E8 82 00 00 00 E8 03 00 00 00 EB 01 ?? E8 B8 00 00 00 E8 03 00 00 00 EB 01 ?? E8 AB 00 00",
+   "samples": 41,
+   "fixedBytes": 60,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "00d94119bd4a71aa3a6c2faf1a57edc25df6dac3e02ae768853311ce55be9d32",
+    "02e3f1330445ab96c1b3aa73fe68e5e418f5769e873dbf8a95c9faf10a28ed1a",
+    "0455cc20547da69439c8f68ef8423d5c9fb0ece41893d753585a877791900580",
+    "0497ba0ede31eae3f119be1c595074171e26ae67d9ce521e2cebfef5037ebfe3",
+    "053f5459760e3e0c3edbb45d7788c05d3d40109ea56c5c703a3f35749734bb82"
+   ]
+  },
+  {
+   "name": "Yoda's Protector",
+   "kind": "protector",
+   "arch": "x86",
+   "epOnly": true,
+   "pattern": "E8 03 00 00 00 EB 01 E8 BB 55 00 00 00 E8 03 00 00 00 EB 01 ?? E8 8F 00 00 00 E8 03 00 00 00 EB 01 ?? E8 82 00 00 00 E8 03 00 00 00 EB 01 ?? E8 B8 00 00 00 E8 03 00 00 00 EB 01 ?? E8 AB 00 00",
+   "samples": 37,
+   "fixedBytes": 60,
+   "source": "dataset-packed-pe",
+   "precision": 1.0,
+   "examples": [
+    "00e6048889213cbc4a16f13f96a6922288bff062583888d48b6b6e8b54c90e92",
+    "048d7774cc3ef7d70b6de156c6325398b50111d44a61089023fd0ec4589b81a0",
+    "066e61b15c7ccbb9b2d8c3f3cbb9b9926a848411a9e3444274164da76d5a8f09",
+    "07316e6a581dd33c61d0d832a7f44c4a1856fc9b9132528d345e1a3f5b2aeed6",
+    "09c9e117b46a168b1ca8a1a1d91e0d49c9b6c867448bd4f09343b6d739cc54af"
+   ]
+  }
+ ]
+}

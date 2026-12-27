@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="costura.nativelens.safeloader.payload.dll.compressed" LogicalName="costura.nativelens.safeloader.payload.dll.compressed" />
+  </ItemGroup>
+</Project>

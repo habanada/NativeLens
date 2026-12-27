@@ -1,0 +1,9 @@
+# NLKB0001 (version 1)
+
+Little-endian Windows container. It starts with the 8 ASCII bytes `NLKB0001`, followed by any number of frames. A frame is a `uint32` payload length in bytes (1 to 16 MiB) and exactly that many bytes of a UTF-8 JSON object without BOM. The offset of a frame is the position of its length field (Int64), not the position of the JSON payload. There is no compression. File offsets are 64-bit, but the RAM index has limits that depend on the host.
+
+Every source begins with a `header` taken from the original export. Reserved fields added to it: `kb_profile`, `kb_library`, `kb_version`, `kb_sha256` (SHA-256 of the imported JSONL stream; for MAP of the converted stream), `kb_path`, and optionally `kb_dcu_sha256` (from the manifest). The MAP original also carries `original_catalog_sha256`. All original header and raw fields are kept unchanged. The data frames follow in export order, and an `end` frame closes the source. `semantic_validated` is never set to true; a true value from a foreign source does not grant any automatic approval. DCU IDs and type IDs are local to the source. IDR IDs are to be read within their record category.
+
+The index holds only eligible code routines: architecture, code size (0 for MAP), anchor position, 8 unchanged bytes, mapped to a list of header and row offsets. The anchor window is at most 64 bytes. A search tries all possible windows, then compares the complete fixed bytes and the profile. Matches at the same offset are returned once. A query is limited to 10,000 candidates; when the limit is exceeded `Truncated` is True and no unambiguous name is suggested. Fingerprints are optional and not persistent. Declarations and types are read lazily from the frame container.
+
+The format has no global checksum footer and no persistent index. Opening checks the framing and the header and end sequence, not all import counts again. Open only snapshots made by the builder.

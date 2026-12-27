@@ -1,0 +1,9 @@
+; Review each selected value before use. Acknowledgements are deliberately false.
+create-manifest=true
+dpi=permonitorv2
+common-controls=v6
+long-path=true
+supported-os=windows10
+checksum=true
+risk-accepted=false
+allow-signature-invalidation=false

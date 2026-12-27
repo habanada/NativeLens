@@ -1,0 +1,283 @@
+{
+ "budget": {
+  "full": [
+   23,
+   23,
+   0,
+   false
+  ],
+  "limit_is_reported": true,
+  "resolved_grows_with_budget": true,
+  "resolved_is_subset_of_full": true,
+  "steps": {
+   "1": [
+    0,
+    23
+   ],
+   "20000": [
+    5,
+    18
+   ],
+   "3000": [
+    3,
+    20
+   ],
+   "40000": [
+    13,
+    10
+   ],
+   "500": [
+    0,
+    23
+   ]
+  },
+  "stored_name_resolves_when_budget_is_used_up": true
+ },
+ "containers_equal_to_pe": {
+  "FixtureA.chained.macho": true,
+  "FixtureA.elf": true,
+  "FixtureA.fat": true,
+  "FixtureA.macho": true,
+  "FixtureA.noshdr.elf": true,
+  "FixtureA.reloc.elf": true
+ },
+ "d12_win32/A": {
+  "compiler": "TRUE\tTRUE\tFALSE\tDelphi 13\t37.0\t37.0\t9",
+  "findings": [],
+  "functions": "imports=486 functions=10002 withFacts=1228 apiSites=2920 stringSites=614 findings=0",
+  "live": {
+   "forms": 1,
+   "live named components": [
+    "btnLoadFile",
+    "btnSaveResult",
+    "chkDescending",
+    "chkIgnoreCase",
+    "chkSortLines",
+    "dlgOpenText",
+    "dlgSaveText",
+    "edtFilter",
+    "frmSortFilter",
+    "lblFile",
+    "lblSummary",
+    "lstResult"
+   ],
+   "owner confirmed by field and FOwner": 11
+  },
+  "rtti": "types=1737 classes=771 slotsOk=770 slotsShorterThanParent=0 classesWithExtProps=440 classesWithExtMethods=610 signatures=4973 withManaged=134 slots=16352 named=11005",
+  "tabs": [
+   "== Forms (12)  [12 rows]",
+   "== Handlers (9)  [9 rows]",
+   "== Classes (771)  [771 rows]",
+   "== Methods (13)  [13 rows]",
+   "== Interfaces (45)  [45 rows]",
+   "== Form facts (1)  [1 rows]",
+   "== Functions (1228)  [1228 rows]",
+   "== Resource strings (362)  [362 rows]",
+   "== Threads (3)  [3 rows]",
+   "== Types (1737)  [1737 rows]",
+   "== Virtual methods (16352)  [16352 rows]",
+   "== Layout (3941)  [3941 rows]",
+   "== Attributes (4)  [4 rows]",
+   "== Signatures (4973)  [4973 rows]",
+   "== Init table (112)  [112 rows]",
+   "== Clues (4)  [4 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=TRUE slot=2 classes=3"
+ },
+ "d12_win64/A": {
+  "compiler": "TRUE\tTRUE\tFALSE\tDelphi 12 Athens\t36.0\t36.0\t10",
+  "findings": [],
+  "functions": "imports=485 functions=15959 withFacts=1495 apiSites=3065 stringSites=623 findings=0",
+  "live": {
+   "forms": 1,
+   "live named components": [
+    "btnLoadFile",
+    "btnSaveResult",
+    "chkDescending",
+    "chkIgnoreCase",
+    "chkSortLines",
+    "dlgOpenText",
+    "dlgSaveText",
+    "edtFilter",
+    "frmSortFilter",
+    "lblFile",
+    "lblSummary",
+    "lstResult"
+   ],
+   "owner confirmed by field and FOwner": 11
+  },
+  "rtti": "types=1760 classes=794 slotsOk=793 slotsShorterThanParent=0 classesWithExtProps=442 classesWithExtMethods=632 signatures=5064 withManaged=137 slots=16620 named=11094",
+  "tabs": [
+   "== Forms (12)  [12 rows]",
+   "== Handlers (9)  [9 rows]",
+   "== Classes (794)  [794 rows]",
+   "== Methods (13)  [13 rows]",
+   "== Interfaces (44)  [44 rows]",
+   "== Form facts (1)  [1 rows]",
+   "== Functions (1495)  [1495 rows]",
+   "== Resource strings (365)  [365 rows]",
+   "== Threads (3)  [3 rows]",
+   "== Types (1760)  [1760 rows]",
+   "== Virtual methods (16620)  [16620 rows]",
+   "== Layout (4111)  [4111 rows]",
+   "== Attributes (4)  [4 rows]",
+   "== Signatures (5064)  [5064 rows]",
+   "== Init table (178)  [178 rows]",
+   "== Clues (4)  [4 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=TRUE slot=2 classes=3"
+ },
+ "d12_win64/B": {
+  "compiler": "TRUE\tTRUE\tFALSE\tDelphi 12 Athens\t36.0\t36.0\t10",
+  "findings": [],
+  "functions": "imports=482 functions=15731 withFacts=1475 apiSites=3040 stringSites=609 findings=0",
+  "rtti": "types=1735 classes=782 slotsOk=781 slotsShorterThanParent=0 classesWithExtProps=438 classesWithExtMethods=628 signatures=5078 withManaged=136 slots=16032 named=10869",
+  "tabs": [
+   "== Forms (11)  [11 rows]",
+   "== Handlers (8)  [8 rows]",
+   "== Classes (782)  [782 rows]",
+   "== Methods (14)  [14 rows]",
+   "== Interfaces (43)  [43 rows]",
+   "== Form facts (1)  [1 rows]",
+   "== Functions (1475)  [1475 rows]",
+   "== Resource strings (365)  [365 rows]",
+   "== Threads (3)  [3 rows]",
+   "== Types (1735)  [1735 rows]",
+   "== Virtual methods (16032)  [16032 rows]",
+   "== Layout (4062)  [4062 rows]",
+   "== Attributes (4)  [4 rows]",
+   "== Signatures (5078)  [5078 rows]",
+   "== Init table (178)  [178 rows]",
+   "== Clues (4)  [4 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=TRUE slot=2 classes=3"
+ },
+ "d6_win32/A": {
+  "compiler": "TRUE\tFALSE\tFALSE\tDelphi 6 ... Delphi 2007\t14.0\t18.5\t1",
+  "findings": [
+   "screen-dc-and-copy-source-unresolved 00024228",
+   "screen-dc-and-copy-source-unresolved 0003D468"
+  ],
+  "functions": "imports=386 functions=2747 withFacts=581 apiSites=1474 stringSites=217 findings=2",
+  "live": {
+   "forms": 1,
+   "live named components": [
+    "btnLoadFile",
+    "btnSaveResult",
+    "chkDescending",
+    "chkIgnoreCase",
+    "chkSortLines",
+    "dlgOpenText",
+    "dlgSaveText",
+    "edtFilter",
+    "frmSortFilter",
+    "lblFile",
+    "lblSummary",
+    "lstResult"
+   ],
+   "owner confirmed by field and FOwner": 11
+  },
+  "rtti": "types=167 classes=170 slotsOk=169 slotsShorterThanParent=0 classesWithExtProps=0 classesWithExtMethods=0 signatures=0 withManaged=25 slots=3616 named=1361",
+  "tabs": [
+   "== Forms (12)  [12 rows]",
+   "== Handlers (9)  [9 rows]",
+   "== Classes (170)  [170 rows]",
+   "== Methods (8)  [8 rows]",
+   "== Interfaces (15)  [15 rows]",
+   "== Form facts (1)  [1 rows]",
+   "== Functions (583)  [583 rows]",
+   "== Resource strings (191)  [191 rows]",
+   "== Threads  [0 rows]",
+   "== Types (167)  [167 rows]",
+   "== Virtual methods (3616)  [3616 rows]",
+   "== Layout (703)  [703 rows]",
+   "== Attributes  [0 rows]",
+   "== Signatures  [0 rows]",
+   "== Init table (46)  [46 rows]",
+   "== Clues (2)  [2 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=FALSE slot=-1 classes=0"
+ },
+ "ruleprobe": {
+  "compiler": "TRUE\tFALSE\tFALSE\tDelphi 6 ... Delphi 2007\t14.0\t18.5\t1",
+  "copy-sources": [
+   "000087A4 gdi32.BitBlt(source screen DC)",
+   "0000880C gdi32.BitBlt(source other DC)"
+  ],
+  "findings": [
+   "clipboard-read 00008778",
+   "clipboard-read 000088BC",
+   "clipboard-read 000088F0",
+   "clipboard-watch-read-and-write 000088BC",
+   "desktop-capture 000087A4",
+   "persistence-run-key 000085BC",
+   "process-start-with-command 0000837C",
+   "process-with-pipes 00008420"
+  ],
+  "functions": "imports=85 functions=329 withFacts=71 apiSites=189 stringSites=47 findings=8",
+  "rtti": "types=0 classes=28 slotsOk=27 slotsShorterThanParent=0 classesWithExtProps=0 classesWithExtMethods=0 signatures=0 withManaged=1 slots=224 named=224",
+  "tabs": [
+   "== Forms  [0 rows]",
+   "== Handlers  [0 rows]",
+   "== Classes (28)  [28 rows]",
+   "== Methods  [0 rows]",
+   "== Interfaces  [0 rows]",
+   "== Form facts  [0 rows]",
+   "== Functions (79)  [79 rows]",
+   "== Resource strings (79)  [79 rows]",
+   "== Threads  [0 rows]",
+   "== Types  [0 rows]",
+   "== Virtual methods (224)  [224 rows]",
+   "== Layout (60)  [60 rows]",
+   "== Attributes  [0 rows]",
+   "== Signatures  [0 rows]",
+   "== Init table (8)  [8 rows]",
+   "== Clues (1)  [1 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=FALSE slot=-1 classes=0"
+ },
+ "ruleprobe64": {
+  "compiler": "TRUE\tTRUE\tFALSE\tDelphi 13\t37.0\t37.0\t7",
+  "copy-sources": [
+   "0002C4D0 gdi32.BitBlt(source screen DC)",
+   "0002C570 gdi32.BitBlt(source other DC)"
+  ],
+  "findings": [
+   "clipboard-read 0002C460",
+   "clipboard-read 0002C670",
+   "clipboard-read 0002C6B0",
+   "clipboard-watch-read-and-write 0002C670",
+   "desktop-capture 0002C4D0",
+   "persistence-run-key 0002C150",
+   "process-start-with-command 0002BDD0",
+   "process-with-pipes 0002BF00"
+  ],
+  "functions": "imports=102 functions=970 withFacts=142 apiSites=311 stringSites=137 findings=8",
+  "rtti": "types=91 classes=37 slotsOk=36 slotsShorterThanParent=0 classesWithExtProps=2 classesWithExtMethods=5 signatures=70 withManaged=3 slots=473 named=440",
+  "tabs": [
+   "== Forms  [0 rows]",
+   "== Handlers  [0 rows]",
+   "== Classes (37)  [37 rows]",
+   "== Methods  [0 rows]",
+   "== Interfaces  [0 rows]",
+   "== Form facts  [0 rows]",
+   "== Functions (150)  [150 rows]",
+   "== Resource strings (116)  [116 rows]",
+   "== Threads  [0 rows]",
+   "== Types (91)  [91 rows]",
+   "== Virtual methods (473)  [473 rows]",
+   "== Layout (87)  [87 rows]",
+   "== Attributes  [0 rows]",
+   "== Signatures (70)  [70 rows]",
+   "== Init table (23)  [23 rows]",
+   "== Clues (2)  [2 rows]",
+   "== Payloads  [0 rows]"
+  ],
+  "threads": "found=FALSE slot=-1 classes=0"
+ }
+}

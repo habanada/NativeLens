@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="stage.enc" LogicalName="app.core.dat" />
+  </ItemGroup>
+</Project>

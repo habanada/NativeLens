@@ -1,0 +1,6 @@
+# For the windows: NativeLens.PE.exe file.exe /flow:flows\gui-delphi-check.flow
+# The commands are the identifiers of COMMANDS.md.
+goto r:1000
+pe.entry
+delay 500
+pe.delphi

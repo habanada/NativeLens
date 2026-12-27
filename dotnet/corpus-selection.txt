@@ -1,0 +1,88 @@
+# Read-only selection of .NET files from the corpus (never executed). One line: size, reason, path relative to the corpus
+    16384  label HEUR.Trojan-PSW.MSIL.Agensla               intewild\Bazaar.2020.08\HEUR-Trojan-PSW.MSIL.Agensla.gen-00d9c63dbbb5ac2e5265ac18e7a58e4f59c86a00e0c506848b3e797097baca46
+   658432  label HEUR.Trojan-PSW.MSIL.Agensla               intewild\Bazaar.2020.08\HEUR-Trojan-PSW.MSIL.Agensla.gen-1007b9dd623b2ded6ff744b7a92c1471beaa380819ac2cbe4ec68c54890ddd6a
+  1925936  label HEUR.Trojan-PSW.MSIL.Agensla               intewild\Bazaar.2020.08\HEUR-Trojan-PSW.MSIL.Agensla.gen-0bf098aab2e2ec8613a4f819fb56f4cb8f55ba2f4e79274a9a799b59149d057b
+    80384  label HEUR.Trojan.MSIL.Crypt                     intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Crypt.gen-069416ecebe291996740e5d6c12cf5be354adfee25c522871e7cfce3967b72a4
+   708096  label HEUR.Trojan.MSIL.Crypt                     intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Crypt.gen-109c1e14f18b4021461c5f39e695edc2f20d79494dd26da41c11f1d4ebb6c88f
+  1545216  label HEUR.Trojan.MSIL.Crypt                     intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Crypt.gen-0b0537b9f976c4a49f1105bc03d252c0cac7a99b9abdb1a020d2966b6a0b1285
+   175104  label HEUR.Trojan.MSIL.Taskun                    intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Taskun.gen-13e3a47fc3702de65e409e62daba4eb59d2f7ae70a2b33e60133fc51752a484f
+   607232  label HEUR.Trojan.MSIL.Taskun                    intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Taskun.gen-096e367392216bef16b7bb081ec13edbf71a774b5f8de11fe22a15fed254f8c9
+  1219072  label HEUR.Trojan.MSIL.Taskun                    intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Taskun.gen-03adf92e4aed823e9b79f678c90e739c8a5be7f196b3d56f0850f1cc8e177a3e
+    18432  label HEUR.Trojan.MSIL.Agent                     intewild\2024-12-22\HEUR.Trojan.MSIL.Agent.gen-03cd5cee7486ea584c16ac59b465d0aff76378e7f5c88c21b840e5dcc6bf0c20
+   522240  label HEUR.Trojan.MSIL.Agent                     intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Agent.gen-05568298144f10100f3882592a8be0a1754c579f581a3db6316d014c7f8ca8f3
+  1543680  label HEUR.Trojan.MSIL.Agent                     intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Agent.gen-03b88312223781d26ac251fda16646af39fb3f9859aacd818df85ae00df9c316
+   194240  label HEUR.Trojan-Spy.MSIL.Noon                  intewild\Bazaar.2020.08\HEUR-Trojan-Spy.MSIL.Noon.gen-017bb0ec25e33f7dbefcac17b8bdfc5ca199579e0d7a14670270eef15ff8abce
+   606720  label HEUR.Trojan-Spy.MSIL.Noon                  intewild\Bazaar.2020.08\HEUR-Trojan-Spy.MSIL.Noon.gen-0c3a47dbc7043ac227c4776785a260344b90643ed1d6b46a21cb78463ff69c56
+  1047552  label HEUR.Trojan-Spy.MSIL.Noon                  intewild\Bazaar.2020.08\HEUR-Trojan-Spy.MSIL.Noon.gen-140079aa516d620a4adc0184f3318a5183d29692bf56c54314513bd2c3ddfd82
+    47616  label HEUR.Backdoor.MSIL.Crysan                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Crysan.gen-0dea20e41047659c9a7a7ef93599d0c918fe26e2322db8fb3e9ef333c5a48ca2
+   314832  label HEUR.Backdoor.MSIL.Crysan                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Crysan.gen-0f813456beb9cb92c1db0da9dfaef72280e6098fabd3aa03e891cacf16fd2378
+  1375232  label HEUR.Backdoor.MSIL.Crysan                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Crysan.gen-0234760652d603f7b2c7642567ad52a4e108d881bfafe127d98f413a0921c28d
+   448000  label HEUR.Backdoor.MSIL.NanoBot                 intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.NanoBot.gen-bd3217085dc8bc107e2b4937e89fee521d0f1489e35bbdbc0ee1e8be241f1773
+   687104  label HEUR.Backdoor.MSIL.NanoBot                 intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.NanoBot.gen-0fc67a4fcc091935b3b1a44cbb808d5dc5a18e86bfebb07c3fbdf6f60824d830
+  1015296  label HEUR.Backdoor.MSIL.NanoBot                 intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.NanoBot.gen-0c75ced9ff9cb13255c6bf59e1e817b861f1c25e47d1aab2c891617615cde1e6
+   425984  label HEUR.Trojan.MSIL.Hesv                      intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Hesv.gen-5c6d005bb7bd065341b432bf6a27117c76115e18ae10fd21906759d05d05f733
+   735744  label HEUR.Trojan.MSIL.Hesv                      intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Hesv.gen-034b8adea4ddcae055c94f0d0af361bb2e5dbe02047db9371fe0d2c189adcdef
+  1063936  label HEUR.Trojan.MSIL.Hesv                      intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Hesv.gen-14a6d8b3111df647667bfe418bfd55354a13e1b7b3f69e229d9495dc6fd6ab34
+      512  label HEUR.Trojan.Win32.Generic                  intewild\2024-12-22\HEUR.Trojan.Win32.Generic-d5a30749fbc00801e8f1a21c30e8933a1e65b903dfe80291b77d91d8e5a4c758
+    80384  label HEUR.Trojan.Win32.Generic                  intewild\2024-12-22\HEUR.Trojan.Win32.Generic-8ca63d2f53be90d96fd0bc8c280f35dbae3bed8fa5bdf92d0691619078f6565a
+   314378  label HEUR.Trojan.Win32.Generic                  intewild\2024-12-22\HEUR.Trojan.Win32.Generic-dfebc469780c2c152b72580384ef4d60927a6de2d1b566a1a96fe943dd3251c6
+   127280  label HEUR.Backdoor.MSIL.Remcos                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Remcos.gen-0b8d469babc7b057403a1d7ca0f781c9a675523941cfcc8bb6eae582680746c4
+   441856  label HEUR.Backdoor.MSIL.Remcos                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Remcos.gen-041f85034f71a295c168af2719d1dfa7a5d346f57b16a4b17bd6a471e3ceb55e
+   837632  label HEUR.Backdoor.MSIL.Remcos                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Remcos.gen-065e9689d2b9cc9554fc8c27c7b34c212a7d870958a7419f74a9b0e35022a481
+    20480  label HEUR.Trojan.MSIL.Injuke                    intewild\2024-12-22\HEUR.Trojan.MSIL.Injuke.gen-6a94a36fbb2ff305f53402837228745ea145b593464fa9c4f0b059f6cd6da50f
+   334848  label HEUR.Trojan.MSIL.Injuke                    intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Injuke.gen-14e93396f0613928389c93b9c112354b83d48b71831a76718ae094c509a092f2
+  3033088  label HEUR.Trojan.MSIL.Injuke                    intewild\Bazaar.2020.08\HEUR-Trojan.MSIL.Injuke.gen-0a69136aed3f43352db370b595ab42f1de09e7de6cfddfee3248cf4e6b310709
+   664064  label HEUR.Trojan-Spy.MSIL.Stealer               intewild\Bazaar.2020.08\HEUR-Trojan-Spy.MSIL.Stealer.gen-0c92c000cf6c2379961f35355527b1886d053245d90a584d8d7191bcb6ebccb6
+  1532947  label HEUR.Trojan-Spy.MSIL.Stealer               intewild\2024-12-22\HEUR.Trojan-Spy.MSIL.Stealer.gen-04b3d2363abf2b52645bf3ff721920db9ee45fab9333f7ac355d3d4ddbdb811c
+  1806336  label HEUR.Trojan-Spy.MSIL.Stealer               intewild\2024-12-22\HEUR.Trojan-Spy.MSIL.Stealer.gen-448a30dbc1268d9564c96a74ca16bec832f6c11cc870b7daf3d024947e7e5eca
+   552448  label HEUR.Trojan-Dropper.MSIL.Dapato            intewild\Bazaar.2020.08\HEUR-Trojan-Dropper.MSIL.Dapato.gen-ed1aa53c89a6250abd5ec84f8458338150b89ba617d4ca9b8d1583658a2b44ef
+  1255936  label HEUR.Trojan-Dropper.MSIL.Dapato            intewild\Bazaar.2020.08\HEUR-Trojan-Dropper.MSIL.Dapato.gen-11e8dbf88b15aa6f09d5f7d9fffd3f333ec9a84b6bb9b9bb8c69dad6f5890603
+  1358848  label HEUR.Trojan-Dropper.MSIL.Dapato            intewild\Bazaar.2020.08\HEUR-Trojan-Dropper.MSIL.Dapato.gen-12682b2e7f9831339ab54913afd5fbbe42fb11af2c15d92f53776e5d45e50e94
+   187904  label HEUR-Trojan.Win32.Generic                  intewild\Bazaar.2020.08\HEUR-Trojan.Win32.Generic-0f3b0c0963a02b65feed3a891a1f0a0debe9cd5b36bbde1bf802daed872d898d
+   464384  label HEUR-Trojan.Win32.Generic                  intewild\Bazaar.2020.08\HEUR-Trojan.Win32.Generic-09a428389e8aa058f66078acc830b2311db2535d68818396385e1e6712334530
+   884736  label HEUR-Trojan.Win32.Generic                  intewild\Bazaar.2020.08\HEUR-Trojan.Win32.Generic-02fcb6cdd4b61cbf7f40448784a36d0067e618cac935aebf6fd6f482af076ba3
+   321536  label HEUR.Backdoor.MSIL.Androm                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Androm.gen-0da0e7ed05790977b34ede6cd1b441e56be702b14c7705a3e72a22d12b479a32
+   562176  label HEUR.Backdoor.MSIL.Androm                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Androm.gen-0a6b52ec47bedcc73a84174c590088452c564354e09c334733f5d67132a788e1
+   587776  label HEUR.Backdoor.MSIL.Androm                  intewild\Bazaar.2020.08\HEUR-Backdoor.MSIL.Androm.gen-0249df81b4f1a900df78d3d450909d94c780e71c01225501d5c225f367c07ae3
+    11264  label HEUR.Backdoor.MSIL.WebShell                intewild\2024-12-22\HEUR.Backdoor.MSIL.WebShell.gen-35aee355391ad62cdedb3336f244b12971d744f5b9893ceb4974a7942815c8d0
+   184349  label HEUR.Backdoor.MSIL.WebShell                intewild\2024-12-22\HEUR.Backdoor.MSIL.WebShell.gen-7300ba0d39ad917a8c14fefcb81b2ca9c23816cfe7b1654a6a806989d4ebbfa8
+   184353  label HEUR.Backdoor.MSIL.WebShell                intewild\2024-12-22\HEUR.Backdoor.MSIL.WebShell.gen-49ed7b425c3c661dc0bcbfa6180952c3bb26700430c5d5f3fe61a78e76d2cd3e
+  1658375  virussign                                        intewild\Virussign.2026.09.15\virussign.com_69d716741a235d94a0a20aa60d57bca0.vir
+    21199  virussign                                        intewild\Virussign.2026.09.15\virussign.com_b68d8afed724eb4e3a764856235ece73.vir
+  3506176  virussign                                        intewild\Virussign.2026.09.15\virussign.com_a1c6609e21013bfe629472af6b418c5a.vir
+     4608  virussign                                        intewild\Virussign.2026.09.15\virussign.com_671921a3407334df23e4939e693d42d6.vir
+  1078784  virussign                                        intewild\Virussign.2026.09.15\virussign.com_71256a04baccbe3c121731ad46282c3f.vir
+   410112  virussign                                        intewild\Virussign.2026.09.15\virussign.com_1a929b7a8319c3706eeb4e47815cbc33.vir
+     8192  virussign                                        intewild\Virussign.2026.09.15\virussign.com_36ec0c67a153aa724ef711dbe6da2a95.vir
+    17232  virussign                                        intewild\Virussign.2026.09.15\virussign.com_827153aa49bec5413ed24613627bd6a9.vir
+  1078784  virussign                                        intewild\Virussign.2026.09.15\virussign.com_e616749a7099ff2ba4ccd118b1f29060.vir
+    14848  virussign                                        intewild\Virussign.2026.09.15\virussign.com_de8e0b879c469a334769ff5320040c90.vir
+     5120  virussign                                        intewild\Virussign.2026.09.15\virussign.com_080147832a8e858c296f5021d38c17f6.vir
+    23040  virussign                                        intewild\Virussign.2026.09.15\virussign.com_da3f5fdf1641464840b9bfaaebdfe94b.vir
+  1141760  virussign                                        intewild\Virussign.2026.09.15\virussign.com_2fabb7bba9657f78f229b1a155ca8d06.vir
+    24064  named family sample (intewild root)              intewild\2023-03-20_a22b913df0a1c94854c39590febc51e5_destroyer_wannacry
+    25088  named family sample (intewild root)              intewild\2023-03-26_ce2269c1810a0010c62adfeb38d70584_destroyer_wannacry
+    30617  named family sample (intewild root)              intewild\2023-03-22_0f1c3242c7f577cb3687f7dfe592bac3_destroyer_wannacry
+    90624  named family sample (intewild root)              intewild\2023-03-22_bcf73d0b807d66634d7d25f399fa8ffe_destroyer_wannacry
+ 17893376  named family sample (intewild root)              intewild\2023-03-15_dfb3ac97e3402a8ed393531d424bc328_mafia_sakula
+    25976  named family sample (intewild root)              intewild\2023-03-22_fe8296d57976d146ae9b88d3b658ea42_destroyer_wannacry
+    23552  named family sample (intewild root)              intewild\2023-03-26_961e03d9fae215fa59882977e3732a40_destroyer_wannacry
+    90624  named family sample (intewild root)              intewild\2023-03-19_85e06406f5dfd6d96d6185a781b29f75_destroyer_wannacry
+   113152  benign control (Windows system file)             SysWOW64\AuthFWWizFwk.dll
+   113152  benign control (Windows system file)             System32\AuthFWWizFwk.dll
+  5498368  benign control (Windows system file)             System32\AuthFWSnapin.dll
+  5498368  benign control (Windows system file)             SysWOW64\AuthFWSnapin.dll
+      252  structure or proof of concept file               pocs-master\tinyW7.exe
+     1536  structure or proof of concept file               pocs-master\tinynet.exe
+      268  structure or proof of concept file               pocs-master\tiny.exe
+      268  structure or proof of concept file               pocs-master\tinyW7_3264.exe
+      268  structure or proof of concept file               pocs-master\sc.exe
+     3584  structure or proof of concept file               windows-pe-artifact-library-master\32_pe\32_pe_data_dir_clr_runtime_header.dat
+     3072  structure or proof of concept file               pocs-master\dotnet20.exe
+      640  structure or proof of concept file               pocs-master\d_resource.dll
+      268  bintests file                                    bintests-master\misc\corkami\tinyW7_3264.exe
+    29136  bintests file                                    bintests-master\misc\c_sharp_bin.exe
+     3072  bintests file                                    bintests-master\misc\corkami\dotnet20.exe
+     1536  bintests file                                    bintests-master\misc\corkami\tinynet.exe
+      640  bintests file                                    bintests-master\misc\corkami\d_resource.dll
+      268  bintests file                                    bintests-master\misc\corkami\tinygui.exe

@@ -1,0 +1,7 @@
+; Review each selected value before use. Acknowledgements are deliberately false.
+create-manifest=true
+dpi=gdi-scaled
+common-controls=v6
+checksum=true
+risk-accepted=false
+allow-signature-invalidation=false

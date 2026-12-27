@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Harmless staged loader for testing NativeLens: unpacks a test assembly (gzip + base64) and loads it from memory. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NativeLens.SafeLoader</AssemblyName>
+    <RootNamespace>NativeLens.SafeLoader</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <!-- built and copied next to the loader, but not referenced from its code -->
+    <ProjectReference Include="Payload\NativeLens.SafeLoader.Payload.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- the payload is built first (ProjectReference) and copied next to the loader; the loader's code does not reference it -->
+  <Target Name="CopyPayload" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Payload/bin/$(Configuration)/net9.0/NativeLens.SafeLoader.Payload.dll" DestinationFolder="$(OutDir)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,4 @@
+# kind	profile	library	version	path
+dcu	D13-Win32-Release	Fixture	1	fixture.jsonl
+idr	D7-Win32	Fixture	1	idr-fixture.jsonl
+map	D13-Win32-Release	Fixture	1	fixture.nlmap

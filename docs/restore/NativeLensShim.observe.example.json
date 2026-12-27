@@ -1,0 +1,18 @@
+{
+  "schema": "nativelens.shim/1",
+  "diagnostics": {
+    "logPaths": false
+  },
+  "rules": [
+    {
+      "id": "observe-registry",
+      "enabled": true,
+      "group": "registry",
+      "source": "HKLM\\Software\\NativeLensShimTest",
+      "target": "HKCU\\Software\\NativeLens\\Shims\\NativeLensShimTest\\Registry",
+      "mode": "observe",
+      "priority": 100,
+      "fallback": "deny"
+    }
+  ]
+}

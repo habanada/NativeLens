@@ -1,0 +1,15 @@
+<Project>
+
+  <!-- Test samples for NativeLens.NetJson. They are LIBRARIES on purpose: a library cannot be started, and none of them is ever
+       loaded or called. Only the analyzer reads them (as bytes). The runnable harmless programs live one folder up
+       (NativeLens.SafeSim, NativeLens.SafeLoader). -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);SYSLIB0014;CS0649;CS0169;CA1416</NoWarn>
+  </PropertyGroup>
+
+</Project>

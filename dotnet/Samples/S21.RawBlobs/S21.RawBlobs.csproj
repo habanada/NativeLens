@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="code.gz.b64" LogicalName="S21.code.gz.b64" />
+    <EmbeddedResource Include="script.b64" LogicalName="S21.script.b64" />
+    <EmbeddedResource Include="random.bin" LogicalName="S21.random.bin" />
+    <EmbeddedResource Include="plain.bin" LogicalName="S21.plain.bin" />
+  </ItemGroup>
+</Project>

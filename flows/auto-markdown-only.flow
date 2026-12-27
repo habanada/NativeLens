@@ -1,0 +1,5 @@
+# A short report for every file: Markdown instead of HTML, in a folder of its own.
+# {out} is the output folder, {name} the file name; a target without a path goes to {out}.
+kind
+if pe: pe-report md {out}\markdown\{name}.md
+if packed: pe-json --no-tree {out}\packed\{name}.json
