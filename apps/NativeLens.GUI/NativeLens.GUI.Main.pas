@@ -1954,6 +1954,13 @@ begin
   if (not AForce) and FMemoryRequested and (FMemoryFor.ProcessId = LIdentity.ProcessId) and
     (FMemoryFor.CreateTime = LIdentity.CreateTime) then
     Exit;
+  // the rows of the process shown before must not be read as those of this one while its map is loading: the deep checks would judge it, and save evidence, with
+  // foreign memory. A forced reload of the same process keeps its rows until the new ones are there.
+  if not FMemoryRequested or (FMemoryFor.ProcessId <> LIdentity.ProcessId) or (FMemoryFor.CreateTime <> LIdentity.CreateTime) then
+  begin
+    FMemory := nil;
+    RebuildMemoryView;
+  end;
   FMemoryRequested := True;
   FMemoryFor := LIdentity;
   FMemoryLoader.Request(LIdentity);
