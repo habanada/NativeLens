@@ -98,6 +98,8 @@ type
   public
     // set by StringAt: the text that it found last is UTF-16 (a C wide string, L"..."), not 8 bit
     LastStringWide: Boolean;
+    // a "lea" of a fixed address is asked for a text too (32 bit Go loads its texts that way)
+    FixedLeaIsAddress: Boolean;
     destructor Destroy; override;
     procedure SetRoutineSource(const ASource: TFlowRoutineSource);
     // Library names that the knowledge base gives for routines without a name (address -> name, advisory; the map belongs to the caller and must outlive the context). A call of such a
@@ -3921,6 +3923,8 @@ begin
       FVars.Add(LA.Name);
       SetReg(I.Ops[0].Reg, I.Ops[0].Bits, FArena.Addr(LA));
     end
+    else if (FCtx <> nil) and FCtx.FixedLeaIsAddress and (I.Ops[1].Base < 0) and (I.Ops[1].Base <> RegRip) and (I.Ops[1].Index < 0) and (I.Ops[1].Seg = '') then
+      SetReg(I.Ops[0].Reg, I.Ops[0].Bits, CodeConst(I.Ops[1].Disp))
     else
       SetReg(I.Ops[0].Reg, I.Ops[0].Bits, MemAddress(I.Ops[1]));
     Exit;

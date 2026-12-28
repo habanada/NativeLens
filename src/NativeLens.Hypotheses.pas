@@ -702,11 +702,14 @@ procedure AddInstallerFact(const AEngine: THypothesisEngine; const AName, AVersi
 var
   LStrength: Integer;
 begin
+  // the list of packagers also names the run time of a language; such a program is no installer, and the rules must not count it as one
+  if SameText(AName, 'Go program') or SameText(AName, 'Rust program') then
+    Exit;
   if AWeak then
     LStrength := 0
   else
     LStrength := 1;
-  AEngine.AddFact(fsKind, 'kind.installer.' + TagSlug(AName), Trim('Installer: ' + AName + ' ' + AVersion), Shorten(AEvidence, 120), LStrength);
+  AEngine.AddFact(fsKind, 'kind.installer.' + TagSlug(AName),Trim('Installer: ' + AName + ' ' + AVersion), Shorten(AEvidence, 120), LStrength);
 end;
 
 procedure AddEmbeddedFacts(const AEngine: THypothesisEngine; const APeCount: Integer; const AFirstPe: string; const AOtherCount: Integer; const AFirstOther: string; const AHeadlessCount: Integer; const AFirstHeadless: string; const AV8Count: Integer; const AFirstV8: string);

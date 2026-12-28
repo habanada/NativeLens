@@ -15,7 +15,7 @@ interface
 
 uses
   {$IFDEF FPC}SysUtils, Generics.Collections{$ELSE}System.SysUtils, System.Generics.Collections{$ENDIF}, NativeLens.Delphi.Binary, NativeLens.Delphi.Image, NativeLens.Delphi.Imports, NativeLens.Delphi.CodeScan, NativeLens.Delphi,
-  NativeLens.Delphi.Signatures, NativeLens.Delphi.MapCatalog, NativeLens.Delphi.Classes, NativeLens.Delphi.Rtti, NativeLens.Delphi.TypeInfo, NativeLens.Delphi.Libraries, NativeLens.Delphi.InitTable, NativeLens.Pseudo.Lift;
+  NativeLens.Delphi.Signatures, NativeLens.Delphi.MapCatalog, NativeLens.Delphi.Classes, NativeLens.Delphi.Rtti, NativeLens.Delphi.TypeInfo, NativeLens.Delphi.Libraries, NativeLens.Delphi.InitTable, NativeLens.Pseudo.Lift, NativeLens.Pseudo.GoTexts;
 
 type
   TDelphiPseudoContext = class(TPseudoContext)
@@ -25,6 +25,8 @@ type
     FBase: UInt64;
     FIs64: Boolean;
     FGoAbi: Boolean;
+    // the texts of a Go program, collected when the first one is asked for
+    FGoStrings: TGoStringMap;
     FCatalogs: array of TDelphiMapIndex;
     FProfiles: TArray<string>;
     FFound: array of Boolean;
@@ -443,6 +445,7 @@ end;
 
 destructor TDelphiPseudoContext.Destroy;
 begin
+  FGoStrings.Free;
   FSignatures.Free;
   inherited;
 end;
@@ -910,6 +913,13 @@ begin
   AText := '';
   LastStringWide := False;
   if (FImage = nil) or (AAddress < FBase) or (AAddress - FBase > High(Cardinal)) then Exit;
+  // Go texts have no terminating zero: only a text whose length is known is shown, the other ways would run on into the next text
+  if FGoAbi then
+  begin
+    if FGoStrings = nil then FGoStrings := FindGoStrings(FImage);
+    if FGoStrings.TryGetValue(AAddress, LLength) then Result := GoStringAt(FImage, AAddress, LLength, AText);
+    Exit;
+  end;
   if (AAddress - FBase >= 12) and Bytes(AAddress - 12, 12, LHead) then
   begin
     LCodePage := Integer(ReadLE(LHead, 0, 2));

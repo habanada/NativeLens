@@ -1008,6 +1008,7 @@ begin
   LIndexes := TList.Create;
   LContext := TDelphiPseudoContext.Create(LImage, LAnalysis);
   LContext.GoAbi := LGoProgram;
+  LContext.FixedLeaIsAddress := LGoProgram;
   LKbNames := nil;
   LOut := TStringBuilder.Create;
   LHead := TStringBuilder.Create;
