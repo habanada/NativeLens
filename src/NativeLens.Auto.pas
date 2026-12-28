@@ -374,7 +374,7 @@ var
   LHypoCode: Boolean;
   LCodeOptions: TPseudoRunOptions;
   LCodeStats: TPseudoRunStats;
-  LCapaForce: Boolean;
+  LCapaMode: string;
   LCapaMaxMb, LCapaSize: Int64;
   LCapaStream: TFileStream;
   LCapaNumber: string;
@@ -1134,12 +1134,17 @@ begin
       begin
         // capa of Mandiant (Apache 2.0) is not part of NativeLens: it is run from where the user put it (tools\capa\capa.exe next to the program, paths.capa of settings.json, the search path). It reads
         // the file; the JSON that it writes is kept as <name>.capa.json and the rules that matched become facts of the hypotheses. Without capa the step says so once and goes on.
-        // capa takes many minutes on large files (a Go program carries its whole run time): above a size it only runs when it is asked for
-        LCapaForce := ConfigFlag('capa.force');
+        // capa takes many minutes on large files (a Go program carries its whole run time), so it runs only when it is asked for. capa.mode: off (default), limit (files up
+        // to capa.maxMb) or always
+        LCapaMode := LowerCase(ConfigText('capa.mode', 'off'));
+        if ConfigFlag('capa.force') then
+          LCapaMode := 'always';
+        if (LCapaMode <> 'off') and (LCapaMode <> 'limit') and (LCapaMode <> 'always') then
+          raise Exception.Create('capa.mode must be off, limit or always, not "' + LCapaMode + '"');
         LCapaMaxMb := ConfigInt('capa.maxMb', 8, 1, 4096);
         while TakeOption(LArg, LOption) do
         begin
-          if LOption = '--force' then LCapaForce := True
+          if LOption = '--force' then LCapaMode := 'always'
           else if (LOption = '--max-mb') and (Trim(LArg) <> '') then
           begin
             // the number is the first word; other options can follow it
@@ -1150,6 +1155,8 @@ begin
               LArg := Trim(Copy(LCapaNumber, Pos(' ', LCapaNumber) + 1, MaxInt));
               LCapaNumber := Copy(LCapaNumber, 1, Pos(' ', LCapaNumber) - 1);
             end;
+            if LCapaMode = 'off' then
+              LCapaMode := 'limit';
             LCapaMaxMb := StrToInt64Def(LCapaNumber, -1);
             if LCapaMaxMb < 1 then
               raise Exception.Create('--max-mb needs a number of at least 1');
@@ -1157,7 +1164,9 @@ begin
           else
             raise Exception.Create('unknown option ' + LOption + ' (--force --max-mb <n>)');
         end;
-        LToolExe := FindExternalTool(etCapa);
+        LToolExe := '';
+        if LCapaMode <> 'off' then
+          LToolExe := FindExternalTool(etCapa);
         if LToolExe <> '' then
         begin
           LCapaStream := TFileStream.Create(AFile, fmOpenRead or fmShareDenyNone);
@@ -1169,8 +1178,14 @@ begin
         end
         else
           LCapaSize := 0;
-        if (LToolExe <> '') and not LCapaForce and (LCapaSize > LCapaMaxMb * 1024 * 1024) then
-          Say(Format('  capa: not run: the file has %.1f MB, more than %d MB (run it with "capa --force", --capa-force of NativeLens.Auto, or capa.force in settings.json)',
+        if LCapaMode = 'off' then
+        begin
+          if not GCapaWarned then
+            Say('  capa: not run: it is off (--capa of NativeLens.Auto: files up to the size limit, --capa-always: every file, or capa.mode in settings.json)');
+          GCapaWarned := True;
+        end
+        else if (LToolExe <> '') and (LCapaMode = 'limit') and (LCapaSize > LCapaMaxMb * 1024 * 1024) then
+          Say(Format('  capa: not run: the file has %.1f MB, more than %d MB (run it with "capa --force", --capa-always of NativeLens.Auto, or capa.mode always in settings.json)',
             [LCapaSize / (1024 * 1024), LCapaMaxMb]))
         else if LToolExe = '' then
         begin
