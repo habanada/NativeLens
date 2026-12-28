@@ -487,8 +487,8 @@ end;
 procedure RuleRegions(const AContext: THeuristicContext; var AResult: THeuristicResult);
 var
   LRow: TMemoryRow;
-  LRwx, LUnnamed, LWritableImage, LVcl: Integer;
-  LRwxBytes: UInt64;
+  LRwx, LUnnamed, LWritableImage, LVcl, LExec: Integer;
+  LRwxBytes, LExecBytes: UInt64;
 begin
   if not AContext.HasMemory then
     Exit;
@@ -497,6 +497,8 @@ begin
   LWritableImage := 0;
   LRwxBytes := 0;
   LVcl := 0;
+  LExec := 0;
+  LExecBytes := 0;
   for LRow in AContext.Memory do
     case LRow.Flag of
       mfPrivateRwx:
@@ -506,6 +508,11 @@ begin
         begin
           Inc(LRwx);
           Inc(LRwxBytes, LRow.RegionSize);
+        end;
+      mfPrivateExecutable:
+        begin
+          Inc(LExec);
+          Inc(LExecBytes, LRow.RegionSize);
         end;
       mfUnnamedMappedExecutable: Inc(LUnnamed);
       mfWritableImage: Inc(LWritableImage);
@@ -522,6 +529,13 @@ begin
     AddFinding(AResult, 'rwx-private', hsMedium, IfThen(LRwx <= 2, 15, 25),
       Format('%d private region(s) are readable, writable and executable (%d KB)',
         [LRwx, LRwxBytes div 1024]));
+  // code that was written and then protected against writing (a JIT that keeps W^X, a loader that unpacks into memory): only a low finding, but enough to save the bytes
+  if (LExec > 0) and IsJitContext(AContext) then
+    AddFinding(AResult, 'exec-private', hsInfo, 0,
+      Format('%d private region(s) are executable (%d KB); normal for a JIT runtime', [LExec, LExecBytes div 1024]))
+  else if LExec > 0 then
+    AddFinding(AResult, 'exec-private', hsLow, 15,
+      Format('%d private region(s) are executable and not backed by a file (%d KB)', [LExec, LExecBytes div 1024]));
   if (LUnnamed > 0) and IsJitContext(AContext) then
     AddFinding(AResult, 'mapped-exec', hsInfo, 0,
       Format('%d executable mapped region(s) without a backing file; normal for a JIT runtime', [LUnnamed]))

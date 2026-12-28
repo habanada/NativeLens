@@ -619,15 +619,22 @@ begin
   LMax := ARequest.MaxBytes;
   if LMax = 0 then
     LMax := DefaultMaxBytes;
-  // limits: a few captures per process, a pause between captures, and never the same bytes twice
+  // limits: a few captures per process, a pause between captures, and never the same bytes twice. An automatic capture that falls into the pause waits it out on its
+  // worker thread: two processes found one after the other must both keep their evidence.
+  repeat
+    GLock.Enter;
+    try
+      LTickNow := GetTickCount64;
+      if (ARequest.Trigger <> 'auto') or (GLastTick = 0) or (LTickNow - GLastTick >= MinSecondsBetween * 1000) then
+        Break;
+    finally
+      GLock.Leave;
+    end;
+    Sleep(200);
+  until False;
   GLock.Enter;
   try
     LTickNow := GetTickCount64;
-    if (ARequest.Trigger = 'auto') and (GLastTick <> 0) and (LTickNow - GLastTick < MinSecondsBetween * 1000) then
-    begin
-      Result.Message := 'another capture ran a moment ago';
-      Exit;
-    end;
     if GPerProcess.TryGetValue(LKey, LCount) and (LCount >= MaxPerProcess) and (ARequest.Trigger = 'auto') then
     begin
       Result.Message := 'this process was captured ' + IntToStr(LCount) + ' times already';
@@ -636,6 +643,13 @@ begin
     GLastTick := LTickNow;
   finally
     GLock.Leave;
+  end;
+  // a validly signed program is only saved for the strongest findings. The window applies this too, but it may not know the signature yet when it asks.
+  if (ARequest.Trigger = 'auto') and not SameText(ARequest.Severity, 'High') and (ARequest.ImagePath <> '') and FileExists(ARequest.ImagePath) and
+    SameText(QueryFileTrust(ARequest.ImagePath).Verdict, 'Trusted') then
+  begin
+    Result.Message := 'the program is signed and trusted, and no finding is high';
+    Exit;
   end;
   LProcess := OpenProcess(PROCESS_QUERY_INFORMATION or PROCESS_VM_READ, False, Cardinal(ARequest.Identity.ProcessId));
   if LProcess = 0 then

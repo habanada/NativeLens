@@ -34,7 +34,7 @@ The first side only reads files. The second side reads the memory of other proce
 | Processes | the process list, flat or as a tree (Ctrl+T), with the signature and the checks that were run |
 | Modules | the loaded libraries of the selected process |
 | Threads | the threads and their start addresses |
-| Memory | the memory regions; an option shows only flagged regions (private executable, RWX) |
+| Memory | the memory regions; an option shows only flagged regions (private executable, RWX). Private executable memory outside a JIT runtime is a finding (low for read and execute, medium for RWX) and is saved as evidence when saving is on, unless the program is trusted |
 | Hex View | the bytes of the selected region or module |
 | Handles | the open handles |
 | Network | the connections |
