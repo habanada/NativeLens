@@ -32,6 +32,8 @@ type
     ByNamesOnly: Boolean;
     // at least one requirement was met by a function (imported, or looked up by name), not by a text alone
     ByFunction: Boolean;
+    // only functions that every Go program imports for its run time: the hit says nothing about the program (Level is 0)
+    GoRuntimeOnly: Boolean;
   end;
 
   TCapabilityHits = TArray<TCapabilityHit>;
@@ -606,6 +608,33 @@ begin
       Exit(False);
 end;
 
+// True when every piece of evidence is a function that a Go program imports even when it does nothing (an empty program built for x86 and x64)
+function OnlyGoRuntimeImports(const AEvidence: string): Boolean;
+const
+  Runtime: array[0..45] of string = ('AddVectoredContinueHandler', 'AddVectoredExceptionHandler', 'CloseHandle', 'CreateEventA', 'CreateIoCompletionPort',
+    'CreateThread', 'CreateWaitableTimerExW', 'DuplicateHandle', 'ExitProcess', 'FreeEnvironmentStringsW', 'GetConsoleMode', 'GetCurrentThreadId',
+    'GetEnvironmentStringsW', 'GetErrorMode', 'GetProcAddress', 'GetProcessAffinityMask', 'GetQueuedCompletionStatusEx', 'GetStdHandle', 'GetSystemDirectoryA',
+    'GetSystemInfo', 'GetThreadContext', 'LoadLibraryExW', 'LoadLibraryW', 'PostQueuedCompletionStatus', 'RaiseFailFastException', 'ResumeThread',
+    'RtlLookupFunctionEntry', 'RtlVirtualUnwind', 'SetConsoleCtrlHandler', 'SetErrorMode', 'SetEvent', 'SetProcessPriorityBoost', 'SetThreadContext',
+    'SetUnhandledExceptionFilter', 'SetWaitableTimer', 'SuspendThread', 'SwitchToThread', 'TlsAlloc', 'VirtualAlloc', 'VirtualFree', 'VirtualQuery',
+    'WaitForMultipleObjects', 'WaitForSingleObject', 'WerGetFlags', 'WerSetFlags', 'WriteFile');
+var
+  LPart: string;
+  LFound: Boolean;
+  I: Integer;
+begin
+  Result := Trim(AEvidence) <> '';
+  for LPart in AEvidence.Split([', ']) do
+  begin
+    LFound := SameText(LPart, 'WriteConsoleW');
+    for I := Low(Runtime) to High(Runtime) do
+      if SameText(LPart, Runtime[I]) then
+        LFound := True;
+    if not LFound then
+      Exit(False);
+  end;
+end;
+
 function FindModelCapabilities(const AModel: TPeModel): TCapabilityHits;
 var
   LStrings: TArray<TFoundString>;
@@ -645,6 +674,15 @@ begin
       begin
         Result[I].Level := 0;
         Result[I].Note := Trim('Probably the stub of ' + LKind.Packers[0] + ', not the program (the file is packed). ' + Result[I].Note);
+      end;
+  // the run time of Go imports the same functions into every program (it suspends and resumes its own threads, looks functions up, reserves memory)
+  if LKind.Valid and (LKind.Language = 'Go') then
+    for I := 0 to High(Result) do
+      if OnlyGoRuntimeImports(Result[I].Evidence) then
+      begin
+        Result[I].GoRuntimeOnly := True;
+        Result[I].Level := 0;
+        Result[I].Note := Trim('Every Go program imports these functions for its run time: this says nothing about the program. ' + Result[I].Note);
       end;
   // do the APIs of a hit belong together in the code? (not for AutoIt: its imports are those of the interpreter)
   if not (LKind.Valid and ((LKind.Language = 'AutoIt') or (Pos('AutoIt', LKind.Evidence) > 0))) then

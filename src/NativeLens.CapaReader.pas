@@ -17,6 +17,8 @@ type
     // "T1055 Process Injection" and so on
     Attack: TArray<string>;
     Mbc: TArray<string>;
+    // the virtual addresses where the rule matched (empty for a match of the whole file)
+    Addresses: TArray<UInt64>;
   end;
 
 // False when the text is not the JSON of capa. ARules holds every rule of the document that is not a library rule.
@@ -192,9 +194,11 @@ end;
 function ReadCapaJson(const AJson: string; out ARules: TArray<TCapaRule>; out AVersion: string): Boolean;
 var
   LRoot, LRules, LRule, LMeta: TJSONData;
-  I: Integer;
+  I, J: Integer;
   LItem: TCapaRule;
   LLib: string;
+  LMatches, LPlace: TJSONData;
+  LValue: Int64;
 begin
   ARules := nil;
   AVersion := '';
@@ -229,6 +233,18 @@ begin
       else
         LItem.Attack := SpecList(Member(LMeta, 'attack'));
       LItem.Mbc := SpecList(Member(LMeta, 'mbc'));
+      // "matches": [ [ {"type": "absolute", "value": n}, {...} ], ... ]
+      LItem.Addresses := nil;
+      LMatches := Member(LRule, 'matches');
+      for J := 0 to ItemCount(LMatches) - 1 do
+      begin
+        LPlace := ItemAt(ItemAt(LMatches, J), 0);
+        if (AsText(Member(LPlace, 'type')) = 'absolute') and TryStrToInt64(AsText(Member(LPlace, 'value')), LValue) then
+        begin
+          SetLength(LItem.Addresses, Length(LItem.Addresses) + 1);
+          LItem.Addresses[High(LItem.Addresses)] := UInt64(LValue);
+        end;
+      end;
       SetLength(ARules, Length(ARules) + 1);
       ARules[High(ARules)] := LItem;
     end;

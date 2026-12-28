@@ -30,7 +30,8 @@ procedure CollectPeFacts(const AModel: TPeModel; const AEngine: THypothesisEngin
 // Called by whoever ran the net step; CollectPeFacts does not run it.
 procedure AddNetObfuscationFacts(const AEngine: THypothesisEngine; const ANetJson: string);
 // What capa found (the JSON of "capa -j"): one fact of the kind "rule" for every rule that matched, tagged with the category of its namespace; ATT&CK ids in the evidence.
-procedure AddCapaFacts(const AEngine: THypothesisEngine; const ACapaJson: string);
+// ABytes: the file, so that in a Go program a match that lies only in the run time or the standard library is not counted.
+procedure AddCapaFacts(const AEngine: THypothesisEngine; const ACapaJson: string; const ABytes: TBytes = nil);
 // the texts that FLOSS found (JSON of floss -j): the ones that look like web addresses, addresses, paths, registry keys or commands are facts
 procedure AddFlossFacts(const AEngine: THypothesisEngine; const AFlossJson: string);
 // The text that the step decrypt-data decoded ({name}.decrypt.decoded.txt: a line `# <block>: <chain>` before the text of each hit): facts struct.encrypted-config (the file keeps
@@ -56,7 +57,7 @@ implementation
 uses
   System.Classes, System.IOUtils, System.Hash, System.JSON, NativeLens.Config, NativeLens.AutoIt, NativeLens.AutoItScript, System.StrUtils, System.Math,
   NativeLens.PeInfo, NativeLens.PeCapabilities, NativeLens.PeKind, NativeLens.PeKindDeep, NativeLens.PeInstallers, NativeLens.PeCarve,
-  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload, NativeLens.CapabilityRules, NativeLens.Pseudo.GoTexts;
+  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload, NativeLens.CapabilityRules, NativeLens.Pseudo.GoTexts, NativeLens.GoRuntime;
 
 function HypothesisSampleKey(const ABytes: TBytes): string;
 var
@@ -96,7 +97,11 @@ begin
     // report; only the statement to check does not use it.
     if (LHit.Category = 'Anti-analysis') and ((LHit.Name = 'Timing checks') or (LHit.Name = 'Debugger detection')) and (LHit.CodeLevel = 2) then
       Continue;
-    AddCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level);
+    if LHit.GoRuntimeOnly then
+      AEngine.AddFact(fsCapability, 'cap.' + TagSlug(LHit.Category) + '.' + TagSlug(LHit.Name), LHit.Name + GoRuntimeMark,
+        Shorten('imported by every Go program: ' + LHit.Evidence, 200), 0)
+    else
+      AddCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level);
   end;
 end;
 
@@ -297,7 +302,8 @@ begin
   for I := 0 to High(LStrings) do
     case ClassifyString(LStrings[I].Text, LScore, LNote) of
       skUrl:
-        if not IsNoiseUrl(LStrings[I].Text) then
+        // in a Go program the address ends where its text ends: when nothing but the scheme is left there, it is no address
+        if not IsNoiseUrl(LStrings[I].Text) and (CutAtGoText(LEnds, LStrings[I].Text, LStrings[I].Offset) <> '') then
         begin
           if LUrls = 0 then
             LFirstUrl := Shorten(CutAtGoText(LEnds, LStrings[I].Text, LStrings[I].Offset), 100);
@@ -475,16 +481,23 @@ begin
   end;
 end;
 
-procedure AddCapaFacts(const AEngine: THypothesisEngine; const ACapaJson: string);
+procedure AddCapaFacts(const AEngine: THypothesisEngine; const ACapaJson: string; const ABytes: TBytes);
 var
   LRules: TArray<TCapaRule>;
   LVersion, LCategory, LEvidence: string;
   LRule: TCapaRule;
   LCount: Integer;
+  LStandard: TGoStandardMap;
+  LOwn: Boolean;
+  LAddress: UInt64;
 begin
   if (ACapaJson = '') or not ReadCapaJson(ACapaJson, LRules, LVersion) then
     Exit;
   LCount := 0;
+  LStandard := nil;
+  if ABytes <> nil then
+    LStandard := TGoStandardMap.Load(ABytes);
+  try
   for LRule in LRules do
   begin
     LCategory := CapaCategory(LRule.Namespace);
@@ -493,10 +506,26 @@ begin
     LEvidence := 'capa rule, namespace ' + LRule.Namespace;
     if Length(LRule.Attack) > 0 then
       LEvidence := LEvidence + ', ATT&CK ' + LRule.Attack[0];
-    AEngine.AddFact(fsRule, 'cap.' + LCategory + '.' + TagSlug(LRule.Name), 'capa: ' + LRule.Name, Shorten(LEvidence, 160), 2);
+    // a match counts when one of its places is not in the run time or the standard library (a match without a place is one of the whole file)
+    LOwn := (LStandard = nil) or (Length(LRule.Addresses) = 0);
+    if not LOwn then
+      for LAddress in LRule.Addresses do
+        if not LStandard.IsStandard(LAddress) then
+        begin
+          LOwn := True;
+          Break;
+        end;
+    if LOwn then
+      AEngine.AddFact(fsRule, 'cap.' + LCategory + '.' + TagSlug(LRule.Name), 'capa: ' + LRule.Name, Shorten(LEvidence, 160), 2)
+    else
+      AEngine.AddFact(fsRule, 'cap.' + LCategory + '.' + TagSlug(LRule.Name), 'capa: ' + LRule.Name + GoRuntimeMark,
+        Shorten('only in the run time or standard library of Go; ' + LEvidence, 200), 0);
     Inc(LCount);
     if LCount >= 300 then
       Break;
+  end;
+  finally
+    LStandard.Free;
   end;
 end;
 

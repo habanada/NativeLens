@@ -136,6 +136,8 @@ function HypothesesJson(const AEngine: THypothesisEngine; const AHypotheses: THy
 
 const
   HypothesesSchemaName = 'nativelens-hypotheses/1';
+  // the end of the text of a fact that every Go program has; such a fact has no strength and is listed apart in the text report
+  GoRuntimeMark = ' [Go run time, not counted]';
 
 // What the analyst decided, kept in a text file per sample: AFolder\<ASampleKey>.hyp (one line per hypothesis: id, state, note).
 // ASampleKey is the SHA-256 of the file. Without a folder nothing is read or written.
@@ -868,7 +870,8 @@ begin
   LAlternatives := SplitText(APatterns, '|');
   for I := 0 to High(FFacts) do
   begin
-    if AUsed[I] then
+    // what every Go program brings along supports nothing: it is listed in the report, apart from the evidence
+    if AUsed[I] or FFacts[I].Text.EndsWith(GoRuntimeMark) then
       Continue;
     LHit := False;
     for J := 0 to High(LAlternatives) do
@@ -1215,6 +1218,8 @@ var
   I, J: Integer;
   LLines: TStringList;
   LMark, LReason: string;
+  LFact: TFact;
+  LHeader: Boolean;
 begin
   LLines := TStringList.Create;
   try
@@ -1259,6 +1264,20 @@ begin
         else
           LLines.Add(LMark + AHypotheses[I].Evidence[J].Text);
       end;
+    end;
+    LHeader := False;
+    for I := 0 to AEngine.FactCount - 1 do
+    begin
+      LFact := AEngine.Fact(I);
+      if not LFact.Text.EndsWith(GoRuntimeMark) then
+        Continue;
+      if not LHeader then
+      begin
+        LLines.Add('');
+        LLines.Add('NOT COUNTED - every Go program brings this along (its run time and standard library), so it says nothing about this program:');
+        LHeader := True;
+      end;
+      LLines.Add('  . [' + LFact.Id + '] ' + Copy(LFact.Text, 1, Length(LFact.Text) - Length(GoRuntimeMark)) + '  (' + LFact.Where + ')');
     end;
     Result := LLines.Text;
   finally

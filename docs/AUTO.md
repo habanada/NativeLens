@@ -71,6 +71,13 @@ The step `hypotheses` also uses what a `pseudo` step of the same run read in the
 the author of a program, so they count as a kind of evidence of their own and never as a direct fact; a text in the code counts for less than a call. A program that
 searches for such things (a scanner) carries the same texts and can match many rules.
 
+### Go programs
+
+Every Go program carries its run time: it imports functions such as `SuspendThread`, `SetThreadContext` and `GetProcAddress`, and it contains encryption and
+parsing code of the standard library, even when the program itself does nothing. What is found only there is not counted: hits that consist of those imports alone,
+and capa matches that lie only in the run time or the standard library. The text report lists them apart under `NOT COUNTED`. A function that the code of the
+program or of a third-party module calls or names counts as before. A run time that was altered on purpose can pass this way; the entries stay visible in the report.
+
 ## Programs that are not part of NativeLens (optional)
 
 `7z.exe` (7-Zip) and `innoextract.exe` are only used when they are on the computer and only for the options `--extract` above. NativeLens does not ship them and works without them.

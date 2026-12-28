@@ -152,6 +152,61 @@ begin
   Result := True;
 end;
 
+// The length can come first: a string header is filled with `mov [base+d+w], length`, `lea reg, [text]`, `mov [base+d], reg` (w is the width of a pointer).
+// ALea is the place of the lea, ASize its length; False when the three do not fit together.
+function LengthBefore(const ABytes: TBytes; const ALea, ASize, ABegin, AEnd: NativeInt; const AWidth: Integer; out AValue: Cardinal): Boolean;
+var
+  LAt, LStore: NativeInt;
+  LReg, LModRM, LBase, LDisp, LBack: Integer;
+begin
+  Result := False;
+  AValue := 0;
+  LReg := (ABytes[ALea + ASize - 5] shr 3) and 7;
+  LStore := ALea + ASize;
+  if LStore + 6 > AEnd then Exit;
+  if AWidth = 8 then
+  begin
+    if not (ABytes[LStore] in [$48, $4C]) then Exit;
+    Inc(LStore);
+  end;
+  if ABytes[LStore] <> $89 then Exit;
+  LModRM := ABytes[LStore + 1];
+  if ((LModRM shr 3) and 7 <> LReg) or (LModRM shr 6 > 1) then Exit;
+  LBase := LModRM and 7;
+  LAt := LStore + 2;
+  if LBase = 4 then
+  begin
+    if ABytes[LAt] <> $24 then Exit;
+    Inc(LAt);
+  end;
+  LDisp := 0;
+  if LModRM shr 6 = 1 then
+    LDisp := ShortInt(ABytes[LAt])
+  else if LBase = 5 then
+    Exit;
+  // the store of the length directly before the lea: C7 modrm [24] disp8 imm32, with the displacement of the header's second half
+  for LBack := 7 to 8 do
+  begin
+    LAt := ALea - LBack - Ord(AWidth = 8) + 1;
+    if LAt < ABegin then Continue;
+    if AWidth = 8 then
+    begin
+      if not (ABytes[LAt] in [$48, $49]) then Continue;
+      Inc(LAt);
+    end;
+    if (ABytes[LAt] <> $C7) or (ABytes[LAt + 1] <> $40 or LBase) then Continue;
+    Inc(LAt, 2);
+    if LBase = 4 then
+    begin
+      if ABytes[LAt] <> $24 then Continue;
+      Inc(LAt);
+    end;
+    if (LAt + 5 <> ALea) or (ShortInt(ABytes[LAt]) <> LDisp + AWidth) then Continue;
+    AValue := U32At(ABytes, LAt + 1);
+    Exit(True);
+  end;
+end;
+
 procedure ScanCode(AImage: TDelphiImage; const ASection: TDelphiSection; const AMap: TGoStringMap);
 var
   LBytes: TBytes;
@@ -195,6 +250,12 @@ begin
     begin
       LStop := I + LSize + Window;
       if LStop > LEnd then LStop := LEnd;
+      if (LBytes[I] <> $B8) and (LSize >= 6) and LengthBefore(LBytes, I, LSize, ASection.Raw.Offset, LEnd, AImage.Width, LValue) and (LValue >= MinLength) and
+        (LValue <= MaxCodeLength) and TextPlace(AImage, LAddress, Integer(LValue), LOffset) then
+      begin
+        if not AMap.ContainsKey(LAddress) then AMap.Add(LAddress, Integer(LValue));
+      end
+      else
       for J := I + LSize to LStop - 1 do
         if LengthAt(LBytes, J, LEnd, LValue) and (LValue >= MinLength) and (LValue <= MaxCodeLength) and TextPlace(AImage, LAddress, Integer(LValue), LOffset) then
         begin

@@ -1666,7 +1666,7 @@ begin
               CollectPeFacts(LHypoModel, LHypoEngine);
               AddNetObfuscationFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.net.json'));
               AddNetNameFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.net.json'));
-              AddCapaFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.capa.json'));
+              AddCapaFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.capa.json'), LHypoModel.Bytes);
               AddFlossFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.floss.json'));
               // the data that decrypt-data read (a configuration that the file keeps encrypted, the addresses in it)
               AddDecryptedConfigFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.decrypt.decoded.txt'));
