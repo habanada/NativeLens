@@ -28,14 +28,25 @@ type
     // imported but not called in the code, 2 called apart, 3 one call chain, 4 one routine; CodeText says where
     CodeLevel: Integer;
     CodeText: string;
+    // every requirement of the rule was met by the name of a routine: names are chosen by the author and prove less than a call or a text
+    ByNamesOnly: Boolean;
+    // at least one requirement was met by a function (imported, or looked up by name), not by a text alone
+    ByFunction: Boolean;
   end;
 
   TCapabilityHits = TArray<TCapabilityHit>;
 
 // Imported function names (imports and delay imports) of the model.
 function CollectImportNames(const AModel: TPeModel): TArray<string>;
-// Capability rules matched by the import names and the (lower-case) strings.
-function FindCapabilities(const AImports: TArray<string>; const AStringsLower: TArray<string>): TCapabilityHits;
+// Capability rules matched by the import names, the (lower-case) strings and the (lower-case) names of the routines of the program.
+function FindCapabilities(const AImports: TArray<string>; const AStringsLower: TArray<string>; const ANamesLower: TArray<string> = nil): TCapabilityHits;
+// A rule in addition to the built-in ones (see NativeLens.CapabilityRules). ANeeds: requirements separated by ' + ', alternatives by '|'; "s:" is a text,
+// "n:" a part of a routine name, anything else an imported function. A rule with the category and name of another one is a second way to meet it.
+procedure AddCapabilityRule(const ACategory, AName: string; const ALevel: Integer; const ANeeds, ANote: string);
+
+var
+  // set by the unit that reads the rule files; called once, before the first matching
+  ExtraRulesLoader: procedure = nil;
 // Convenience: collects imports and strings from the model itself.
 function FindModelCapabilities(const AModel: TPeModel): TCapabilityHits;
 
@@ -178,6 +189,22 @@ const
       Needs: 's:system.reflection.assembly|s:assembly.load|s:dynamicmethod|s:ilgenerator'; Note: '')
     );
 
+var
+  ExtraRules: TArray<TRule>;
+
+procedure AddCapabilityRule(const ACategory, AName: string; const ALevel: Integer; const ANeeds, ANote: string);
+var
+  LRule: TRule;
+begin
+  LRule.Category := ACategory;
+  LRule.Name := AName;
+  LRule.Level := ALevel;
+  LRule.Needs := ANeeds;
+  LRule.Note := ANote;
+  SetLength(ExtraRules, Length(ExtraRules) + 1);
+  ExtraRules[High(ExtraRules)] := LRule;
+end;
+
 function NormalName(const AName: string): string;
 begin
   Result := LowerCase(Trim(AName));
@@ -216,14 +243,16 @@ begin
   Result := False;
 end;
 
-function FindWithRules(const ARules: array of TRule; const AImports: TArray<string>; const AStringsLower: TArray<string>): TCapabilityHits;
+function FindWithRules(const ARules: array of TRule; const AImports: TArray<string>; const AStringsLower: TArray<string>;
+  const ANamesLower: TArray<string> = nil): TCapabilityHits;
 var
   LImports: TDictionary<string, string>;
   LName: string;
   LRule: TRule;
   LNeeds, LAlternatives: TArray<string>;
   LNeed, LAlt, LFound, LEvidence, LActual: string;
-  LSatisfied, LAll: Boolean;
+  LSatisfied, LAll, LNamesOnly, LByFunction: Boolean;
+  LRoutine: string;
   LHit: TCapabilityHit;
   LList: TList<TCapabilityHit>;
 begin
@@ -236,6 +265,8 @@ begin
     begin
       LNeeds := LRule.Needs.Split([' + ']);
       LAll := True;
+      LNamesOnly := True;
+      LByFunction := False;
       LEvidence := '';
       for LNeed in LNeeds do
       begin
@@ -244,11 +275,23 @@ begin
         LAlternatives := LNeed.Split(['|']);
         for LAlt in LAlternatives do
         begin
-          if LAlt.StartsWith('s:') then
+          if LAlt.StartsWith('n:') then
+          begin
+            for LRoutine in ANamesLower do
+              if Pos(LowerCase(Copy(LAlt, 3, MaxInt)), LRoutine) > 0 then
+              begin
+                LSatisfied := True;
+                LFound := 'routine ' + LRoutine;
+                Break;
+              end;
+            if LSatisfied then Break;
+          end
+          else if LAlt.StartsWith('s:') then
           begin
             if HasString(AStringsLower, Copy(LAlt, 3, MaxInt)) then
             begin
               LSatisfied := True;
+              LNamesOnly := False;
               LFound := '"' + Copy(LAlt, 3, MaxInt) + '"';
               Break;
             end;
@@ -256,6 +299,8 @@ begin
           else if HasImport(LImports, LAlt, LActual) then
           begin
             LSatisfied := True;
+            LNamesOnly := False;
+            LByFunction := True;
             LFound := LActual;
             Break;
           end;
@@ -277,6 +322,8 @@ begin
         LHit.Level := LRule.Level;
         LHit.Evidence := LEvidence;
         LHit.Note := LRule.Note;
+        LHit.ByNamesOnly := LNamesOnly;
+        LHit.ByFunction := LByFunction;
         LList.Add(LHit);
       end;
     end;
@@ -342,12 +389,21 @@ begin
   end;
 end;
 
-function FindCapabilities(const AImports: TArray<string>; const AStringsLower: TArray<string>): TCapabilityHits;
+function FindCapabilities(const AImports: TArray<string>; const AStringsLower: TArray<string>; const ANamesLower: TArray<string>): TCapabilityHits;
 var
   LModern: TCapabilityHits;
   LList: TList<TCapabilityHit>;
   LHit: TCapabilityHit;
+  LLoader: procedure;
+  I: Integer;
+  LFound: Boolean;
 begin
+  if Assigned(ExtraRulesLoader) then
+  begin
+    LLoader := ExtraRulesLoader;
+    ExtraRulesLoader := nil;
+    LLoader;
+  end;
   LList := TList<TCapabilityHit>.Create;
   try
     for LHit in FindWithRules(Rules, AImports, AStringsLower) do
@@ -355,6 +411,19 @@ begin
     LModern := FindWithRules(ModernRules, AImports, AStringsLower);
     for LHit in LModern do
       LList.Add(LHit);
+    // a rule of a file is a further way to the same capability; a way through calls or texts wins over one through names alone
+    for LHit in FindWithRules(ExtraRules, AImports, AStringsLower, ANamesLower) do
+    begin
+      LFound := False;
+      for I := 0 to LList.Count - 1 do
+        if SameText(LList[I].Category, LHit.Category) and SameText(LList[I].Name, LHit.Name) then
+        begin
+          LFound := True;
+          if LList[I].ByNamesOnly and not LHit.ByNamesOnly then LList[I] := LHit;
+          Break;
+        end;
+      if not LFound then LList.Add(LHit);
+    end;
     LList.Sort(TComparer<TCapabilityHit>.Construct(
       function(const ALeft, ARight: TCapabilityHit): Integer
       begin

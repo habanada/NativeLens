@@ -41,7 +41,7 @@ procedure AddYaraFact(const AEngine: THypothesisEngine; const ARuleName, ATags: 
 // What the machine code of the program calls and names (the imports that its routines call, the strings that they refer to; see NativeLens.Pseudo.Run), read with the rules of
 // the capability scan: the same capabilities, but found in the code that the program runs through, not in a table. Each hit is a fact of the kind "code" with the tag of the
 // capability, so the engine counts it as the same observation with a second kind of evidence.
-procedure AddCodeFacts(const AEngine: THypothesisEngine; const AImportNames, AStrings: TArray<string>);
+procedure AddCodeFacts(const AEngine: THypothesisEngine; const AImportNames, AStrings: TArray<string>; const ARoutineNames: TArray<string> = nil);
 // The SHA-256 of the file (lower-case hex): the key under which the decisions of the analyst are kept.
 function HypothesisSampleKey(const ABytes: TBytes): string;
 // The hypotheses folder in the data folder of NativeLens.Config.
@@ -54,7 +54,7 @@ implementation
 uses
   System.Classes, System.IOUtils, System.Hash, System.JSON, NativeLens.Config, NativeLens.AutoIt, NativeLens.AutoItScript, System.StrUtils, System.Math,
   NativeLens.PeInfo, NativeLens.PeCapabilities, NativeLens.PeKind, NativeLens.PeKindDeep, NativeLens.PeInstallers, NativeLens.PeCarve,
-  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload;
+  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload, NativeLens.CapabilityRules;
 
 function HypothesisSampleKey(const ABytes: TBytes): string;
 var
@@ -339,8 +339,11 @@ begin
     AEngine.AddFact(fsString, 'str.base64', IntToStr(LBase64) + ' long Base64 text(s) in the file', 'e.g. ' + LFirstBase64, 1);
 end;
 
-procedure AddCodeFacts(const AEngine: THypothesisEngine; const AImportNames, AStrings: TArray<string>);
+procedure AddCodeFacts(const AEngine: THypothesisEngine; const AImportNames, AStrings: TArray<string>; const ARoutineNames: TArray<string>);
 var
+  LNamesLower: TArray<string>;
+  LText: string;
+  LCount: Integer;
   LNames, LLower: TArray<string>;
   I, P: Integer;
   LHit: TCapabilityHit;
@@ -355,11 +358,27 @@ begin
     else
       LNames[I] := AImportNames[I];
   end;
+  // a program that looks its functions up at run time (Go does it for most of them) names them in a text: such a text counts like an import that the code calls
+  LCount := Length(LNames);
+  SetLength(LNames, LCount + Length(AStrings));
+  for LText in AStrings do
+    if (Length(LText) >= 6) and (Length(LText) <= 64) and IsValidIdent(LText) then
+    begin
+      LNames[LCount] := LText;
+      Inc(LCount);
+    end;
+  SetLength(LNames, LCount);
+  SetLength(LNamesLower, Length(ARoutineNames));
+  for I := 0 to High(ARoutineNames) do
+    LNamesLower[I] := LowerCase(ARoutineNames[I]);
   SetLength(LLower, Length(AStrings));
   for I := 0 to High(AStrings) do
     LLower[I] := LowerCase(AStrings[I]);
-  for LHit in FindCapabilities(LNames, LLower) do
-    AddCodeCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level);
+  for LHit in FindCapabilities(LNames, LLower, LNamesLower) do
+    if LHit.ByNamesOnly then
+      AddNameCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level)
+    else
+      AddCodeCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level, LHit.ByFunction);
 end;
 
 // the findings of the net step that say the code was scrambled on purpose (control-flow flattening, junk code): facts of the hypothesis engine

@@ -1,0 +1,20 @@
+{
+  "capabilities": [
+    { "category": "Credentials", "name": "Reads stored credentials", "level": 2,
+      "needs": "s:from logins|s:moz_logins|s:password_value|s:from nssprivate", "note": "Queries of the password databases of browsers." },
+    { "category": "Credentials", "name": "Reads stored credentials", "level": 2,
+      "needs": "s:encrypted_value|s:moz_cookies|s:encrypted_token + s:cookies|s:token_service|s:sqlite", "note": "Cookies and tokens of browsers." },
+    { "category": "Credentials", "name": "Reads stored credentials", "level": 2,
+      "needs": "n:getchromelogins|n:getyandexlogins|n:getchromecookies|n:getgeckocookies|n:getdiscord|n:decryptchrome|n:getgeckomasterkey|n:getchromiummasterkey|n:getlogins|n:stealpasswords|n:getpasswords", "note": "" },
+    { "category": "Collection", "name": "Screen capture", "level": 1,
+      "needs": "n:screenshot|n:capturescreen|n:getscreen", "note": "" },
+    { "category": "Collection", "name": "Clipboard access", "level": 0,
+      "needs": "n:getclipboard|n:setclipboard", "note": "" },
+    { "category": "Network", "name": "Tunnels or hidden services", "level": 1,
+      "needs": "n:socks5|n:proxysocks|n:reversetunnel", "note": "" },
+    { "category": "Network", "name": "Remote command shell", "level": 2,
+      "needs": "n:sendshellcommand|n:shellcommand|n:reverseshell|n:remoteshell + n:recv|n:websocket|n:wss|n:socket|n:connect", "note": "A shell that is driven over the network. Remote administration tools do this too." },
+    { "category": "Credentials", "name": "Looks for crypto wallets and password vaults", "level": 2,
+      "needs": "s:atomicwallet|s:mymonero|s:\\exodus|s:wallet.dat|s:\\electrum + n:steal|n:grab|n:wallet|s:ledger", "note": "" }
+  ]
+}

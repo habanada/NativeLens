@@ -374,6 +374,8 @@ var
   LHypoCode: Boolean;
   LCodeOptions: TPseudoRunOptions;
   LCodeStats: TPseudoRunStats;
+  // what the step pseudo read in the code of this file: the step hypotheses uses it
+  LSeenImports, LSeenStrings, LSeenNames: TArray<string>;
   LCodeNote: string;
   LAiIndex: Integer;
   LCapHits: TCapabilityHits;
@@ -1472,6 +1474,12 @@ begin
           Say('  pseudo: --kb is ignored, this program was built without the knowledge base (define NL_KB, see kb\README.md)');
         {$ENDIF}
         LPseudoText := PseudoPascalOfFile(LBytes, LPseudoOptions, LPseudoStats, LPseudoNote);
+        if LPseudoStats.Lifted > 0 then
+        begin
+          LSeenImports := LPseudoStats.CodeImports;
+          LSeenStrings := LPseudoStats.CodeStrings;
+          LSeenNames := LPseudoStats.CodeNames;
+        end;
         if LPseudoStats.Lifted = 0 then
         begin
           // nothing was made: the reason is a failure of the step when routines were tried, or when a routine was asked for by its address
@@ -1630,12 +1638,14 @@ begin
                 PseudoPascalOfFile(LHypoModel.Bytes, LCodeOptions, LCodeStats, LCodeNote);
                 if LCodeStats.Lifted > 0 then
                 begin
-                  AddCodeFacts(LHypoEngine, LCodeStats.CodeImports, LCodeStats.CodeStrings);
+                  AddCodeFacts(LHypoEngine, LCodeStats.CodeImports, LCodeStats.CodeStrings, LCodeStats.CodeNames);
                   Say(Format('  hypotheses: the code of the program was read (%d routines, %d imports called)', [LCodeStats.Lifted, Length(LCodeStats.CodeImports)]));
                 end
                 else
                   Say('  hypotheses: the code of the program could not be followed' + IfThen(Trim(LCodeNote) <> '', ': ' + Trim(LCodeNote), ''));
               end;
+              if (not LHypoCode) and ((LSeenStrings <> nil) or (LSeenNames <> nil)) then
+                AddCodeFacts(LHypoEngine, LSeenImports, LSeenStrings, LSeenNames);
               for LYaraIndex := 0 to High(LYaraMatches) do
                 AddYaraFact(LHypoEngine, LYaraMatches[LYaraIndex].RuleName, '');
               LHypotheses := LHypoEngine.Evaluate;

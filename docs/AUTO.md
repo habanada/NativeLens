@@ -55,6 +55,22 @@ In an argument `{file}` `{name}` `{dir}` `{out}` `{kind}` are replaced.
 | `run <command>` or just `<command>` | - | runs the command (identifiers in `apps\NativeLens.GUI\COMMANDS.md`) |
 | `goto <place>`, `delay <ms>`, `quit` | - | go to an offset / `r:RVA` / `v:VA`, wait, close the program |
 
+## Capability rules of your own
+
+The capabilities (and with them the hypotheses and the ATT&CK hints) come from built-in rules and from every file `capability-rules*.json` in the folder
+`behavior` of the data folder or of a folder `data` next to or above the program (`data\behavior\capability-rules.json` in the repository).
+
+    { "capabilities": [ { "category": "Credentials", "name": "Reads stored credentials", "level": 2,
+                          "needs": "CryptUnprotectData|s:login data + s:sqlite", "note": "" } ] }
+
+`needs` is a list of requirements separated by ` + `, each with alternatives separated by `|`: `s:` is a text, `n:` a part of the name of a routine, anything
+else a function that is imported or looked up by its name. `level` is 0 (information), 1 (notable) or 2 (suspicious in combination). A rule with the category and
+name of a built-in one is a second way to the same capability.
+
+The step `hypotheses` also uses what a `pseudo` step of the same run read in the code: the functions, the texts and the names of the routines. Names are chosen by
+the author of a program, so they count as a kind of evidence of their own and never as a direct fact; a text in the code counts for less than a call. A program that
+searches for such things (a scanner) carries the same texts and can match many rules.
+
 ## Programs that are not part of NativeLens (optional)
 
 `7z.exe` (7-Zip) and `innoextract.exe` are only used when they are on the computer and only for the options `--extract` above. NativeLens does not ship them and works without them.

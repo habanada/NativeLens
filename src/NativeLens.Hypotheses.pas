@@ -31,7 +31,7 @@ uses
 
 type
   // what kind of evidence a fact is; "independent kinds" in the confidence rule are counted by this
-  TFactSource = (fsCapability, fsStructure, fsSignature, fsPacker, fsKind, fsRule, fsEmbedded, fsTimeline, fsString, fsCode, fsRuntime);
+  TFactSource = (fsCapability, fsStructure, fsSignature, fsPacker, fsKind, fsRule, fsEmbedded, fsTimeline, fsString, fsCode, fsRuntime, fsName);
 
   TFact = record
     Id: string;
@@ -96,7 +96,9 @@ type
 // ALevel is the level of a capability hit (0 information, 1 notable, 2 suspicious in combination).
 procedure AddCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer);
 // the same capability found in the machine code of the program (fsCode): another kind of evidence for the same observation, see the implementation
-procedure AddCodeCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer);
+procedure AddCodeCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer; const AByFunction: Boolean = True);
+// a capability that only the names of routines point to (fsName): a kind of evidence of its own, never a direct fact
+procedure AddNameCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer);
 // a structural finding of the analysis ("Section .text is writable and executable"); texts that mean nothing for a hypothesis add no fact
 procedure AddStructureText(const AEngine: THypothesisEngine; const AText: string);
 // a finding of the time stamp timeline
@@ -502,6 +504,7 @@ begin
     fsTimeline: Result := 'time stamps';
     fsString: Result := 'strings';
     fsCode: Result := 'code';
+    fsName: Result := 'routine names';
   else
     Result := 'run time';
   end;
@@ -570,7 +573,7 @@ end;
 // The same capability, seen in the machine code of the program (its calls and strings, see NativeLens.Pseudo.Index): the tag is the one of the capability scan, so the
 // engine reads it as the same observation seen a second time (no second set of points) with a second kind of evidence. The text differs, or the engine would merge
 // the two facts and the kind would be lost. A level 2 capability that the code calls is a direct fact (strength 3): it is no longer only a name in a table.
-procedure AddCodeCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer);
+procedure AddCodeCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer; const AByFunction: Boolean = True);
 var
   LStrength: Integer;
 begin
@@ -580,7 +583,22 @@ begin
   else
     LStrength := 3;
   end;
+  // a text that the code refers to shows less than a call: a program that looks for something (a scanner) carries the same texts
+  if not AByFunction and (LStrength > 2) then
+    LStrength := 2;
   AEngine.AddFact(fsCode, 'cap.' + TagSlug(ACategory) + '.' + TagSlug(AName), AName + ' (followed in the code of the program)', 'code of the program: ' + Shorten(AEvidence, 140), LStrength);
+end;
+
+procedure AddNameCapabilityFact(const AEngine: THypothesisEngine; const ACategory, AName, AEvidence: string; const ALevel: Integer);
+var
+  LStrength: Integer;
+begin
+  LStrength := ALevel;
+  if LStrength < 0 then
+    LStrength := 0;
+  if LStrength > 2 then
+    LStrength := 2;
+  AEngine.AddFact(fsName, 'cap.' + TagSlug(ACategory) + '.' + TagSlug(AName), AName + ' (from the names of routines)', 'names: ' + Shorten(AEvidence, 150), LStrength);
 end;
 
 procedure AddObfuscationFact(const AEngine: THypothesisEngine; const ATitle, AEvidence: string; const AStrength: Integer);

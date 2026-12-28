@@ -80,6 +80,8 @@ type
     // the names of the imports that the lifted code calls and the strings that it refers to (without repeats): what the hypotheses read as "followed in the code"
     CodeImports: TArray<string>;
     CodeStrings: TArray<string>;
+    // the names of the routines that have one (not the made-up ones)
+    CodeNames: TArray<string>;
     // AiExport: the files of the export (name and text) and one line about them
     ExportFiles: TExportFiles;
     ExportSummary: string;
@@ -1434,6 +1436,15 @@ begin
       SetLength(AStats.CodeImports, LCodeImports.Count);
       for I := 0 to LCodeImports.Count - 1 do
         AStats.CodeImports[I] := LCodeImports[I];
+      SetLength(AStats.CodeNames, Length(LRecords));
+      K := 0;
+      for I := 0 to High(LRecords) do
+        if (LRecords[I].Name <> '') and (Copy(LowerCase(LRecords[I].Name), 1, 4) <> 'sub_') then
+        begin
+          AStats.CodeNames[K] := LRecords[I].Name;
+          Inc(K);
+        end;
+      SetLength(AStats.CodeNames, K);
       SetLength(AStats.CodeStrings, LCodeStrings.Count);
       for I := 0 to LCodeStrings.Count - 1 do
         AStats.CodeStrings[I] := LCodeStrings[I];

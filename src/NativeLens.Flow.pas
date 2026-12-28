@@ -226,8 +226,8 @@ begin
     'if not pe: shellcode' + sLineBreak +
     'ioc' + sLineBreak +
     '# the reading of the code and the report for an outside reader (a person or a language model): one folder <name>.ai with AI-REPORT.md as the entry' + sLineBreak +
-    'if pe: hypotheses --no-states' + sLineBreak +
     'if pe: pseudo --ai' + sLineBreak +
+    'if pe: hypotheses --no-states' + sLineBreak +
     'if pe: ai-bundle' + sLineBreak;
 end;
 
