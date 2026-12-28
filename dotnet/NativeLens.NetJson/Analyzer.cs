@@ -404,6 +404,10 @@ static class Analyzer
         result["obfuscation"] = new JsonObject();
         Step("obfuscation", () => result["obfuscation"] = Obfuscation(md, names, result["resources"] as JsonArray ?? new JsonArray(), findings));
         Step("names", () => AddNameAnomalies(md, anomalies));
+        // the names of the methods, for rules that look at names; names the compiler made (angle brackets) and constructors say nothing
+        Step("method names", () => result["methodNames"] = new JsonArray(records.Values.Select(r => r.Body.Name)
+            .Where(name => !name.Contains('<') && !name.EndsWith(".ctor", StringComparison.Ordinal) && !name.EndsWith(".cctor", StringComparison.Ordinal))
+            .Distinct().Take(20000).Select(name => (JsonNode?)JsonValue.Create(name)).ToArray()));
 
         if (options.Methods)
         {

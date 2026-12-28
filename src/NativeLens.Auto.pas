@@ -51,7 +51,7 @@ uses
   System.Classes, System.IOUtils, System.JSON, System.StrUtils, System.Math, System.Hash, NativeLens.Config,
   NativeLens.PeJson, NativeLens.PeReport, NativeLens.Delphi, NativeLens.Delphi.Deep, NativeLens.Delphi.View, NativeLens.PeKindDeep,
   NativeLens.NetAnalysis, NativeLens.Nsis, NativeLens.SevenZip, NativeLens.Installers, NativeLens.StringDecrypt, NativeLens.Visibility, NativeLens.Delphi.Binary, NativeLens.Delphi.Image, NativeLens.Log, NativeLens.AutoIt, NativeLens.AutoItScript, NativeLens.Matlab, NativeLens.Delphi.Payloads, NativeLens.YaraScan, Yara,
-  NativeLens.PeTree, NativeLens.PeCapabilities, NativeLens.Attack, NativeLens.Ioc, NativeLens.Documents, NativeLens.Shellcode, NativeLens.YaraGen, NativeLens.Hypotheses, NativeLens.Hypotheses.Collect, NativeLens.Pseudo.Run, NativeLens.Pseudo.Export, NativeLens.AiBundle, NativeLens.PeInfo,
+  NativeLens.PeTree, NativeLens.PeCapabilities, NativeLens.Attack, NativeLens.Ioc, NativeLens.Documents, NativeLens.Shellcode, NativeLens.YaraGen, NativeLens.Hypotheses, NativeLens.Hypotheses.Collect, NativeLens.Pseudo.GoTexts, NativeLens.Pseudo.Run, NativeLens.Pseudo.Export, NativeLens.AiBundle, NativeLens.PeInfo,
   NativeLens.HexSteps, NativeLens.HexRegions, NativeLens.EncodedBlobs, NativeLens.Delphi.EmuUnpack, NativeLens.ExternalTool, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.ExifToolReader, NativeLens.Delphi.Unwrap, NativeLens.KbPath, NativeLens.Settings, NativeLens.TransformSolve, NativeLens.SolveParallel, NativeLens.SolveBlocks,
   System.Generics.Collections{$IFDEF NL_KB}, NativeLens.Pseudo.KbHints{$ENDIF};
 
@@ -374,6 +374,10 @@ var
   LHypoCode: Boolean;
   LCodeOptions: TPseudoRunOptions;
   LCodeStats: TPseudoRunStats;
+  LCapaForce: Boolean;
+  LCapaMaxMb, LCapaSize: Int64;
+  LCapaStream: TFileStream;
+  LCapaNumber: string;
   // what the step pseudo read in the code of this file: the step hypotheses uses it
   LSeenImports, LSeenStrings, LSeenNames: TArray<string>;
   LCodeNote: string;
@@ -1130,8 +1134,45 @@ begin
       begin
         // capa of Mandiant (Apache 2.0) is not part of NativeLens: it is run from where the user put it (tools\capa\capa.exe next to the program, paths.capa of settings.json, the search path). It reads
         // the file; the JSON that it writes is kept as <name>.capa.json and the rules that matched become facts of the hypotheses. Without capa the step says so once and goes on.
+        // capa takes many minutes on large files (a Go program carries its whole run time): above a size it only runs when it is asked for
+        LCapaForce := ConfigFlag('capa.force');
+        LCapaMaxMb := ConfigInt('capa.maxMb', 8, 1, 4096);
+        while TakeOption(LArg, LOption) do
+        begin
+          if LOption = '--force' then LCapaForce := True
+          else if (LOption = '--max-mb') and (Trim(LArg) <> '') then
+          begin
+            // the number is the first word; other options can follow it
+            LCapaNumber := Trim(LArg);
+            LArg := '';
+            if Pos(' ', LCapaNumber) > 0 then
+            begin
+              LArg := Trim(Copy(LCapaNumber, Pos(' ', LCapaNumber) + 1, MaxInt));
+              LCapaNumber := Copy(LCapaNumber, 1, Pos(' ', LCapaNumber) - 1);
+            end;
+            LCapaMaxMb := StrToInt64Def(LCapaNumber, -1);
+            if LCapaMaxMb < 1 then
+              raise Exception.Create('--max-mb needs a number of at least 1');
+          end
+          else
+            raise Exception.Create('unknown option ' + LOption + ' (--force --max-mb <n>)');
+        end;
         LToolExe := FindExternalTool(etCapa);
-        if LToolExe = '' then
+        if LToolExe <> '' then
+        begin
+          LCapaStream := TFileStream.Create(AFile, fmOpenRead or fmShareDenyNone);
+          try
+            LCapaSize := LCapaStream.Size;
+          finally
+            LCapaStream.Free;
+          end;
+        end
+        else
+          LCapaSize := 0;
+        if (LToolExe <> '') and not LCapaForce and (LCapaSize > LCapaMaxMb * 1024 * 1024) then
+          Say(Format('  capa: not run: the file has %.1f MB, more than %d MB (run it with "capa --force", --capa-force of NativeLens.Auto, or capa.force in settings.json)',
+            [LCapaSize / (1024 * 1024), LCapaMaxMb]))
+        else if LToolExe = '' then
         begin
           if not GCapaWarned then
             Say('  capa: not run: capa is not installed (capa.exe in the folder tools\capa next to the program, or paths.capa of settings.json)');
@@ -1624,6 +1665,7 @@ begin
               LHypoKey := HypothesisSampleKey(LHypoModel.Bytes);
               CollectPeFacts(LHypoModel, LHypoEngine);
               AddNetObfuscationFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.net.json'));
+              AddNetNameFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.net.json'));
               AddCapaFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.capa.json'));
               AddFlossFacts(LHypoEngine, ReadResult(ExtractFileName(AFile) + '.floss.json'));
               // the data that decrypt-data read (a configuration that the file keeps encrypted, the addresses in it)
@@ -2091,6 +2133,7 @@ begin
         LIocInput.ExtraText := LIocInput.ExtraText + sLineBreak + ReadResult(ExtractFileName(AFile) + '.document.decoded.txt');
         // the data that the step decrypt-data decoded (configurations, addresses)
         LIocInput.ExtraText := LIocInput.ExtraText + sLineBreak + ReadResult(ExtractFileName(AFile) + '.decrypt.decoded.txt');
+        LIocInput.TextEnds := GoTextEndsOf(LIocInput.Bytes);
         LIocItems := FindIocs(LIocInput);
         LTarget := Target('{name}.ioc.csv');
         WriteUtf8(LTarget, IocCsv(LIocItems));

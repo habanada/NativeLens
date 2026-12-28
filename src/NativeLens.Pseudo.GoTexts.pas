@@ -15,7 +15,7 @@ unit NativeLens.Pseudo.GoTexts;
 interface
 
 uses
-  {$IFDEF FPC}SysUtils, Generics.Collections{$ELSE}System.SysUtils, System.Generics.Collections{$ENDIF}, NativeLens.Delphi.Binary, NativeLens.Delphi.Image;
+  {$IFDEF FPC}SysUtils, Generics.Collections{$ELSE}System.SysUtils, System.Generics.Collections{$ENDIF}, NativeLens.Delphi.Binary, NativeLens.Delphi.Image, NativeLens.Pseudo.GoCut;
 
 type
   // address of the first byte -> length in bytes
@@ -26,11 +26,27 @@ function FindGoStrings(AImage: TDelphiImage): TGoStringMap;
 // The text of ALength bytes at AAddress (UTF-8); False when the bytes are not there or are not text.
 function GoStringAt(AImage: TDelphiImage; const AAddress: UInt64; const ALength: Integer; out AText: string): Boolean;
 
+type
+  // where the known texts of a Go program lie in the file: a search that ran over the joined texts can cut its find at the end of the one it starts in
+  TGoTextEnds = record
+    Starts, Ends: TArray<NativeInt>;
+    // the number of bytes from AOffset to the end of the text that holds it; -1 when no known text does
+    function Remaining(const AOffset: Int64): Integer;
+  end;
+
+// Empty for a file that is no Go program.
+function GoTextEndsOf(const ABytes: TBytes): TGoTextEnds;
+
+// The address of a web address or a path, cut at the end of its Go text; '' when nothing but the scheme is left.
+function CutAtGoText(const AEnds: TGoTextEnds; const AValue: string; const AOffset: Int64): string;
+
 implementation
 
 const
   MinLength = 2;
   MaxLength = 4096;
+  // the longest text that the code can name (encoded data kept as a text)
+  MaxCodeLength = 16 * 1024 * 1024;
   // how far behind the instruction with the address the one with the length may start
   Window = 24;
 
@@ -75,7 +91,7 @@ var
 begin
   Result := False;
   AOffset := 0;
-  if (ALength < 1) or (ALength > MaxLength) then Exit;
+  if (ALength < 1) or (ALength > MaxCodeLength) then Exit;
   if not AImage.VAToRVA(AAddress, LRva) then Exit;
   if AImage.IsCode(LRva) or not AImage.Map(LRva, ALength, LSpan) then Exit;
   AOffset := LSpan.Offset;
@@ -180,7 +196,7 @@ begin
       LStop := I + LSize + Window;
       if LStop > LEnd then LStop := LEnd;
       for J := I + LSize to LStop - 1 do
-        if LengthAt(LBytes, J, LEnd, LValue) and (LValue >= MinLength) and (LValue <= MaxLength) and TextPlace(AImage, LAddress, Integer(LValue), LOffset) then
+        if LengthAt(LBytes, J, LEnd, LValue) and (LValue >= MinLength) and (LValue <= MaxCodeLength) and TextPlace(AImage, LAddress, Integer(LValue), LOffset) then
         begin
           if not AMap.ContainsKey(LAddress) then AMap.Add(LAddress, Integer(LValue));
           Break;
@@ -216,6 +232,83 @@ begin
       if not AMap.ContainsKey(LAddress) then AMap.Add(LAddress, Integer(LValue));
     Inc(I, LWidth);
   end;
+end;
+
+function TGoTextEnds.Remaining(const AOffset: Int64): Integer;
+var
+  L, R, M: Integer;
+begin
+  Result := -1;
+  L := 0;
+  R := High(Starts);
+  while L <= R do
+  begin
+    M := L + (R - L) div 2;
+    if Starts[M] <= AOffset then L := M + 1 else R := M - 1;
+  end;
+  if (R >= 0) and (AOffset < Ends[R]) then
+    Result := Integer(Ends[R] - AOffset);
+end;
+
+function GoTextEndsOf(const ABytes: TBytes): TGoTextEnds;
+var
+  LImage: TDelphiImage;
+  LMap: TGoStringMap;
+  LPair: TPair<UInt64, Integer>;
+  LOffset: NativeInt;
+  LByPlace: TDictionary<NativeInt, Integer>;
+  LPlaces: TList<NativeInt>;
+  I: Integer;
+begin
+  Result := Default(TGoTextEnds);
+  try
+    LImage := TDelphiImage.Create(ABytes);
+    try
+      if not LooksLikeGo(LImage) then Exit;
+      LMap := FindGoStrings(LImage);
+      LByPlace := TDictionary<NativeInt, Integer>.Create;
+      LPlaces := TList<NativeInt>.Create;
+      try
+        for LPair in LMap do
+          if TextPlace(LImage, LPair.Key, LPair.Value, LOffset) and not LByPlace.ContainsKey(LOffset) then
+          begin
+            LByPlace.Add(LOffset, LPair.Value);
+            LPlaces.Add(LOffset);
+          end;
+        LPlaces.Sort;
+        SetLength(Result.Starts, LPlaces.Count);
+        SetLength(Result.Ends, LPlaces.Count);
+        for I := 0 to LPlaces.Count - 1 do
+        begin
+          Result.Starts[I] := LPlaces[I];
+          Result.Ends[I] := LPlaces[I] + LByPlace[LPlaces[I]];
+        end;
+      finally
+        LPlaces.Free;
+        LByPlace.Free;
+        LMap.Free;
+      end;
+    finally
+      LImage.Free;
+    end;
+  except
+    on Exception do
+      Result := Default(TGoTextEnds);
+  end;
+end;
+
+function CutAtGoText(const AEnds: TGoTextEnds; const AValue: string; const AOffset: Int64): string;
+var
+  LLeft, P: Integer;
+begin
+  Result := AValue;
+  if AOffset < 0 then Exit;
+  LLeft := AEnds.Remaining(AOffset);
+  if (LLeft < 0) or (LLeft >= Length(AValue)) then Exit;
+  Result := Copy(AValue, 1, LLeft);
+  P := Pos('://', Result);
+  if (P > 0) and (Length(Result) < P + 5) then
+    Result := '';
 end;
 
 function FindGoStrings(AImage: TDelphiImage): TGoStringMap;

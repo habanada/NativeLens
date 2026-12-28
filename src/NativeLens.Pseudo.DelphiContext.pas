@@ -918,6 +918,9 @@ begin
   begin
     if FGoStrings = nil then FGoStrings := FindGoStrings(FImage);
     if FGoStrings.TryGetValue(AAddress, LLength) then Result := GoStringAt(FImage, AAddress, LLength, AText);
+    // a very long text (data kept in an encoding) is named with its size and its start, so that the routine that uses it is seen
+    if Result and (Length(AText) > 4096) then
+      AText := '[text of ' + IntToStr(Length(AText)) + ' characters at 0x' + IntToHex(AAddress, 1) + ', starts "' + Copy(AText, 1, 32) + '"]';
     Exit;
   end;
   if (AAddress - FBase >= 12) and Bytes(AAddress - 12, 12, LHead) then

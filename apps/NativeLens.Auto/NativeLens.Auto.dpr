@@ -117,6 +117,7 @@ begin
   Say('  --verbose    also write the details to NativeLens.log');
   Say('  --quiet      no output, only the exit code (0 all ok, 1 a step failed, 2 wrong call)');
   Say('  --extract-embedded  write the PE files that lie inside a file (as .bin in <name>.embedded) the programs of an NSIS installer (in <name>.nsis; 7z.exe if it must) and the stub, the payload and the programs of other installers and self-extractors (in <name>.installer) and run the flow on each of them (two levels deep); nothing is run');
+  Say('  --capa-force  run capa on large files too (without it capa is left out above 8 MB, capa.maxMb in settings.json)');
   Say('  --emu-inprocess  without NativeLens.EmuWorker.exe, interpret the loaders of packed files inside this program (off by default: then they are not unpacked)');
   Say('  --emu-engine basic|advanced|auto  which interpreter carries out the loaders of packed files: the basic one, the advanced one (more instructions, audit log) or auto (default): basic first, advanced as the second way and its diagnosis in the note');
   Say('  --pe-limit <name>=<number>  a limit of the PE parsers (repeatable; also the entry scan.peLimits of settings.json): ' + PeTreeLimitNames + '. A limit that is reached is told in the report.');
@@ -176,6 +177,8 @@ begin
       if not (SameText(ParamStr(I), 'basic') or SameText(ParamStr(I), 'advanced') or SameText(ParamStr(I), 'auto')) then Exit;
       SetConfigOverride('emulation.engine', LowerCase(ParamStr(I)));
     end
+    else if SameText(LArg, '--capa-force') then
+      SetConfigOverride('capa.force', 'true')
     else if SameText(LArg, '--extract-embedded') then
       GExtractEmbedded := True
     else if (SameText(LArg, 'help') or (LArg = '/?') or (LArg = '?')) and not FileExists(LArg) and not DirectoryExists(LArg) then

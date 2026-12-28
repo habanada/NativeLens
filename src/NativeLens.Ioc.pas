@@ -17,7 +17,7 @@ unit NativeLens.Ioc;
 interface
 
 uses
-  {$IFDEF FPC}SysUtils{$ELSE}System.SysUtils{$ENDIF};
+  {$IFDEF FPC}SysUtils{$ELSE}System.SysUtils{$ENDIF}, NativeLens.Pseudo.GoTexts;
 
 type
   TIocItem = record
@@ -34,6 +34,7 @@ type
     Bytes: TBytes;
     Sha256, Sha1, Md5, Imphash: string;   // as the caller has them; empty ones are left out
     ExtraText: string;                    // more text to read, lines separated; source "extra"
+    TextEnds: TGoTextEnds;                // a Go program: where its texts end (they have no terminating zero)
   end;
 
 // every indicator of the input, each kind at most 500 times, same value only once; order: hashes first, then by kind and offset
@@ -736,6 +737,37 @@ begin
   Result := 99;
 end;
 
+// A Go program: a web address or a path that was read over the end of its text is cut there; what is then empty or there already is left out.
+procedure CutGoItems(var AItems: TIocItems; const AEnds: TGoTextEnds);
+var
+  I, J, LCount: Integer;
+  LValue: string;
+  LHave: Boolean;
+begin
+  if Length(AEnds.Starts) = 0 then Exit;
+  LCount := 0;
+  for I := 0 to High(AItems) do
+  begin
+    if (AItems[I].Kind = 'url') or (AItems[I].Kind = 'path') then
+    begin
+      LValue := CutAtGoText(AEnds, AItems[I].Value, AItems[I].Offset);
+      if LValue = '' then Continue;
+      LHave := False;
+      for J := 0 to LCount - 1 do
+        if (AItems[J].Kind = AItems[I].Kind) and (AItems[J].Value = LValue) then
+        begin
+          LHave := True;
+          Break;
+        end;
+      if LHave then Continue;
+      AItems[I].Value := LValue;
+    end;
+    AItems[LCount] := AItems[I];
+    Inc(LCount);
+  end;
+  SetLength(AItems, LCount);
+end;
+
 function FindIocs(const AInput: TIocInput): TIocItems;
 var
   LColl: TCollector;
@@ -768,6 +800,7 @@ begin
     end;
     SetLength(LColl.Items, LColl.Count);
     Result := LColl.Items;
+    CutGoItems(Result, AInput.TextEnds);
   finally
     LColl.Free;
   end;

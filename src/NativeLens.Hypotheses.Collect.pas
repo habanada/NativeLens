@@ -42,6 +42,8 @@ procedure AddYaraFact(const AEngine: THypothesisEngine; const ARuleName, ATags: 
 // the capability scan: the same capabilities, but found in the code that the program runs through, not in a table. Each hit is a fact of the kind "code" with the tag of the
 // capability, so the engine counts it as the same observation with a second kind of evidence.
 procedure AddCodeFacts(const AEngine: THypothesisEngine; const AImportNames, AStrings: TArray<string>; const ARoutineNames: TArray<string> = nil);
+// The names of the methods of a .NET assembly (the list methodNames of the JSON of the net step) against the rules that look at names. Does nothing for an empty text.
+procedure AddNetNameFacts(const AEngine: THypothesisEngine; const ANetJson: string);
 // The SHA-256 of the file (lower-case hex): the key under which the decisions of the analyst are kept.
 function HypothesisSampleKey(const ABytes: TBytes): string;
 // The hypotheses folder in the data folder of NativeLens.Config.
@@ -54,7 +56,7 @@ implementation
 uses
   System.Classes, System.IOUtils, System.Hash, System.JSON, NativeLens.Config, NativeLens.AutoIt, NativeLens.AutoItScript, System.StrUtils, System.Math,
   NativeLens.PeInfo, NativeLens.PeCapabilities, NativeLens.PeKind, NativeLens.PeKindDeep, NativeLens.PeInstallers, NativeLens.PeCarve,
-  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload, NativeLens.CapabilityRules;
+  NativeLens.Ioc, NativeLens.CapaReader, NativeLens.FlossReader, NativeLens.PeAuthenticode, NativeLens.PeTimeline, NativeLens.PeExtras, NativeLens.PeStringIntel, NativeLens.WinImageCheck, NativeLens.PeSideload, NativeLens.CapabilityRules, NativeLens.Pseudo.GoTexts;
 
 function HypothesisSampleKey(const ABytes: TBytes): string;
 var
@@ -285,8 +287,10 @@ var
   LInput: TIocInput;
   LIoc: TIocItem;
   LMasked: Integer;
+  LEnds: TGoTextEnds;
 begin
   LStrings := ExtractStrings(AModel.Bytes, 5, 60000);
+  LEnds := GoTextEndsOf(AModel.Bytes);
   LUrls := 0;
   LIps := 0;
   LBase64 := 0;
@@ -296,7 +300,7 @@ begin
         if not IsNoiseUrl(LStrings[I].Text) then
         begin
           if LUrls = 0 then
-            LFirstUrl := Shorten(LStrings[I].Text, 100);
+            LFirstUrl := Shorten(CutAtGoText(LEnds, LStrings[I].Text, LStrings[I].Offset), 100);
           Inc(LUrls);
         end;
       skIpAddress:
@@ -318,6 +322,7 @@ begin
   // web addresses that the file keeps masked with one byte (the indicator scan finds them by the pattern of "http")
   LInput.FileName := '';
   LInput.Bytes := AModel.Bytes;
+  LInput.TextEnds := LEnds;
   LInput.Sha256 := '';
   LInput.Sha1 := '';
   LInput.Md5 := '';
@@ -379,6 +384,34 @@ begin
       AddNameCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level)
     else
       AddCodeCapabilityFact(AEngine, LHit.Category, LHit.Name, LHit.Evidence, LHit.Level, LHit.ByFunction);
+end;
+
+procedure AddNetNameFacts(const AEngine: THypothesisEngine; const ANetJson: string);
+var
+  LValue: TJSONValue;
+  LList: TJSONArray;
+  LNames: TArray<string>;
+  I: Integer;
+begin
+  if ANetJson = '' then
+    Exit;
+  try
+    LValue := TJSONObject.ParseJSONValue(ANetJson);
+  except
+    Exit;
+  end;
+  if LValue = nil then
+    Exit;
+  try
+    if not ((LValue is TJSONObject) and TJSONObject(LValue).TryGetValue<TJSONArray>('methodNames', LList)) then
+      Exit;
+    SetLength(LNames, LList.Count);
+    for I := 0 to LList.Count - 1 do
+      LNames[I] := LList.Items[I].Value;
+    AddCodeFacts(AEngine, nil, nil, LNames);
+  finally
+    LValue.Free;
+  end;
 end;
 
 // the findings of the net step that say the code was scrambled on purpose (control-flow flattening, junk code): facts of the hypothesis engine

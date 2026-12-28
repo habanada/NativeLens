@@ -115,6 +115,8 @@ var
   LIn, LOut, LErr: THandle;
   LCommand, LDir: string;
   LWait: Cardinal;
+  LJob: THandle;
+  LLimits: TJobObjectExtendedLimitInformation;
 begin
   Result := False;
   AExitCode := 0;
@@ -150,16 +152,31 @@ begin
     LDir := AWorkDir;
     if LDir = '' then
       LDir := ExtractFilePath(AExe);
-    if not CreateProcessW(nil, PWideChar(LCommand), nil, nil, True, CREATE_NO_WINDOW, nil, PWideChar(LDir), LStartup, LInfo) then
+    // a job holds the program and what it starts: a tool packed with PyInstaller (capa) is a starter and a second process that does the work
+    LJob := CreateJobObject(nil, nil);
+    if LJob <> 0 then
+    begin
+      FillChar(LLimits, SizeOf(LLimits), 0);
+      LLimits.BasicLimitInformation.LimitFlags := JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+      SetInformationJobObject(LJob, JobObjectExtendedLimitInformation, @LLimits, SizeOf(LLimits));
+    end;
+    if not CreateProcessW(nil, PWideChar(LCommand), nil, nil, True, CREATE_NO_WINDOW or CREATE_SUSPENDED, nil, PWideChar(LDir), LStartup, LInfo) then
     begin
       AMessage := 'the program could not be started (error ' + IntToStr(GetLastError) + ')';
+      if LJob <> 0 then CloseHandle(LJob);
       Exit;
     end;
     try
+      if (LJob <> 0) and not AssignProcessToJobObject(LJob, LInfo.hProcess) then
+      begin
+        CloseHandle(LJob);
+        LJob := 0;
+      end;
+      ResumeThread(LInfo.hThread);
       LWait := WaitForSingleObject(LInfo.hProcess, ATimeoutMs);
       if LWait = WAIT_TIMEOUT then
       begin
-        TerminateProcess(LInfo.hProcess, 1);
+        if LJob <> 0 then TerminateJobObject(LJob, 1) else TerminateProcess(LInfo.hProcess, 1);
         WaitForSingleObject(LInfo.hProcess, 5000);
         AMessage := 'stopped after ' + IntToStr(ATimeoutMs div 1000) + ' seconds';
         Exit;
@@ -167,6 +184,7 @@ begin
       GetExitCodeProcess(LInfo.hProcess, AExitCode);
       Result := True;
     finally
+      if LJob <> 0 then CloseHandle(LJob);
       CloseHandle(LInfo.hThread);
       CloseHandle(LInfo.hProcess);
     end;
