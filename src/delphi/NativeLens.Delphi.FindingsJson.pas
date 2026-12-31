@@ -4,6 +4,8 @@ unit NativeLens.Delphi.FindingsJson;
 
 {$IFDEF FPC}{$MODE DELPHIUNICODE}{$ENDIF}
 {$B-}
+// Free Pascal only: BoolToStr with two strings does not exist in Delphi. "Delphi" in the unit name stands for the
+// analysed programs, not for the compiler.
 
 // The findings of the per-function rules as JSON for the event export: one entry per finding with the category (execution, persistence, collection,
 // injection, downloader, impact, privilege), the severity, the function (address, name where known) and the evidence with the address of the instruction.

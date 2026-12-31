@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Selahattin Erkoc
 program UpxDamageTool;
 {$IFDEF FPC}{$MODE DELPHIUNICODE}{$ENDIF}
+// Free Pascal only: QWord and GetTickCount64 are used without the units Delphi would need.
 // UpxDamageTool <upx packed file>: the compressed data are cut at many places and changed at many places; UpxUnpackStatic must come back every time (a stream that ends inside a
 // number made the decoder loop for ever once). Prints "ok <cases>" and the longest time in milliseconds. Nothing is run.
 uses SysUtils, Classes, NativeLens.Delphi.UpxUnpack;
