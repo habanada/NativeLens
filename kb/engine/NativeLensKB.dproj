@@ -59,7 +59,7 @@
         <SanitizedProjectName>NativeLensKB</SanitizedProjectName>
         <VerInfo_Locale>1031</VerInfo_Locale>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - knowledge base builder;FileVersion=0.1.0.0;InternalName=NativeLensKB;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLensKB.exe;ProductName=NativeLens;ProductVersion=0.1.0.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - knowledge base builder;FileVersion=0.1.1.0;InternalName=NativeLensKB;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLensKB.exe;ProductName=NativeLens;ProductVersion=0.1.1.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
         <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
         <Icns_MainIcns>$(BDS)\bin\delphi_PROJECTICNS.icns</Icns_MainIcns>
@@ -122,7 +122,7 @@
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
         <BT_BuildType>Debug</BT_BuildType>
-        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - knowledge base builder;FileVersion=0.1.0.0;InternalName=NativeLensKB;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLensKB.exe;ProductName=NativeLens;ProductVersion=0.1.0.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - knowledge base builder;FileVersion=0.1.1.0;InternalName=NativeLensKB;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLensKB.exe;ProductName=NativeLens;ProductVersion=0.1.1.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
         <VerInfo_Locale>1033</VerInfo_Locale>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">

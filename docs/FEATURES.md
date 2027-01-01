@@ -64,7 +64,7 @@ Process list and tree, modules, threads, handles, network connections, memory re
 
 ## Editing PE files
 
-Repair of headers, checksum, file alignment, rebase, size, imports, unbinding, patches, comments. The changes are made on the bytes in the window and written with Save as. See [PE-EDITING.md](PE-EDITING.md).
+Repair of headers, checksum, file alignment, rebase, size, imports, unbinding, deleting a resource, patches, comments. The changes are made on the bytes in the window and written with Save as. See [PE-EDITING.md](PE-EDITING.md).
 
 ## Repairing old programs (Restore)
 
@@ -77,7 +77,7 @@ Repair of headers, checksum, file alignment, rebase, size, imports, unbinding, p
 
 ## Using the parts in other programs
 
-The PE parser, the transformation chain, the Pascal-like reading of code, the DLL and the Python binding can be used without the windows. See [COMPONENTS.md](COMPONENTS.md).
+The PE parser, the transformation chain, the Pascal-like reading of code, the DLL and the Python binding can be used without the windows. PE files can be created (`NativeLens.PeBuilder`) and edited (`NativeLens.PeImage`) from Delphi code. See [COMPONENTS.md](COMPONENTS.md).
 
 ## What it does not do
 

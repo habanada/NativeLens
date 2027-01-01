@@ -36,6 +36,39 @@ The model also offers `RvaToOffset`, `FindResource` and the tree of fields (`Roo
 
 `NativeLens.PeJson` turns a model into JSON (`PeFileToJson`, `PeModelToJson`). It also needs `NativeLens.PeInfo` and the signature code of NativeStack, which use Windows APIs.
 
+## Editing and creating PE files
+
+`NativeLens.PeImage` holds one PE image in memory and offers sections, data directories, reading and writing by RVA, imports (add, rename, redirect), exports, relocations, resources (set, delete), overlay, rebase, realign and header repair through one object. `NativeLens.PeBuilder` creates a new file (32 or 64 bit, program or DLL). Neither of them loads or runs a file.
+
+```pascal
+uses NativeLens.PeBuilder, NativeLens.PeImage;
+
+var
+  LBuilder: TPeBuilder;
+  LImage: TPeImage;
+  LText: Integer;
+begin
+  LBuilder := TPeBuilder.Create(True, True);            // 64 bit DLL
+  try
+    LBuilder.DllName := 'answer.dll';
+    // mov eax, 42 / ret
+    LText := LBuilder.AddSection('.text', PeSectionCode, TBytes.Create($B8, $2A, 0, 0, 0, $C3));
+    LBuilder.AddExport('Answer', LText, 0);
+    LImage := TPeImage.Create(LBuilder.Build);
+    try
+      LImage.AddImport('kernel32.dll', ['Sleep']);
+      LImage.SaveToFile('answer.dll');
+    finally
+      LImage.Free;
+    end;
+  finally
+    LBuilder.Free;
+  end;
+end;
+```
+
+The units and what they need are in the source package `NativeLens-PE-library-src` of each release.
+
 ## The transformation chain
 
 `NativeLens.Transform` runs steps such as `xor 5a | unbase64 | inflate | aes <key> <iv>` on a byte array. Units (seven, only the run time library): `NativeLens.Transform`, `NativeLens.TransformCrypto`, `NativeLens.TransformPack`, `NativeLens.Sosemanuk`, `NativeLens.Blowfish`, `NativeLens.Inflate`, `NativeLens.Base85`.

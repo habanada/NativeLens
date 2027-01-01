@@ -1,6 +1,6 @@
 <p align="center"><img src="img/logo.png" alt="NativeLens" width="240"></p>
 
-# NativeLens (0.1.0-alpha)
+# NativeLens (0.1.1-alpha)
 
 NativeLens reads Windows programs (PE files) **without running them** and writes down what it can see: how the file is built, what kind of program it is, which parts are the program and which are the compiler's libraries, what the code does as readable Pascal-like text, and statements to check ("hypotheses") with the evidence for and against them. It is written in Delphi for Delphi programs first and also reads .NET, C/C++, Rust, Go, AutoIt, MATLAB programs, installers and packed files.
 
@@ -14,6 +14,20 @@ It is a reading aid, not a detector. A report without a hypothesis does not say 
 | **PE window**: fields, sections, capabilities, code ([docs/PE.md](docs/PE.md)) | **Hex editor**: bytes, parts, strings, transformation chain ([docs/HEX.md](docs/HEX.md)) |
 | [![Restore window](docs/img/restore.png)](docs/RESTORE.md) | [![Main window](docs/img/gui-overview.png)](docs/GUI.md) |
 | **Restore**: repair an old program in a copy ([docs/RESTORE.md](docs/RESTORE.md)) | **Main window**: processes, memory, scans ([docs/GUI.md](docs/GUI.md)) |
+
+## Download
+
+Release [0.1.1-alpha](https://github.com/habanada/NativeLens/releases/tag/v0.1.1-alpha) (all releases: [releases](https://github.com/habanada/NativeLens/releases)). The programs are for 64-bit Windows.
+
+| Download | Content |
+|---|---|
+| [**Complete package**](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-0.1.1-alpha-win64.zip) | all programs with data, rules and flows |
+| [Hex editor only](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-HexEditor-0.1.1-alpha-win64.zip) | `NativeLens.Hex.exe` |
+| [PE window and header repair only](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-PeEditor-0.1.1-alpha-win64.zip) | `NativeLens.PE.exe` |
+| [PE library (source)](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-PE-library-src-0.1.1-alpha.zip) | Delphi units that read, edit and create PE files, with examples |
+| [Knowledge base tools](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-KB-tools-0.1.1-alpha.zip) | knowledge base builder and IDR importer (no data) |
+
+Hashes are on the release page. Some security programs report single files of the releases as malicious; see the notice there.
 
 ## What is in the folder
 

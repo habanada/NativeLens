@@ -37,7 +37,7 @@ Tabs below the tree:
 | Comments | your comments on fields |
 | Identify | what was found about the kind of program and the packer |
 | Insights | one list with a view selector: capabilities, classified strings (also XOR and stack strings), timeline, hashes (with similarity hashes), functions, references to an address, packaging, and decoding (resources and overlay tried with the methods of the transformation chain and the texts of the file as keys, on several processors; a hit shows the method, the key and the chain for the transformation dialog) |
-| Sections | the section table, with the entropy of each |
+| Sections | the section table, with the entropy of each; long names of GNU tools (`/4` in the header) are written out |
 | Entropy | the entropy over the file |
 | Strings | texts of the file |
 | Preview | the selected resource as a picture (bitmap, icon) or as text |

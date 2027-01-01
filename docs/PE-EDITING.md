@@ -23,6 +23,7 @@ The hex editor (`NativeLens.Hex.exe`, or **Open in a hex window**) has the longe
 | Command | Effect |
 |---|---|
 | Check and repair the headers... (Ctrl+Shift+H) | finds broken header fields and repairs them |
+| Delete the selected resource... | removes the resource selected in the tree (one type, name and language) |
 | Fix checksum (Ctrl+K) | writes the correct checksum into the header |
 | Change the file alignment... | another file alignment |
 | Rebase the image... | another preferred load address |
@@ -34,6 +35,14 @@ The hex editor (`NativeLens.Hex.exe`, or **Open in a hex window**) has the longe
 | Remove the overlay, Clear the Rich header | context menu of the overlay and Rich header nodes |
 
 For a program whose imported libraries are missing or do not export what is needed, **Repair dependencies (Restore)...** in the Tools menu opens `NativeLens Restore`: it shows where each imported library is found and which exports are missing, lets you replace a library by another one, and saves the result as a new file. The file on disk is read as data; no library is loaded for execution. See [restore/ARCHITECTURE.md](restore/ARCHITECTURE.md).
+
+### Header repairs
+
+**Check and repair the headers** lists every finding before anything is changed. Besides header values that make the loader refuse a file, it offers: `MajorSubsystemVersion` or `Subsystem` left at 0, a section or file alignment that is not a power of two (only when the section table already follows the usual value), an image size that is not aligned, and data directories that point outside the image (the certificate directory: outside the file), which are cleared.
+
+### Deleting a resource
+
+Select a resource in the tree and choose **Delete the selected resource...**. The resource tree is written anew without it, so the file can become larger than before. When the last resource is removed, the resource directory entry is cleared. Undo restores the resource.
 
 ## Patches, comments, comparison
 

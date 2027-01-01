@@ -136,6 +136,8 @@ Further units of `src\pe` build on the model; each can be used alone when its ow
 | `NativeLens.PeSignatures`, `NativeLens.PeAuthenticode` | the packer signatures, what the Authenticode signature contains |
 | `NativeLens.PeImports`, `NativeLens.PeImportEdit`, `NativeLens.PeImportRedirect` | add imports to a file image, change or redirect them (the result is a new image) |
 | `NativeLens.PeRepair`, `NativeLens.PeSaveCheck`, `NativeLens.PeSections` | header values that make the loader refuse a file, the last check before a file is written, adding and deleting sections |
+| `NativeLens.PeImage`, `NativeLens.PeBuilder` | edit an image through one object, create a new file ([COMPONENTS.md](COMPONENTS.md#editing-and-creating-pe-files)) |
+| `NativeLens.PeRepairExtra`, `NativeLens.PeSectionNames` | further header repairs, long section names of GNU tools |
 | `NativeLens.PeCompare`, `NativeLens.PeFuzzy` | the file on disk against its image in memory, similarity hashes |
 
 ## What is not covered

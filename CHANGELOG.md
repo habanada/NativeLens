@@ -1,5 +1,27 @@
 # Changes
 
+## 0.1.1-alpha
+
+**PE window and editing**
+- `Change the file > Delete the selected resource...`: removes one resource (type, name, language) after a confirmation; undo restores it. The resource tree is rewritten, so the file can grow.
+- `Check and repair the headers...` offers further repairs: `MajorSubsystemVersion` and `Subsystem` left at 0, unusable section or file alignment, an image size that is not aligned, data directories that point outside the image or the file.
+- Long section names of GNU tools (`/4` in the header, the name in the COFF string table) are shown, for example `.eh_frame`.
+- Fixed: deleting the last section of a file that ends with that section, and rebasing, no longer stop with a range or overflow error in builds with these checks.
+
+**Library**
+- `NativeLens.PeBuilder`: creates a new PE file (32 or 64 bit, program or DLL) with sections, imports, exports and relocations.
+- `NativeLens.PeImage`: one object to read and edit a PE image (sections, imports, exports, relocations, resources, overlay, header repair).
+- The source package `NativeLens-PE-library-src` holds the units for reading, editing and creating PE files with two example programs.
+
+**Analysis**
+- Names and texts of the code are used in the hypotheses; capability rules can be given in JSON files (`data/behavior/capability-rules.json`).
+- Go: texts are read by their length, what every Go program contains is counted apart, and a language run time no longer counts as an installer. .NET method names are read.
+- `capa` runs only when asked for (`--capa`, with a size limit; `--capa-always`). External tools end together with their child processes.
+
+**Main window**
+- Private executable memory is a finding of its own and is saved as evidence. The automatic capture waits out the pause between captures and skips signed trusted programs unless a finding is high.
+- Fixed: a newly selected process was judged with the memory map of the process shown before.
+
 ## 0.1.0-alpha (the first release)
 - PE window: a file that is opened shows the code at its entry point in the Disassembly tab; every file tab keeps its own place.
 - The programs carry version information (0.1.0.0). The main window and Restore have `Help > Keyboard shortcuts` (F1); Restore has `About NativeLens`. The About window has the pages `Version notes` and `Help` and the link to the project page.
