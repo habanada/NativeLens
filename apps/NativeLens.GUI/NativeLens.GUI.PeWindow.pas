@@ -2971,7 +2971,6 @@ begin
   end;
 end;
 
-// Saves the bytes of the selected resource leaf of the Resources branch.
 // Removes the selected resource leaf from the file (an ordinary edit: undo works, nothing is saved yet).
 procedure TfrmPe.DeleteResourceClick(Sender: TObject);
 var
@@ -2990,9 +2989,9 @@ begin
       Say('Select one resource entry first (a language leaf below Resources)');
       Exit;
     end;
-    if LensMessageDlg(Format('Delete the resource type %s, name %s, language %d (%d bytes)?',
-      [ResourceKeyText(LResource.TypeKey), ResourceKeyText(LResource.NameKey), LResource.Language,
-      Length(LResource.Data)]), mtConfirmation, [mbYes, mbNo], 0) <> mrYes then
+    if LensMessageDlg(Format('Delete this resource (%d bytes)?' + sLineBreak + sLineBreak + 'Type: %s' + sLineBreak +
+      'Name: %s' + sLineBreak + 'Language: %d', [Length(LResource.Data), ResourceKeyText(LResource.TypeKey),
+      ResourceKeyText(LResource.NameKey), LResource.Language]), mtConfirmation, [mbYes, mbNo], 0) <> mrYes then
       Exit;
     LResult := DeleteResource(LBytes, LResource.TypeKey, LResource.NameKey, LResource.Language);
   except
@@ -3006,6 +3005,7 @@ begin
     'The resource could not be deleted');
 end;
 
+// Saves the bytes of the selected resource leaf of the Resources branch.
 procedure TfrmPe.SaveResourceClick(Sender: TObject);
 var
   LData: TBytes;
