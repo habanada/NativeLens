@@ -350,8 +350,10 @@ begin
     begin
       SetLength(AResult, Length(AImage) - Integer(LSec.RawSize));
       Move(AImage[0], AResult[0], LSec.RawPtr);
-      Move(AImage[Int64(LSec.RawPtr) + LSec.RawSize], AResult[LSec.RawPtr],
-        Length(AImage) - Int64(LSec.RawPtr) - LSec.RawSize);
+      // nothing follows when the section ends the file
+      if Int64(LSec.RawPtr) + LSec.RawSize < Length(AImage) then
+        Move(AImage[Int64(LSec.RawPtr) + LSec.RawSize], AResult[LSec.RawPtr],
+          Length(AImage) - Int64(LSec.RawPtr) - LSec.RawSize);
     end
     else
       AResult := Copy(AImage);
@@ -412,6 +414,14 @@ function RvaToFileOffset(const AInfo: TPeInfo; const ARva: Cardinal): Int64;
 begin
   Result := LayoutRvaToOffset(AInfo.Layout, ARva);
 end;
+
+// A relocation adds the distance modulo the pointer size, so the sum is meant to wrap around.
+{$IFOPT Q+}{$DEFINE NL_OVERFLOW_CHECKS}{$Q-}{$ENDIF}
+function WrappingAdd(const AValue, ADelta: UInt64): UInt64;
+begin
+  Result := AValue + ADelta;
+end;
+{$IFDEF NL_OVERFLOW_CHECKS}{$Q+}{$UNDEF NL_OVERFLOW_CHECKS}{$ENDIF}
 
 function RebaseImage(const AImage: TBytes; const ANewBase: UInt64; out AResult: TBytes;
   out AMessage: string): Boolean;
@@ -482,7 +492,7 @@ begin
           3:
             if (LFile >= 0) and (LFile + 4 <= Length(AResult)) then
             begin
-              L32 := ReadU32(AResult, LFile) + Cardinal(LDelta and $FFFFFFFF);
+              L32 := Cardinal(WrappingAdd(ReadU32(AResult, LFile), UInt64(LDelta)) and $FFFFFFFF);
               WriteU32(AResult, LFile, L32);
               Inc(LFixed);
             end
@@ -492,7 +502,7 @@ begin
             if (LFile >= 0) and (LFile + 8 <= Length(AResult)) then
             begin
               Move(AResult[LFile], L64, 8);
-              L64 := L64 + UInt64(LDelta);
+              L64 := WrappingAdd(L64, UInt64(LDelta));
               Move(L64, AResult[LFile], 8);
               Inc(LFixed);
             end
