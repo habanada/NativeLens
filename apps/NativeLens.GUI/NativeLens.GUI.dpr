@@ -79,6 +79,7 @@ uses
   NativeLens.PeLayout in '..\..\src\pe\NativeLens.PeLayout.pas',
   NativeLens.PeCaves in '..\..\src\pe\NativeLens.PeCaves.pas',
   NativeLens.PeRepair in '..\..\src\pe\NativeLens.PeRepair.pas',
+  NativeLens.PeRepairExtra in '..\..\src\pe\NativeLens.PeRepairExtra.pas',
   NativeLens.PeSaveCheck in '..\..\src\pe\NativeLens.PeSaveCheck.pas',
   NativeLens.PeProvenance in '..\..\src\pe\NativeLens.PeProvenance.pas',
   NativeLens.PatchCheck in '..\..\src\NativeLens.PatchCheck.pas',

@@ -71,6 +71,7 @@ uses
   NativeLens.PeLayout in '..\..\src\pe\NativeLens.PeLayout.pas',
   NativeLens.PeCaves in '..\..\src\pe\NativeLens.PeCaves.pas',
   NativeLens.PeRepair in '..\..\src\pe\NativeLens.PeRepair.pas',
+  NativeLens.PeRepairExtra in '..\..\src\pe\NativeLens.PeRepairExtra.pas',
   NativeLens.ShellIntegration in '..\..\src\NativeLens.ShellIntegration.pas',
   NativeLens.Reconstruct in '..\..\src\NativeLens.Reconstruct.pas',
   NativeLens.Die in '..\..\src\NativeLens.Die.pas',

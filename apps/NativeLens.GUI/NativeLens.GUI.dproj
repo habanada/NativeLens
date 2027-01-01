@@ -128,6 +128,7 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCCReference Include="..\..\src\pe\NativeLens.PeLayout.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeCaves.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeRepair.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeRepairExtra.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeSaveCheck.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeProvenance.pas"/>
         <DCCReference Include="..\..\src\NativeLens.PatchCheck.pas"/>

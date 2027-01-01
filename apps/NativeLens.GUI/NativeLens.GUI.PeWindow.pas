@@ -22,7 +22,7 @@ uses
   NativeLens.Layout, NativeLens.PeCompare, NativeLens.PeExtras, NativeLens.HexSource, NativeLens.Evidence,
   NativeLens.Heuristics,
   NativeLens.PeTree, NativeLens.PeSecurity, NativeLens.PeSignatures, NativeLens.Disasm, NativeLens.DisasmNotes,
-  NativeLens.GUI.DisasmView, NativeLens.GUI.ListCopy, NativeLens.GUI.Follow, NativeLens.PeKind, NativeLens.PeKindDeep, Vcl.ActnList, NativeLens.Log, NativeLens.GUI.ImportAdd, NativeLens.PeImports, NativeLens.GUI.PeImage, NativeLens.PeSections, NativeLens.PeRepair, NativeLens.PeLayout, NativeLens.ShellIntegration, NativeLens.MiniAsm, NativeLens.GUI.PeCharts, NativeLens.GUI.PeInsights, NativeLens.GUI.TextWindow, NativeLens.Tags, NativeLens.PeImportEdit, NativeLens.PeImportRedirect, NativeLens.PeCarve, NativeLens.PeJson, NativeLens.PeReport, NativeLens.DataView, System.Hash, System.IOUtils,
+  NativeLens.GUI.DisasmView, NativeLens.GUI.ListCopy, NativeLens.GUI.Follow, NativeLens.PeKind, NativeLens.PeKindDeep, Vcl.ActnList, NativeLens.Log, NativeLens.GUI.ImportAdd, NativeLens.PeImports, NativeLens.GUI.PeImage, NativeLens.PeSections, NativeLens.PeRepair, NativeLens.PeRepairExtra, NativeLens.PeLayout, NativeLens.ShellIntegration, NativeLens.MiniAsm, NativeLens.GUI.PeCharts, NativeLens.GUI.PeInsights, NativeLens.GUI.TextWindow, NativeLens.Tags, NativeLens.PeImportEdit, NativeLens.PeImportRedirect, NativeLens.PeCarve, NativeLens.PeJson, NativeLens.PeReport, NativeLens.DataView, System.Hash, System.IOUtils,
   NimbusForms.Controls.NotificationBar, NimbusForms.Controls.NotificationBar.Types,
   NimbusForms.Controls.ComboBox, NimbusForms.Controls.CheckBox, System.JSON,
   NimbusForms.HexEditor.Patch, NativeLens.Changes,
@@ -3787,7 +3787,7 @@ begin
     Exit;
   end;
   LBytes := HexEditor.ReadAllBytes;
-  LFindings := FindHeaderProblems(LBytes);
+  LFindings := FindHeaderProblems(LBytes) + FindExtraProblems(LBytes);
   if Length(LFindings) = 0 then
   begin
     Say('The headers look fine: nothing to repair');
