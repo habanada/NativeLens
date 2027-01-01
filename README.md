@@ -92,8 +92,8 @@ The projects find the other libraries through **sibling folders**: they must lie
   NativePe\
   NativeASM\
   NativePattern\
-  DelphiYara\        YARA binding (own project, to be published)
-  NativeStack\       NativeProcesses and NativeTrace (own project, to be published)
+  DelphiYara\        YARA binding (own project)
+  NativeStack\       NativeProcesses and NativeTrace (own project)
 ```
 
 ```
@@ -102,9 +102,11 @@ git clone https://github.com/habanada/NativeMirror.git NativeMirror
 git clone https://github.com/habanada/NativePe.git NativePe
 git clone https://github.com/habanada/NativeAsm.git NativeASM
 git clone https://github.com/habanada/NativePattern.git NativePattern
+git clone https://github.com/habanada/DelphiYara.git DelphiYara
+git clone https://github.com/habanada/NativeStack.git NativeStack
 ```
 
-`DelphiYara` and `NativeStack` are not published yet; the search paths of the programs name them, so they are needed for the build (YARA step, `NativeProcesses`, `NativeTrace`). The knowledge base (`kb\`) is optional: `NativeLens.Auto` is built with the define `NL_KB` (advisory names for library routines from a knowledge base that you make yourself; remove the define to build without it, see `kb\README.md`). No knowledge base data is part of the repository.
+The search paths of the programs name all of them (`DelphiYara` for the YARA step, `NativeStack` for `NativeProcesses` and `NativeTrace`). The knowledge base (`kb\`) is optional: `NativeLens.Auto` is built with the define `NL_KB` (advisory names for library routines from a knowledge base that you make yourself; remove the define to build without it, see `kb\README.md`). No knowledge base data is part of the repository.
 
 ## Optional programs (not part of NativeLens)
 
