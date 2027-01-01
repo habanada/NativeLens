@@ -2875,13 +2875,17 @@ var
   LWriter: TStreamWriter;
   I: Integer;
   LString: TFoundString;
+  LName: string;
 begin
   if FStringView.Count = 0 then
   begin
     Say('There are no strings to save');
     Exit;
   end;
-  PeSaveDialog.FileName := ChangeFileExt(ExtractFileName(IfThen(FModel <> nil, FModel.FileName, 'image')), '') + '.strings.txt';
+  LName := 'image';
+  if FModel <> nil then
+    LName := FModel.FileName;
+  PeSaveDialog.FileName := ChangeFileExt(ExtractFileName(LName), '') + '.strings.txt';
   PeSaveDialog.Filter := 'Text file|*.txt|All files|*.*';
   PeSaveDialog.DefaultExt := 'txt';
   try
