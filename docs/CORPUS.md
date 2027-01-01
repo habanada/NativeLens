@@ -23,6 +23,7 @@ The whole collection held 32 674 files in the full run: 27 692 valid PE models a
 | `pocs-master` | 227 | proof-of-concept files for loader and format edge cases |
 | `bintests-master` | 931 | test binaries, including the Corkami set of deliberately odd files |
 | `windows-pe-artifact-library-master` | 377 | files built to show one format feature each, including ARM and ARM64 |
+| [`dataset-packed-pe`](https://github.com/packing-box/dataset-packed-pe) | 3 080 packed, 432 not packed, 152 outliers | PE files packed with many packers, a fork of [PackingData](https://github.com/chesvectain/PackingData); source of packer signatures in `data\packers.json` |
 | `intewild` | about 25 000 MZ files, 900 drawn at random for the main run | malware samples of several years |
 | MalwareBazaar 2026.10 | 4 491 PE files out of 16 039 downloads | recent samples; 11 548 downloads were not PE (6 508 ELF, 5 040 other) |
 | New set (VirusSign and MalwareBazaar) | 715 | 705 files from VirusSign and 10 single samples; indexed by kind (section 3) |
