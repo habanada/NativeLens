@@ -27,7 +27,7 @@ Release [0.1.1-alpha](https://github.com/habanada/NativeLens/releases/tag/v0.1.1
 | [PE library (source)](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-PE-library-src-0.1.1-alpha.zip) | Delphi units that read, edit and create PE files, with examples |
 | [Knowledge base tools](https://github.com/habanada/NativeLens/releases/download/v0.1.1-alpha/NativeLens-KB-tools-0.1.1-alpha.zip) | knowledge base builder and IDR importer (no data) |
 
-Hashes are on the release page. Some security programs report single files of the releases as malicious (false positives): [docs/VIRUSTOTAL.md](docs/VIRUSTOTAL.md).
+.NET files are recognised and reported by every package; the analysis of their code (`net` step) needs `dotnet\NativeLens.NetJson`, which is built separately with the .NET SDK and is not part of the packages. Hashes are on the release page. Some security programs report single files of the releases as malicious (false positives): [docs/VIRUSTOTAL.md](docs/VIRUSTOTAL.md).
 
 ## What is in the folder
 

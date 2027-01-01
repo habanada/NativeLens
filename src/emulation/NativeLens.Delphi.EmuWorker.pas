@@ -170,8 +170,9 @@ end;
 // administrators; with that group made deny only, the worker could not open its own process and thread objects and the loader stopped with 0xC0000142.
 function GiveTokenToUser(AOwn, ANew: THandle; out AWhy: string): Boolean;
 var
-  LUserBuf: array[0..255] of Byte;
-  LAclBuf: array[0..511] of Byte;
+  // Windows refuses unaligned buffers here (error 998), so both are arrays of 8 byte values
+  LUserBuf: array[0..31] of UInt64;
+  LAclBuf: array[0..63] of UInt64;
   LReturned: DWORD;
   LUserSid, LSystemSid: Pointer;
   LOwner, LDacl: Pointer;
