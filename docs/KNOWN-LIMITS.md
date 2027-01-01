@@ -1,4 +1,4 @@
-# Known limits of 0.1.1-alpha
+# Known limits of 0.1.2-alpha
 
 What NativeLens does not do or does not do well. Each point is a measured or a known limit, not a guess.
 

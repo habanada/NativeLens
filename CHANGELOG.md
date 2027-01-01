@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 0.1.2-alpha
 
-- Fixed: the worker process of the interpreters ran without its restricted token and without the low integrity level (error 998 in the note of `unpack`); it ran in its job object only. The 0.1.1-alpha binaries have this fault.
+- Fixed: the worker process of the interpreters ran without its restricted token and without the low integrity level (error 998 in the note of `unpack`); it ran in its job object only. The 0.1.0-alpha and 0.1.1-alpha binaries have this fault.
 
 ## 0.1.1-alpha
 

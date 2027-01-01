@@ -9,7 +9,7 @@ hash of every executable and library.
 """
 import argparse, hashlib, os, subprocess, zipfile
 
-VERSION = '0.1.1-alpha'
+VERSION = '0.1.2-alpha'
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BIN = os.path.join(REPO, 'bin', 'Win64', 'Release')
 

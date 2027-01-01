@@ -34,7 +34,7 @@
         <SanitizedProjectName>NativeLens_Auto</SanitizedProjectName>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - command line analysis;FileVersion=0.1.1.0;InternalName=NativeLens.Auto;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLens.Auto.exe;ProductName=NativeLens;ProductVersion=0.1.1.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=Selahattin Erkoc (Habanda);FileDescription=NativeLens - command line analysis;FileVersion=0.1.2.0;InternalName=NativeLens.Auto;LegalCopyright=Copyright (c) 2026 Selahattin Erkoc. MIT License.;LegalTrademarks=;OriginalFilename=NativeLens.Auto.exe;ProductName=NativeLens;ProductVersion=0.1.2.0;Comments=https://github.com/habanada/NativeLens</VerInfo_Keys>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">
         <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
