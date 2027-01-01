@@ -38,6 +38,7 @@ uses
   NativeLens.GUI.Follow in '..\NativeLens.GUI\NativeLens.GUI.Follow.pas',
   NativeLens.GUI.DisasmView in '..\NativeLens.GUI\NativeLens.GUI.DisasmView.pas',
   NativeLens.PeTree in '..\..\src\pe\NativeLens.PeTree.pas',
+  NativeLens.PeSectionNames in '..\..\src\pe\NativeLens.PeSectionNames.pas',
   NativeLens.Inflate in '..\..\src\transform\NativeLens.Inflate.pas',
   NativeLens.Transform in '..\..\src\transform\NativeLens.Transform.pas',
   NativeLens.TransformCrypto in '..\..\src\transform\NativeLens.TransformCrypto.pas',

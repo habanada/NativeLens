@@ -78,6 +78,7 @@
         <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.Follow.pas"/>
         <DCCReference Include="..\NativeLens.GUI\NativeLens.GUI.DisasmView.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeTree.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeSectionNames.pas"/>
         <DCCReference Include="..\..\src\transform\NativeLens.Inflate.pas"/>
         <DCCReference Include="..\..\src\transform\NativeLens.Transform.pas"/>
         <DCCReference Include="..\..\src\transform\NativeLens.TransformCrypto.pas"/>

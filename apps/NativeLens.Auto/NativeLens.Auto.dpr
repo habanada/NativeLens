@@ -22,6 +22,7 @@ uses
   NativeLens.Log in '..\..\src\NativeLens.Log.pas',
   NativeLens.Flow in '..\..\src\NativeLens.Flow.pas',
   NativeLens.PeTree in '..\..\src\pe\NativeLens.PeTree.pas',
+  NativeLens.PeSectionNames in '..\..\src\pe\NativeLens.PeSectionNames.pas',
   NativeLens.PeKind in '..\..\src\pe\NativeLens.PeKind.pas',
   NativeLens.PeKindDeep in '..\..\src\pe\NativeLens.PeKindDeep.pas',
   NativeLens.AutoIt in '..\..\src\NativeLens.AutoIt.pas',

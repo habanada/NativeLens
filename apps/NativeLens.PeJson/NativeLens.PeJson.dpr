@@ -20,6 +20,7 @@ uses
   NativeLens.PeLayout in '..\..\src\pe\NativeLens.PeLayout.pas',
   NativeLens.PeCaves in '..\..\src\pe\NativeLens.PeCaves.pas',
   NativeLens.PeTree in '..\..\src\pe\NativeLens.PeTree.pas',
+  NativeLens.PeSectionNames in '..\..\src\pe\NativeLens.PeSectionNames.pas',
   NativeLens.PeSignatures in '..\..\src\pe\NativeLens.PeSignatures.pas',
   NativeLens.PeInfo in '..\..\src\pe\NativeLens.PeInfo.pas',
 // Copyright (c) 2026 Selahattin Erkoc

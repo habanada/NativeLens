@@ -83,6 +83,7 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCCReference Include="..\..\src\NativeLens.Disasm.NativeAsm.pas"/>
         <DCCReference Include="..\..\src\NativeLens.Settings.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeTree.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeSectionNames.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeSignatures.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeCompare.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeAuthenticode.pas"/>
@@ -129,6 +130,7 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCCReference Include="..\..\src\pe\NativeLens.PeCaves.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeRepair.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeRepairExtra.pas"/>
+        <DCCReference Include="..\..\src\NativeLens.Restore.ResourceDelete.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeSaveCheck.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeProvenance.pas"/>
         <DCCReference Include="..\..\src\NativeLens.PatchCheck.pas"/>

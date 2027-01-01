@@ -22,7 +22,7 @@ uses
   NativeLens.Layout, NativeLens.PeCompare, NativeLens.PeExtras, NativeLens.HexSource, NativeLens.Evidence,
   NativeLens.Heuristics,
   NativeLens.PeTree, NativeLens.PeSecurity, NativeLens.PeSignatures, NativeLens.Disasm, NativeLens.DisasmNotes,
-  NativeLens.GUI.DisasmView, NativeLens.GUI.ListCopy, NativeLens.GUI.Follow, NativeLens.PeKind, NativeLens.PeKindDeep, Vcl.ActnList, NativeLens.Log, NativeLens.GUI.ImportAdd, NativeLens.PeImports, NativeLens.GUI.PeImage, NativeLens.PeSections, NativeLens.PeRepair, NativeLens.PeRepairExtra, NativeLens.PeLayout, NativeLens.ShellIntegration, NativeLens.MiniAsm, NativeLens.GUI.PeCharts, NativeLens.GUI.PeInsights, NativeLens.GUI.TextWindow, NativeLens.Tags, NativeLens.PeImportEdit, NativeLens.PeImportRedirect, NativeLens.PeCarve, NativeLens.PeJson, NativeLens.PeReport, NativeLens.DataView, System.Hash, System.IOUtils,
+  NativeLens.GUI.DisasmView, NativeLens.GUI.ListCopy, NativeLens.GUI.Follow, NativeLens.PeKind, NativeLens.PeKindDeep, Vcl.ActnList, NativeLens.Log, NativeLens.GUI.ImportAdd, NativeLens.PeImports, NativeLens.GUI.PeImage, NativeLens.PeSections, NativeLens.PeRepair, NativeLens.PeRepairExtra, NativeLens.Restore.ResourceTree, NativeLens.Restore.ResourceDelete, NativeLens.PeLayout, NativeLens.ShellIntegration, NativeLens.MiniAsm, NativeLens.GUI.PeCharts, NativeLens.GUI.PeInsights, NativeLens.GUI.TextWindow, NativeLens.Tags, NativeLens.PeImportEdit, NativeLens.PeImportRedirect, NativeLens.PeCarve, NativeLens.PeJson, NativeLens.PeReport, NativeLens.DataView, System.Hash, System.IOUtils,
   NimbusForms.Controls.NotificationBar, NimbusForms.Controls.NotificationBar.Types,
   NimbusForms.Controls.ComboBox, NimbusForms.Controls.CheckBox, System.JSON,
   NimbusForms.HexEditor.Patch, NativeLens.Changes,
@@ -409,6 +409,7 @@ type
     procedure ExportStringsClick(Sender: TObject);
     procedure SaveCertificateClick(Sender: TObject);
     procedure SaveResourceClick(Sender: TObject);
+    procedure DeleteResourceClick(Sender: TObject);
     procedure SearchSignaturesClick(Sender: TObject);
     procedure ShellIntegrationClick(Sender: TObject);
     procedure TagCodeClick(Sender: TObject);
@@ -782,6 +783,7 @@ begin
   Take(RemoveOverlayItemClick, LChange);
   Take(ClearRichItemClick, LChange);
   Take(RepairHeadersClick, LChange);
+  Take(DeleteResourceClick, LChange);
   LImports := AddGroup('Imports');
   Take(AddLibraryClick, LImports);
   Take(AddFunctionClick, LImports);
@@ -1055,6 +1057,7 @@ begin
   SectionMenuItem(TreeMenu, 'Change the file size...', ResizeFileClick);
   SectionMenuItem(TreeMenu, 'Unbind the imports', UnbindImportsClick);
   SectionMenuItem(TreeMenu, 'Check and repair the headers...', RepairHeadersClick);
+  SectionMenuItem(TreeMenu, 'Delete the selected resource...', DeleteResourceClick);
   SectionMenuItem(SectionList.PopupMenu as TThemedPopupMenu, 'Extend the last section...', ExtendLastSectionClick);
   SectionMenuItem(SectionList.PopupMenu as TThemedPopupMenu, 'Save section data...', SaveSectionClick);
   SectionMenuItem(SectionList.PopupMenu as TThemedPopupMenu, 'Edit rights...', SectionFlagsClick);
@@ -2969,6 +2972,40 @@ begin
 end;
 
 // Saves the bytes of the selected resource leaf of the Resources branch.
+// Removes the selected resource leaf from the file (an ordinary edit: undo works, nothing is saved yet).
+procedure TfrmPe.DeleteResourceClick(Sender: TObject);
+var
+  LBytes, LResult: TBytes;
+  LResource: TModernResource;
+begin
+  if (FModel = nil) or FModel.Mapped or (FDocument = nil) then
+  begin
+    Say('Open a PE file first (memory images are not changed)');
+    Exit;
+  end;
+  LBytes := HexEditor.ReadAllBytes;
+  try
+    if (FNode = nil) or not FindResourceAt(LBytes, FNode.RangeOffset, FNode.RangeSize, LResource) then
+    begin
+      Say('Select one resource entry first (a language leaf below Resources)');
+      Exit;
+    end;
+    if LensMessageDlg(Format('Delete the resource type %s, name %s, language %d (%d bytes)?',
+      [ResourceKeyText(LResource.TypeKey), ResourceKeyText(LResource.NameKey), LResource.Language,
+      Length(LResource.Data)]), mtConfirmation, [mbYes, mbNo], 0) <> mrYes then
+      Exit;
+    LResult := DeleteResource(LBytes, LResource.TypeKey, LResource.NameKey, LResource.Language);
+  except
+    on E: Exception do
+    begin
+      Say('Resource not deleted: ' + E.Message);
+      Exit;
+    end;
+  end;
+  ApplyResize(LBytes, LResult, 'Resource deleted (not saved yet; its old bytes can still be in the file)',
+    'The resource could not be deleted');
+end;
+
 procedure TfrmPe.SaveResourceClick(Sender: TObject);
 var
   LData: TBytes;

@@ -160,7 +160,7 @@ function ComputePeChecksum(const ABytes: TBytes; const APeOffset: Int64): Cardin
 implementation
 
 uses
-  NativeLens.Config;
+  NativeLens.Config, NativeLens.PeSectionNames;
 
 type
   TFlagName = record
@@ -1324,6 +1324,9 @@ begin
     else
       LSection := LNode.AddChild(Format('%s', [IfThen(LName = '', '(unnamed)', LName)]),
         LInfo.RawPointer, LInfo.RawSize);
+    // a GNU long name ('/4'), shown next to the title; the name itself stays as the header has it
+    if not FModel.Mapped then
+      LSection.Alias := LongSectionName(FData, LName);
     if (LInfo.Characteristics and $20000020) <> 0 then
       LSection.TargetRva := LInfo.VirtualAddress;
     Field(LSection, 'Name', LOffset, 8, LName);

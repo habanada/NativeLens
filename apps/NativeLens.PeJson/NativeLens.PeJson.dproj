@@ -62,6 +62,7 @@
         <DCCReference Include="..\..\src\pe\NativeLens.PeLayout.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeCaves.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeTree.pas"/>
+        <DCCReference Include="..\..\src\pe\NativeLens.PeSectionNames.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeSignatures.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeInfo.pas"/>
         <DCCReference Include="..\..\src\pe\NativeLens.PeSideload.pas"/>
